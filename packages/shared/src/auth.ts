@@ -20,5 +20,5 @@ export const userRoleSchema = z.enum(USER_ROLES);
 export const ROLE_INFO: Record<UserRole, { label: string; home: string }> = {
   student: { label: 'Aluno', home: '/aluno' },
   teacher: { label: 'Professor', home: '/professor' },
-  rh: { label: 'RH', home: '/rh' },
+  secretary: { label: 'Secretaria', home: '/secretaria' },
 };

@@ -59,4 +59,4 @@ export const STUDENTS: { name: string; course: CourseType; period: number }[] = 
   { name: 'Beatriz Cavalcanti', course: 'MeioAmbiente', period: 2 },
 ];
 
-export const RH_USERS = [{ name: 'Renata Gomes (RH)' }];
+export const SECRETARY_USERS = [{ name: 'Renata Gomes (Secretaria)' }];

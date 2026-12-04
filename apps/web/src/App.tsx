@@ -27,8 +27,8 @@ export function AppRoutes() {
       <Route element={<ProtectedRoute roles={['teacher']} />}>
         <Route path="professor" element={<HomePage />} />
       </Route>
-      <Route element={<ProtectedRoute roles={['rh']} />}>
-        <Route path="rh" element={<HomePage />} />
+      <Route element={<ProtectedRoute roles={['secretary']} />}>
+        <Route path="secretaria" element={<HomePage />} />
       </Route>
 
       <Route path="*" element={<NotFoundPage />} />

@@ -22,7 +22,13 @@ export const USERS: User[] = [
     role: 'teacher',
     institution: 'IFPE_Garanhuns',
   },
-  { id: 'u-rh', name: 'Renata (RH)', email: 'rh@x.br', role: 'rh', institution: 'IFPE_Garanhuns' },
+  {
+    id: 'u-sec',
+    name: 'Renata (Secretaria)',
+    email: 'secretaria@x.br',
+    role: 'secretary',
+    institution: 'IFPE_Garanhuns',
+  },
 ];
 
 export function createFakeUserRepository(users: User[] = USERS): UserRepository {

@@ -8,7 +8,7 @@ describe('initials', () => {
 
   it('ignora o título de professor e o sufixo entre parênteses', () => {
     expect(initials('Profa. Ana Beatriz Lima')).toBe('AL');
-    expect(initials('Renata Gomes (RH)')).toBe('RG');
+    expect(initials('Renata Gomes (Secretaria)')).toBe('RG');
   });
 
   it('funciona com um único nome', () => {

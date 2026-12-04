@@ -42,7 +42,7 @@ export const ISSUE_CATEGORY_TYPES = Object.keys(ISSUE_CATEGORIES) as [
   ...IssueCategory[],
 ];
 
-export const USER_ROLES = ['student', 'teacher', 'rh'] as const;
+export const USER_ROLES = ['student', 'teacher', 'secretary'] as const;
 export type UserRole = (typeof USER_ROLES)[number];
 
 export const CONVERSATION_STATUSES = ['open', 'answered', 'closed'] as const;
