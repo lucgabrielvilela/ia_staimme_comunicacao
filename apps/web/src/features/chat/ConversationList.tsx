@@ -5,15 +5,25 @@ import { ChevronRight } from 'lucide-react';
 import { timeAgo } from '../../lib/format';
 import { ConversationStatus } from './ConversationStatus';
 
-/** Para o professor, destaca o que ainda precisa de resposta. */
+const TONES = {
+  closed: 'border-ink/[0.06] bg-ink/[0.03] opacity-75 hover:opacity-100',
+  overdue: 'border-danger/30 border-l-4 border-l-danger bg-danger/[0.06]',
+  action: 'border-leaf/30 border-l-4 border-l-leaf bg-mint/50',
+  waiting: 'border-alert/25 border-l-4 border-l-alert/70 bg-cream/40',
+  plain: 'border-ink/10 bg-white/80',
+};
+
+/**
+ * Cor da linha conforme o status. O destaque verde vai para quem precisa agir:
+ * o professor, nos chamados sem resposta; o aluno, nos já respondidos.
+ */
 function tone(c: ConversationSummary, show: 'teacher' | 'student') {
-  if (c.status === 'closed') return 'border-ink/[0.06] bg-ink/[0.03] opacity-75 hover:opacity-100';
-  if (show === 'student' && c.status === 'open') {
-    return slaStatus(c.createdAt, c.firstResponseAt) === 'overdue'
-      ? 'border-danger/30 border-l-4 border-l-danger bg-danger/[0.06]'
-      : 'border-leaf/30 border-l-4 border-l-leaf bg-mint/50';
-  }
-  return 'border-ink/10 bg-white/80';
+  if (c.status === 'closed') return TONES.closed;
+  const overdue = c.status === 'open' && slaStatus(c.createdAt, c.firstResponseAt) === 'overdue';
+  if (overdue) return TONES.overdue;
+  // show === 'student': quem vê é o professor.
+  if (show === 'student') return c.status === 'open' ? TONES.action : TONES.plain;
+  return c.status === 'answered' ? TONES.action : TONES.waiting;
 }
 
 export function ConversationList({
