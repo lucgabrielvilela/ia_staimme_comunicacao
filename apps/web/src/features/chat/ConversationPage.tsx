@@ -97,7 +97,9 @@ export function ConversationPage() {
   const bottom = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    bottom.current?.scrollIntoView({ block: 'end' });
+    // Rola só a caixa de mensagens, sem mexer na página.
+    const box = bottom.current?.parentElement;
+    if (box) box.scrollTop = box.scrollHeight;
   }, [c?.messages.length]);
 
   if (isPending) return <p className="py-10 text-fg-muted">Carregando…</p>;
@@ -151,7 +153,8 @@ export function ConversationPage() {
         )}
       </div>
 
-      <Card className="flex flex-col gap-1 p-3 sm:p-4">
+      {/* Altura presa à tela: mensagens longas rolam dentro da caixa, sem esticar a página. */}
+      <Card className="flex max-h-[calc(100dvh-18.5rem)] min-h-40 flex-col gap-1 overflow-y-auto overscroll-contain p-3 sm:p-4 md:max-h-[calc(100dvh-17.5rem)]">
         <ol className="flex flex-col gap-1" aria-label="Mensagens">
           {c.messages.map((m, i) => {
             // O lado depende de quem está vendo: as minhas à direita, as recebidas à esquerda.
@@ -187,7 +190,7 @@ export function ConversationPage() {
                   data-side={mine ? 'right' : 'left'}
                   title={formatClock(m.createdAt)}
                   className={cn(
-                    'max-w-[85%] animate-pop rounded-xl border sm:max-w-[75%] px-3.5 py-2 text-[0.9375rem] leading-snug whitespace-pre-wrap',
+                    'max-w-[85%] animate-pop rounded-xl border sm:max-w-[75%] px-3.5 py-2 text-[0.9375rem] leading-snug whitespace-pre-wrap [overflow-wrap:anywhere]',
                     mine
                       ? 'self-end border-leaf/25 bg-leaf/10 text-fg'
                       : 'self-start border-ink/10 bg-white text-fg',
@@ -226,7 +229,7 @@ export function ConversationPage() {
               {!send.isPending && <Send className="size-4" aria-hidden="true" />}
             </Button>
           </div>
-          <span className="px-2 text-xs text-fg-muted">
+          <span className="hidden px-2 text-xs text-fg-muted md:block">
             Enter envia · Shift + Enter quebra a linha
           </span>
           {(send.error ?? close.error) && (
