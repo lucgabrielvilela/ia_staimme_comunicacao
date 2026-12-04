@@ -19,9 +19,7 @@ describe('rotas e telas iniciais', () => {
   it('sem sessão, manda para o login', async () => {
     mockApi({ 'GET /api/auth/demo-users': [] });
     renderAt('/professor');
-    expect(
-      await screen.findByRole('heading', { name: 'Bem-vindo ao StAimme' }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Acesse o StAimme' })).toBeInTheDocument();
   });
 
   it('o aluno vê os chamados e as disciplinas da turma', async () => {

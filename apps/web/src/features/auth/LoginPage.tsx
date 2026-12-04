@@ -19,17 +19,15 @@ export function LoginPage() {
   }
 
   return (
-    <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-2 py-6">
-        <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-          Bem-vindo ao StAimme
-        </h1>
-        <p className="max-w-xl text-fg-muted">
+    <div className="mx-auto flex min-h-[calc(100dvh-13rem)] max-w-4xl flex-col justify-center gap-6">
+      <div className="flex flex-col gap-1 text-center">
+        <h1 className="font-display text-2xl font-semibold tracking-tight">Acesse o StAimme</h1>
+        <p className="text-sm text-fg-muted">
           Dúvidas acadêmicas direto com o professor, organizadas por turma e assunto.
         </p>
       </div>
 
-      <div className="grid items-start gap-6 lg:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2">
         <AuthCard
           title="Entrar"
           description="Use o e-mail e a senha da sua conta."

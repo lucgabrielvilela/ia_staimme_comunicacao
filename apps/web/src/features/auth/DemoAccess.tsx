@@ -33,9 +33,9 @@ export function DemoAccess() {
   const message = loadError ?? error;
 
   return (
-    <Card className="flex flex-col gap-5 p-7">
+    <Card className="flex flex-col gap-4 p-6">
       <div className="flex flex-col gap-1">
-        <h2 className="font-display text-2xl font-semibold tracking-tight">
+        <h2 className="font-display text-xl font-semibold tracking-tight">
           Explorar como visitante
         </h2>
         <p className="text-sm text-fg-muted">
@@ -73,7 +73,7 @@ export function DemoAccess() {
       )}
 
       <ul
-        className="flex max-h-80 flex-col gap-1 overflow-y-auto"
+        className="flex max-h-72 flex-col gap-0.5 overflow-y-auto pr-1 [scrollbar-width:thin]"
         aria-label={`Perfis de ${ROLE_INFO[role].label}`}
       >
         {users === null && !loadError
@@ -91,12 +91,12 @@ export function DemoAccess() {
                   disabled={pendingId !== null}
                   aria-busy={pendingId === user.id || undefined}
                   className={cn(
-                    'group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors',
+                    'group flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition-colors',
                     'hover:bg-ink/[0.06] focus-visible:bg-ink/[0.06] focus-visible:outline-none',
                     'disabled:cursor-wait disabled:opacity-60',
                   )}
                 >
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-ink/[0.06] text-sm font-medium text-sage">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-ink/[0.06] text-xs font-semibold text-leaf">
                     {initials(user.name)}
                   </span>
                   <span className="min-w-0 flex-1">

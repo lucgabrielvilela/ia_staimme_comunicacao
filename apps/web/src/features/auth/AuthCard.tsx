@@ -17,9 +17,9 @@ export function AuthCard({
   footer?: ReactNode;
 }) {
   return (
-    <Card className="flex flex-col gap-6 p-7">
+    <Card className="flex flex-col gap-5 p-6">
       <div className="flex flex-col gap-1">
-        <h2 className="font-display text-2xl font-semibold tracking-tight">{title}</h2>
+        <h2 className="font-display text-xl font-semibold tracking-tight">{title}</h2>
         {description && <p className="text-sm text-fg-muted">{description}</p>}
       </div>
       {error && (
@@ -32,7 +32,7 @@ export function AuthCard({
       )}
       {children}
       {footer && (
-        <div className="border-t border-ink/[0.06] pt-5 text-sm text-fg-muted">{footer}</div>
+        <div className="border-t border-ink/[0.08] pt-4 text-sm text-fg-muted">{footer}</div>
       )}
     </Card>
   );
