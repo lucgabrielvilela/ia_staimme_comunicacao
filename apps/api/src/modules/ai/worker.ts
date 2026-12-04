@@ -54,6 +54,7 @@ export async function evaluateConversation(
       },
     });
   } catch (err) {
+    console.error(`Avaliação de IA falhou (${conversationId}): ${(err as Error).message}`);
     await prisma.evaluation.update({
       where: { conversationId },
       data: {
