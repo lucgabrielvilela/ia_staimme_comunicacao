@@ -1,27 +1,27 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { GlassButton } from './GlassButton';
+import { Button } from './Button';
 
-describe('GlassButton', () => {
+describe('Button', () => {
   it('dispara onClick ao ser clicado', async () => {
     const onClick = vi.fn();
-    render(<GlassButton onClick={onClick}>Enviar</GlassButton>);
+    render(<Button onClick={onClick}>Enviar</Button>);
     await userEvent.click(screen.getByRole('button', { name: 'Enviar' }));
     expect(onClick).toHaveBeenCalledOnce();
   });
 
   it('usa type="button" por padrão para não submeter formulários sem querer', () => {
-    render(<GlassButton>Ok</GlassButton>);
+    render(<Button>Ok</Button>);
     expect(screen.getByRole('button')).toHaveAttribute('type', 'button');
   });
 
   it('fica desabilitado e marcado como ocupado durante o loading', async () => {
     const onClick = vi.fn();
     render(
-      <GlassButton loading onClick={onClick}>
+      <Button loading onClick={onClick}>
         Salvando
-      </GlassButton>,
+      </Button>,
     );
     const button = screen.getByRole('button');
     expect(button).toBeDisabled();

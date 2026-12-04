@@ -1,119 +1,169 @@
 import type { ReactNode } from 'react';
 import { COURSES, ISSUE_CATEGORIES } from '@staimme/shared';
-import { Search, Send } from 'lucide-react';
-import { GlassBadge, GlassButton, GlassCard, GlassInput, type BadgeTone } from '../components/ui';
+import { BookOpen, ChevronRight, GraduationCap, Send } from 'lucide-react';
+import { Button, Card, Input, StatusTag, type StatusTone } from '../components/ui';
 
-const STATUS_BADGES: { label: string; tone: BadgeTone }[] = [
-  { label: 'Aberto', tone: 'cyan' },
-  { label: 'Respondido', tone: 'emerald' },
-  { label: 'Sem resposta > 24h', tone: 'amber' },
-  { label: 'Sem resposta > 48h', tone: 'rose' },
-  { label: 'Encerrado', tone: 'slate' },
+const STATUSES: { label: string; tone: StatusTone; hint: string }[] = [
+  { label: 'Aberto', tone: 'leaf', hint: 'Aguardando o professor' },
+  { label: 'Respondido', tone: 'sage', hint: 'Professor já respondeu' },
+  { label: 'Sem resposta há 24h', tone: 'alert', hint: 'Atenção ao prazo' },
+  { label: 'Sem resposta há 48h', tone: 'danger', hint: 'Prazo estourado' },
+  { label: 'Encerrado', tone: 'muted', hint: 'Avaliado pela IA' },
 ];
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+const PALETTE = [
+  { name: 'Grafite', hex: '#17191C', className: 'bg-base' },
+  { name: 'Leaf', hex: '#7FB069', className: 'bg-leaf' },
+  { name: 'Sage', hex: '#BFD693', className: 'bg-sage' },
+  { name: 'Mint', hex: '#CBE9BE', className: 'bg-mint' },
+  { name: 'Cream', hex: '#DFE9A8', className: 'bg-cream' },
+];
+
+function Section({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  description?: string;
+  children: ReactNode;
+}) {
   return (
-    <section className="flex flex-col gap-4">
-      <h2 className="text-sm font-semibold tracking-wider text-slate-400 uppercase">{title}</h2>
+    <Card className="flex flex-col gap-5">
+      <div>
+        <h2 className="font-display text-lg font-medium">{title}</h2>
+        {description && <p className="text-sm text-fg-muted">{description}</p>}
+      </div>
       {children}
-    </section>
+    </Card>
   );
 }
 
 export function DesignSystemPage() {
   return (
-    <div className="flex flex-col gap-10">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Design System</h1>
-        <p className="max-w-2xl text-slate-400">
-          Componentes glassmorphism do StAimme: vidro translúcido, sombras sutis e alta legibilidade
-          sobre o canvas escuro.
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-2 py-6">
+        <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+          Design System
+        </h1>
+        <p className="max-w-xl text-fg-muted">
+          Componentes do StAimme: vidro fluido sobre grafite, com o verde como cor de destaque.
         </p>
       </div>
 
-      <Section title="Botões">
-        <GlassCard className="flex flex-wrap items-center gap-3">
-          <GlassButton>
-            <Send className="size-4" aria-hidden="true" /> Enviar resposta
-          </GlassButton>
-          <GlassButton variant="secondary">Secundário</GlassButton>
-          <GlassButton variant="ghost">Ghost</GlassButton>
-          <GlassButton variant="danger">Encerrar</GlassButton>
-          <GlassButton loading>Salvando</GlassButton>
-          <GlassButton disabled>Desabilitado</GlassButton>
-          <GlassButton size="sm" variant="secondary">
-            Pequeno
-          </GlassButton>
-          <GlassButton size="lg">Grande</GlassButton>
-        </GlassCard>
-      </Section>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Section title="Paleta" description="Grafite como base e verdes para destaque.">
+          <div className="grid grid-cols-5 gap-3">
+            {PALETTE.map((c) => (
+              <div key={c.name} className="flex flex-col gap-2">
+                <div className={`h-16 rounded-2xl border border-white/10 ${c.className}`} />
+                <div>
+                  <p className="text-sm">{c.name}</p>
+                  <p className="font-mono text-[11px] text-fg-subtle">{c.hex}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Section>
 
-      <Section title="Badges de status">
-        <GlassCard className="flex flex-wrap gap-2">
-          {STATUS_BADGES.map((b) => (
-            <GlassBadge key={b.label} tone={b.tone}>
-              {b.label}
-            </GlassBadge>
-          ))}
-        </GlassCard>
-      </Section>
+        <Section title="Botões" description="Encolhem levemente ao toque.">
+          <div className="flex flex-wrap items-center gap-3">
+            <Button>
+              <Send className="size-4" aria-hidden="true" /> Enviar resposta
+            </Button>
+            <Button variant="secondary">Ver turma</Button>
+            <Button variant="ghost">
+              Histórico <ChevronRight className="size-4" aria-hidden="true" />
+            </Button>
+            <Button variant="danger">Encerrar</Button>
+            <Button loading>Salvando</Button>
+            <Button disabled>Desabilitado</Button>
+          </div>
+        </Section>
+      </div>
 
-      <Section title="Campos">
-        <GlassCard className="grid gap-4 sm:grid-cols-3">
-          <GlassInput label="Buscar chamado" placeholder="Ex.: revisão de nota" />
-          <GlassInput label="E-mail" hint="Use o e-mail institucional" type="email" />
-          <GlassInput label="Matrícula" defaultValue="abc" error="Somente números" />
-        </GlassCard>
-      </Section>
+      <div className="grid gap-6 lg:grid-cols-[2fr_3fr]">
+        <Section title="Status do chamado">
+          <ul className="flex flex-col divide-y divide-white/[0.06]">
+            {STATUSES.map((s) => (
+              <li
+                key={s.label}
+                className="flex items-center justify-between py-3 first:pt-0 last:pb-0"
+              >
+                <StatusTag tone={s.tone}>{s.label}</StatusTag>
+                <span className="text-xs text-fg-subtle">{s.hint}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
 
-      <Section title="Cards">
+        <Section title="Campos">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Input label="Buscar chamado" placeholder="Ex.: revisão de nota" />
+            <Input label="E-mail" hint="Use o e-mail institucional" type="email" />
+            <Input label="Matrícula" defaultValue="abc" error="Somente números" />
+            <Input label="Período" placeholder="1º ao 7º" />
+          </div>
+        </Section>
+      </div>
+
+      <Section title="Cursos" description="IFPE — Campus Garanhuns, turno noturno.">
         <div className="grid gap-4 md:grid-cols-3">
-          {Object.values(COURSES).map((course) => (
-            <GlassCard key={course.code} className="flex flex-col gap-2">
-              <GlassBadge className="self-start">{course.code}</GlassBadge>
-              <h3 className="font-semibold">{course.label}</h3>
-              <p className="text-sm text-slate-400">{course.periods} períodos · noturno</p>
-            </GlassCard>
+          {Object.values(COURSES).map((course, i) => (
+            <Card
+              key={course.code}
+              variant={i === 0 ? 'highlight' : 'inset'}
+              className="flex items-center gap-4 p-5"
+            >
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-leaf/15 text-leaf">
+                <GraduationCap className="size-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <h3 className="font-medium leading-snug">{course.label}</h3>
+                <p className="text-sm text-fg-muted">{course.periods} períodos</p>
+              </div>
+            </Card>
           ))}
         </div>
       </Section>
 
-      <Section title="Chat ativo">
-        <GlassCard variant="chat" className="flex flex-col gap-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="font-medium">Banco de Dados · ADS-N3</p>
-              <p className="text-xs text-slate-400">{ISSUE_CATEGORIES.nota_prova.label}</p>
+      <Section title="Atendimento">
+        <Card variant="inset" className="flex flex-col gap-0 overflow-hidden p-0">
+          <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] px-5 py-4">
+            <div className="flex items-center gap-3">
+              <span className="flex size-10 items-center justify-center rounded-2xl bg-white/[0.06] text-sage">
+                <BookOpen className="size-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="font-medium">Banco de Dados · ADS-N3</p>
+                <p className="text-xs text-fg-muted">{ISSUE_CATEGORIES.nota_prova.label}</p>
+              </div>
             </div>
-            <GlassBadge tone="emerald">Respondido</GlassBadge>
+            <StatusTag tone="sage">Respondido</StatusTag>
           </div>
-          <div className="flex flex-col gap-3 text-sm">
-            <p className="max-w-md self-start rounded-2xl rounded-tl-sm bg-white/10 px-4 py-2">
-              Professora, posso pedir revisão da questão 3 da prova?
-            </p>
-            <p className="max-w-md self-end rounded-2xl rounded-tr-sm bg-emerald-500/20 px-4 py-2 text-emerald-50">
-              Pode sim! Revisei e a questão vale 1,5 ponto. Já atualizei no sistema.
-            </p>
+          <div className="flex flex-col gap-4 px-5 py-6 text-sm">
+            <div className="max-w-md self-start">
+              <p className="mb-1.5 text-xs text-fg-subtle">Lucas Ferreira · 19:42</p>
+              <p className="glass rounded-2xl rounded-tl-md px-4 py-3">
+                Professora, posso pedir revisão da questão 3 da prova?
+              </p>
+            </div>
+            <div className="max-w-md self-end">
+              <p className="mb-1.5 text-right text-xs text-fg-subtle">Profa. Fernanda · 20:05</p>
+              <p className="rounded-2xl rounded-tr-md border border-leaf/25 bg-leaf/15 px-4 py-3">
+                Pode sim! Revisei e a questão vale 1,5 ponto. Já atualizei no sistema.
+              </p>
+            </div>
           </div>
-          <div className="flex gap-2">
+          <div className="flex items-center gap-3 border-t border-white/[0.06] px-5 py-4">
             <div className="flex-1">
-              <GlassInput aria-label="Mensagem" placeholder="Escreva uma mensagem…" />
+              <Input aria-label="Mensagem" placeholder="Escreva uma mensagem…" />
             </div>
-            <GlassButton aria-label="Enviar">
+            <Button aria-label="Enviar" className="h-11 w-11 px-0">
               <Send className="size-4" aria-hidden="true" />
-            </GlassButton>
+            </Button>
           </div>
-        </GlassCard>
-      </Section>
-
-      <Section title="Busca">
-        <GlassCard className="flex items-center gap-3">
-          <Search className="size-5 text-slate-400" aria-hidden="true" />
-          <p className="text-sm text-slate-400">
-            Ícones via <code className="text-slate-200">lucide-react</code>, sempre com{' '}
-            <code className="text-slate-200">aria-hidden</code> quando decorativos.
-          </p>
-        </GlassCard>
+        </Card>
       </Section>
     </div>
   );

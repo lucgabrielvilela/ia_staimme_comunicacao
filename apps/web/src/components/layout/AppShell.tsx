@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
-import { MessagesSquare } from 'lucide-react';
-import { GlassBadge } from '../ui';
+import { FluidBackground } from './FluidBackground';
 
 export interface AppShellProps {
   /** Conteúdo à direita do cabeçalho (ex.: usuário logado, ações). */
@@ -8,29 +7,39 @@ export interface AppShellProps {
   children: ReactNode;
 }
 
+function Wordmark() {
+  return (
+    <a href="/" className="flex items-center gap-2.5" aria-label="StAimme — início">
+      <span
+        aria-hidden="true"
+        className="flex size-8 items-center justify-center rounded-xl bg-gradient-to-br from-leaf to-sage font-display text-sm font-semibold text-base"
+      >
+        S
+      </span>
+      <span className="font-display text-lg font-semibold tracking-tight">StAimme</span>
+    </a>
+  );
+}
+
 export function AppShell({ headerActions, children }: AppShellProps) {
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-10 border-b border-white/10 bg-slate-950/60 backdrop-blur-lg">
+    <div className="relative flex min-h-screen flex-col">
+      <FluidBackground />
+
+      <header className="glass glass-strong sticky top-0 z-20 rounded-none border-x-0 border-t-0">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <span className="flex size-9 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-500/20 text-emerald-300">
-              <MessagesSquare className="size-5" aria-hidden="true" />
-            </span>
-            <span className="text-lg font-semibold tracking-tight">StAimme</span>
-            <GlassBadge tone="slate" className="hidden sm:inline-flex">
-              IFPE · Garanhuns
-            </GlassBadge>
+          <div className="flex items-center gap-4">
+            <Wordmark />
+            <span className="hidden h-5 w-px bg-white/10 sm:block" aria-hidden="true" />
+            <span className="hidden text-sm text-fg-muted sm:inline">IFPE — Campus Garanhuns</span>
           </div>
-          {headerActions && <div className="flex items-center gap-2">{headerActions}</div>}
+          {headerActions && <div className="flex items-center gap-3">{headerActions}</div>}
         </div>
       </header>
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">{children}</main>
 
-      <footer className="border-t border-white/10 py-6 text-center text-xs text-slate-500">
-        StAimme — Plataforma de Comunicação Acadêmica · Projeto de portfólio
-      </footer>
+      <footer className="py-8 text-center text-sm text-fg-subtle">Lucas Vilela</footer>
     </div>
   );
 }

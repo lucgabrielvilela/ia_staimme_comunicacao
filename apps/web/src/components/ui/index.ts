@@ -1,4 +1,4 @@
-export { GlassBadge, type BadgeTone, type GlassBadgeProps } from './GlassBadge';
-export { GlassButton, type GlassButtonProps } from './GlassButton';
-export { GlassCard, type GlassCardProps } from './GlassCard';
-export { GlassInput, type GlassInputProps } from './GlassInput';
+export { Button, type ButtonProps } from './Button';
+export { Card, type CardProps } from './Card';
+export { Input, type InputProps } from './Input';
+export { StatusTag, type StatusTagProps, type StatusTone } from './StatusTag';
