@@ -15,7 +15,7 @@ cursos de ADS, Eletroeletrônica e Meio Ambiente.
 3. No encerramento, e **somente nele**, a IA avalia o atendimento (relevância, clareza, utilidade e
    cordialidade). Isso mantém o custo de IA em uma chamada por chamado, não por mensagem.
 4. O backend calcula o **score mensal (0–1000)** combinando nota da IA, pontualidade e feedback do aluno.
-5. O **RH** revisa as propostas de bônus e exporta o lote em CSV.
+5. A **secretaria** organiza turmas e professores, revisa as propostas de bônus e exporta o lote em CSV.
 
 ## Stack
 
@@ -47,8 +47,8 @@ npm install
 cp apps/api/.env.example apps/api/.env
 npm run db:up        # sobe o PostgreSQL no Docker
 npm run db:migrate   # cria as tabelas
-npm run db:seed      # cursos, disciplinas, professores, alunos e RH fictícios
-npm run dev          # API em :3333 e web em :5173 (entre como Aluno, Professor ou RH)
+npm run db:seed      # cursos, disciplinas, professores, alunos e secretaria fictícios
+npm run dev          # API em :3333 e web em :5173 (entre como Aluno, Professor ou Secretaria)
 ```
 
 ## Scripts

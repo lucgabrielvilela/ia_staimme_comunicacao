@@ -18,9 +18,17 @@ com diferenciais de portfólio incluídos.
 
 ## Sprint 2 — Auth e Navegação (Fase 2) ✅
 
-- Login simulado com troca de perfil (Aluno / Professor / RH)
+- Login simulado com troca de perfil (Aluno / Professor / Secretaria)
 - Rotas protegidas por perfil
 - **Diferencial:** botões "Entrar como…" com dados demo prontos
+
+## Sprint 2.5 — Cadastro e gestão pela Secretaria
+
+- Login real com e-mail e senha (hash), mantendo o acesso de demonstração para visitantes
+- Cadastro do aluno: nome, e-mail, senha, curso e período
+- Painel da secretaria: cadastrar professores, disciplinas e turmas e vincular professor à disciplina
+- Primeiro acesso do professor: a secretaria cadastra o e-mail e o professor define a senha
+- Aluno vê automaticamente as disciplinas e professores da sua turma
 
 ## Sprint 3 — Chat e Atendimento (Fase 3)
 
@@ -35,11 +43,11 @@ com diferenciais de portfólio incluídos.
 - **Diferencial:** IA à prova de falha — validação zod do JSON, média ponderada recalculada no backend, retry em fila se a chamada falhar
 - **Diferencial:** score explicável — rationale da IA + conta do score visíveis ao professor
 
-## Sprint 5 — Score, Bônus e RH (Fase 5)
+## Sprint 5 — Score, Bônus e Secretaria (Fase 5)
 
 - Motor de score mensal (0–1000) e tabela de bônus
 - Painel do professor (score acumulado + prévia do bônus)
-- Painel do RH: aprovar/rejeitar proposta com comentário e histórico, exportar CSV
+- Painel da secretaria: aprovar/rejeitar proposta com comentário e histórico, exportar CSV
 - **Diferencial:** testes unitários do motor de score + badge de cobertura
 - **Diferencial:** deploy gratuito (Vercel + Render/Fly + Neon) e README com GIF, diagrama e decisões técnicas
 
@@ -57,5 +65,6 @@ com diferenciais de portfólio incluídos.
 | Feedback do aluno (0–100)     | estrelas 1–5 → 0–100                                     | Sprint 3 |
 | Encerramento automático       | 7 dias sem atividade após resposta                       | Sprint 4 |
 | Status `answered`             | quando o professor envia a 1ª resposta                   | Sprint 3 |
+| Perfil RH do documento        | renomeado para Secretaria (contexto acadêmico)           | Sprint 2 |
 | Papel `manager`               | fora do MVP                                              | —        |
 | `overall_ai_score`            | sempre recalculado no backend pelos pesos                | Sprint 4 |
