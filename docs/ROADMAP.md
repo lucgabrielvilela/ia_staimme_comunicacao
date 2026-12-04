@@ -13,7 +13,7 @@ com diferenciais de portfólio incluídos.
 
 ## Sprint 1 — Design System (Fase 1) ✅
 
-- Tailwind CSS 4 com paleta própria em tons de verde sobre fundo branco (substitui o glassmorphism do documento)
+- Tailwind CSS 4 com tema escuro grafite, vidro fluido inspirado no One UI e verde como destaque
 - `Button`, `Card`, `Input`, `StatusTag`, layout base e página do design system
 
 ## Sprint 2 — Auth e Navegação (Fase 2)
