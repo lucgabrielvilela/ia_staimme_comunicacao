@@ -1,8 +1,20 @@
 import { Link } from 'react-router';
-import { ISSUE_CATEGORIES, type ConversationSummary } from '@staimme/shared';
+import { ISSUE_CATEGORIES, slaStatus, type ConversationSummary } from '@staimme/shared';
+import { cn } from '../../lib/cn';
 import { ChevronRight } from 'lucide-react';
 import { timeAgo } from '../../lib/format';
 import { ConversationStatus } from './ConversationStatus';
+
+/** Para o professor, destaca o que ainda precisa de resposta. */
+function tone(c: ConversationSummary, show: 'teacher' | 'student') {
+  if (c.status === 'closed') return 'border-ink/[0.06] bg-ink/[0.03] opacity-75 hover:opacity-100';
+  if (show === 'student' && c.status === 'open') {
+    return slaStatus(c.createdAt, c.firstResponseAt) === 'overdue'
+      ? 'border-danger/30 border-l-4 border-l-danger bg-danger/[0.06]'
+      : 'border-leaf/30 border-l-4 border-l-leaf bg-mint/50';
+  }
+  return 'border-ink/10 bg-white/80';
+}
 
 export function ConversationList({
   conversations,
@@ -28,7 +40,10 @@ export function ConversationList({
         <li key={c.id}>
           <Link
             to={`/chamados/${c.id}`}
-            className="group flex items-center gap-4 rounded-xl border border-ink/10 bg-white/80 px-4 py-3.5 shadow-[0_1px_2px_rgb(28_42_32/0.05)] transition-all hover:border-leaf/40 hover:bg-white hover:shadow-md"
+            className={cn(
+              'group flex items-center gap-4 rounded-xl border px-4 py-3.5 shadow-[0_1px_2px_rgb(28_42_32/0.05)] transition-all hover:shadow-md',
+              tone(c, show),
+            )}
           >
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <div className="flex items-start justify-between gap-4">

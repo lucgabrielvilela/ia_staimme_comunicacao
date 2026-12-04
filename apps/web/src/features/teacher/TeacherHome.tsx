@@ -6,6 +6,7 @@ import {
   ISSUE_CATEGORY_TYPES,
   monthKey,
   slaStatus,
+  type ConversationSummary,
 } from '@staimme/shared';
 import { ArrowRight } from 'lucide-react';
 import { Card, Select } from '../../components/ui';
@@ -23,6 +24,12 @@ const TABS = [
   ['closed', 'Encerrados'],
 ] as const;
 
+/** Atrasados primeiro, depois os que aguardam resposta, depois o resto. */
+function priority(c: ConversationSummary) {
+  if (c.status !== 'open') return 2;
+  return slaStatus(c.createdAt, c.firstResponseAt) === 'overdue' ? 0 : 1;
+}
+
 export function TeacherHome() {
   const user = useAuthStore((s) => s.user)!;
   const { data = [], isPending } = useConversations();
@@ -36,9 +43,11 @@ export function TeacherHome() {
   const late = waiting.filter((c) => slaStatus(c.createdAt, c.firstResponseAt) === 'overdue');
   const groups = useMemo(() => [...new Set(data.map((c) => c.classGroup))].sort(), [data]);
 
-  const visible = (tab === 'open' ? open : data.filter((c) => c.status === 'closed')).filter(
-    (c) => (!classGroup || c.classGroup === classGroup) && (!category || c.category === category),
-  );
+  const visible = (tab === 'open' ? open : data.filter((c) => c.status === 'closed'))
+    .filter(
+      (c) => (!classGroup || c.classGroup === classGroup) && (!category || c.category === category),
+    )
+    .sort((a, b) => priority(a) - priority(b));
 
   return (
     <div className="flex flex-col gap-6">
