@@ -12,6 +12,7 @@ import { ChevronRight } from 'lucide-react';
 import { RoleIcon } from '../components/auth/RoleIcon';
 import { Card } from '../components/ui';
 import { api } from '../lib/api';
+import { initials } from '../lib/initials';
 import { cn } from '../lib/cn';
 import { useAuthStore } from '../stores/auth';
 
@@ -134,15 +135,4 @@ export function LoginPage() {
       </div>
     </div>
   );
-}
-
-export function initials(name: string): string {
-  const parts = name
-    .replace(/^(Prof\.|Profa\.)\s*/, '')
-    .replace(/\s*\(.*\)$/, '')
-    .split(' ')
-    .filter(Boolean);
-  return (
-    (parts[0]?.[0] ?? '') + (parts.length > 1 ? (parts.at(-1)?.[0] ?? '') : '')
-  ).toUpperCase();
 }
