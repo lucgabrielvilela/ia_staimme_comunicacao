@@ -35,6 +35,7 @@ describe('LoginPage', () => {
     vi.stubGlobal('fetch', fetchMock);
     renderLogin();
 
+    await userEvent.click(screen.getByRole('tab', { name: 'Entrar com e-mail' }));
     await userEvent.type(screen.getByLabelText('E-mail'), 'lucas@x.br');
     await userEvent.type(screen.getByLabelText('Senha'), 'senha-forte');
     await userEvent.click(screen.getByRole('button', { name: 'Entrar' }));
@@ -55,6 +56,7 @@ describe('LoginPage', () => {
         .mockResolvedValueOnce(json({ error: 'E-mail ou senha incorretos' }, 401)),
     );
     renderLogin();
+    await userEvent.click(screen.getByRole('tab', { name: 'Entrar com e-mail' }));
     await userEvent.type(screen.getByLabelText('E-mail'), 'x@x.br');
     await userEvent.type(screen.getByLabelText('Senha'), 'errada');
     await userEvent.click(screen.getByRole('button', { name: 'Entrar' }));

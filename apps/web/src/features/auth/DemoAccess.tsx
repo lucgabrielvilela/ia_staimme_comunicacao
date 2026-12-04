@@ -4,7 +4,6 @@ import { ChevronRight } from 'lucide-react';
 import { api } from '../../lib/api';
 import { cn } from '../../lib/cn';
 import { initials } from '../../lib/initials';
-import { Card } from '../../components/ui';
 import { RoleIcon } from './RoleIcon';
 import { useSignIn } from './useSignIn';
 
@@ -33,20 +32,11 @@ export function DemoAccess({ className }: { className?: string }) {
   const message = loadError ?? error;
 
   return (
-    <Card className={cn('flex flex-col gap-3 p-5 sm:p-6', className)}>
-      <div className="flex flex-col gap-1">
-        <h2 className="font-display text-xl font-semibold tracking-tight">
-          Explorar como visitante
-        </h2>
-        <p className="text-sm text-fg-muted">
-          Escolha um perfil de demonstração e entre sem senha.
-        </p>
-      </div>
-
+    <div className={cn('flex flex-col gap-3', className)}>
       <div
         role="tablist"
         aria-label="Perfil"
-        className="grid grid-cols-3 gap-1 rounded-2xl bg-ink/[0.04] p-1"
+        className="grid grid-cols-3 gap-1 rounded-full bg-ink/[0.05] p-1"
       >
         {USER_ROLES.map((r) => (
           <button
@@ -56,8 +46,8 @@ export function DemoAccess({ className }: { className?: string }) {
             aria-selected={role === r}
             onClick={() => setRole(r)}
             className={cn(
-              'flex items-center justify-center gap-2 rounded-xl py-2 text-sm transition-colors',
-              role === r ? 'bg-ink/10 text-fg shadow-sm' : 'text-fg-muted hover:text-fg',
+              'flex items-center justify-center gap-1.5 rounded-full py-1.5 text-sm transition-all',
+              role === r ? 'bg-white font-medium text-fg shadow-sm' : 'text-fg-muted hover:text-fg',
             )}
           >
             <RoleIcon role={r} className="size-4" />
@@ -73,7 +63,7 @@ export function DemoAccess({ className }: { className?: string }) {
       )}
 
       <ul
-        className="flex max-h-72 min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto pr-1 [scrollbar-width:thin] md:max-h-none"
+        className="flex max-h-72 min-h-0 flex-1 -mx-2 flex-col gap-0.5 overflow-y-auto pr-1 [scrollbar-width:thin] md:max-h-none"
         aria-label={`Perfis de ${ROLE_INFO[role].label}`}
       >
         {users === null && !loadError
@@ -111,6 +101,6 @@ export function DemoAccess({ className }: { className?: string }) {
               </li>
             ))}
       </ul>
-    </Card>
+    </div>
   );
 }

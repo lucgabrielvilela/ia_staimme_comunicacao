@@ -5,6 +5,9 @@
  * sobre um fundo com manchas suaves de verde. O verde da paleta é o destaque;
  * os tons de texto foram escolhidos para ter bom contraste no fundo claro.
  */
+/* Telas com altura folgada (o painel do login mostra mais detalhes). */
+@custom-variant tall (@media (min-height: 46rem));
+
 @theme {
   --color-canvas: #edf1e8;
   --color-surface: #ffffff;
@@ -32,6 +35,7 @@
   --animate-drift: drift 38s ease-in-out infinite alternate;
   --animate-fade-up: fade-up 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) both;
   --animate-pop: pop 0.25s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  --animate-float: float 7s ease-in-out infinite;
   --animate-grow: grow 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 
   @keyframes fade-up {
@@ -45,6 +49,12 @@
     from {
       opacity: 0;
       transform: translateY(4px) scale(0.97);
+    }
+  }
+
+  @keyframes float {
+    50% {
+      transform: translateY(-6px);
     }
   }
 

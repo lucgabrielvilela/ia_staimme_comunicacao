@@ -1,13 +1,22 @@
-import type { FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Link, Navigate } from 'react-router';
 import { ROLE_INFO } from '@staimme/shared';
-import { AuthCard, linkClass } from './AuthCard';
+import { linkClass } from './AuthCard';
+import { LoginHero } from './LoginHero';
+import { cn } from '../../lib/cn';
 import { DemoAccess } from './DemoAccess';
 import { useSignIn } from './useSignIn';
 import { Button, Input } from '../../components/ui';
 import { useAuthStore } from '../../stores/auth';
 
+const MODES = [
+  ['demo', 'Visitante'],
+  ['login', 'Entrar com e-mail'],
+] as const;
+
 export function LoginPage() {
+  // Quem chega pelo portfólio quer explorar, então o acesso de visitante vem primeiro.
+  const [mode, setMode] = useState<'demo' | 'login'>('demo');
   const currentUser = useAuthStore((s) => s.user);
   const { submit, pending, error, fields } = useSignIn('/auth/login');
 
@@ -19,46 +28,61 @@ export function LoginPage() {
   }
 
   return (
-    <div className="mx-auto -mt-3 flex min-h-[calc(100dvh-12rem)] max-w-4xl flex-col justify-center gap-4">
-      <div className="flex flex-col items-center gap-0.5 text-center">
-        <h1 className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight">
-          <img src="/logo.png" alt="" width={28} height={28} className="size-7 rounded-[7px]" />
-          Acesse o StAimme
-        </h1>
-        <p className="text-sm text-fg-muted">
-          Dúvidas acadêmicas direto com o professor, organizadas por turma e assunto.
-        </p>
-      </div>
+    <div className="mx-auto -mt-3 grid max-w-5xl gap-4 md:h-[min(34rem,calc(100dvh-8.5rem))] md:grid-cols-[1.1fr_1fr]">
+      <LoginHero />
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <AuthCard
-          title="Entrar"
-          description="Use o e-mail e a senha da sua conta."
-          error={error}
-          footer={
-            <div className="flex flex-col gap-1">
-              <p>
-                Aluno sem conta?{' '}
-                <Link to="/cadastro" className={linkClass}>
-                  Criar conta
-                </Link>
-              </p>
-              <p>
-                Professor com código da secretaria?{' '}
-                <Link to="/primeiro-acesso" className={linkClass}>
-                  Primeiro acesso
-                </Link>
-              </p>
-            </div>
-          }
+      <section className="glass flex min-h-0 flex-col gap-5 rounded-[1.75rem] p-6 sm:p-7">
+        <div className="flex flex-col gap-1">
+          <h2 className="font-display text-2xl font-semibold tracking-tight">Boas-vindas</h2>
+          <p className="text-sm text-fg-muted">
+            {mode === 'demo'
+              ? 'Escolha um perfil de demonstração e entre sem senha.'
+              : 'Use o e-mail e a senha da sua conta.'}
+          </p>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label="Forma de acesso"
+          className="grid grid-cols-2 gap-1 rounded-full bg-ink/[0.05] p-1"
         >
+          {MODES.map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={mode === key}
+              onClick={() => setMode(key)}
+              className={cn(
+                'rounded-full py-2 text-sm transition-all',
+                mode === key
+                  ? 'bg-leaf font-medium text-white shadow-sm'
+                  : 'text-fg-muted hover:text-fg',
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {/* Os dois painéis ficam montados; só o ativo aparece. */}
+        <DemoAccess className={cn('min-h-0 flex-1', mode !== 'demo' && 'hidden')} />
+
+        <div className={cn('flex flex-col gap-4', mode !== 'login' && 'hidden')}>
+          {error && (
+            <p
+              role="alert"
+              className="rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger"
+            >
+              {error}
+            </p>
+          )}
           <form onSubmit={onSubmit} className="flex flex-col gap-3" noValidate>
             <Input
               label="E-mail"
               name="email"
               type="email"
               autoComplete="email"
-              className="h-10"
               required
               error={fields.email}
             />
@@ -67,7 +91,6 @@ export function LoginPage() {
               name="password"
               type="password"
               autoComplete="current-password"
-              className="h-10"
               required
               error={fields.password}
             />
@@ -75,12 +98,22 @@ export function LoginPage() {
               Entrar
             </Button>
           </form>
-        </AuthCard>
-
-        <div className="md:relative">
-          <DemoAccess className="md:absolute md:inset-0" />
+          <div className="flex flex-col gap-1 border-t border-ink/[0.08] pt-4 text-sm text-fg-muted">
+            <p>
+              Aluno sem conta?{' '}
+              <Link to="/cadastro" className={linkClass}>
+                Criar conta
+              </Link>
+            </p>
+            <p>
+              Professor com código da secretaria?{' '}
+              <Link to="/primeiro-acesso" className={linkClass}>
+                Primeiro acesso
+              </Link>
+            </p>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
