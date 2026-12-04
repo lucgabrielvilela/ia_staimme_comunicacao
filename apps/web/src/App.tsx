@@ -1,29 +1,20 @@
-import { useEffect, useState } from 'react';
-import { COURSES } from '@staimme/shared';
+import { AppShell } from './components/layout/AppShell';
+import { GlassBadge } from './components/ui';
+import { useApiStatus, type ApiStatus } from './hooks/useApiStatus';
+import { DesignSystemPage } from './pages/DesignSystemPage';
 
-type ApiStatus = 'carregando' | 'online' | 'offline';
+const STATUS_TONE = { carregando: 'slate', online: 'emerald', offline: 'rose' } as const;
+
+function ApiStatusBadge({ status }: { status: ApiStatus }) {
+  return <GlassBadge tone={STATUS_TONE[status]}>API {status}</GlassBadge>;
+}
 
 export function App() {
-  const [apiStatus, setApiStatus] = useState<ApiStatus>('carregando');
-
-  useEffect(() => {
-    fetch('/api/health')
-      .then((res) => setApiStatus(res.ok ? 'online' : 'offline'))
-      .catch(() => setApiStatus('offline'));
-  }, []);
+  const apiStatus = useApiStatus();
 
   return (
-    <main>
-      <h1>StAimme</h1>
-      <p>Plataforma de comunicação acadêmica — IFPE Campus Garanhuns</p>
-      <p>API: {apiStatus}</p>
-      <ul>
-        {Object.values(COURSES).map((course) => (
-          <li key={course.code}>
-            {course.label} — {course.periods} períodos
-          </li>
-        ))}
-      </ul>
-    </main>
+    <AppShell headerActions={<ApiStatusBadge status={apiStatus} />}>
+      <DesignSystemPage />
+    </AppShell>
   );
 }

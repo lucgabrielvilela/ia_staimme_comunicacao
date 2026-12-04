@@ -21,7 +21,7 @@ cursos de ADS, Eletroeletrônica e Meio Ambiente.
 
 | Camada    | Tecnologias                                     |
 | --------- | ----------------------------------------------- |
-| Frontend  | React 19, TypeScript, Vite                      |
+| Frontend  | React 19, TypeScript, Vite, Tailwind CSS 4      |
 | Backend   | Node.js, Express 5, TypeScript, zod             |
 | Banco     | PostgreSQL 17, Prisma 7                         |
 | Qualidade | Vitest, ESLint, Prettier, GitHub Actions        |

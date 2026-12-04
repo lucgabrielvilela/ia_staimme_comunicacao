@@ -3,7 +3,7 @@
 Plano de 6 sprints (~1 semana cada) baseado no Documento de Requisitos v1.0,
 com diferenciais de portfólio incluídos.
 
-## Sprint 0 — Fundação
+## Sprint 0 — Fundação ✅
 
 - Monorepo: `apps/web` (React + Vite + TS), `apps/api` (Express + TS), `packages/shared` (tipos + schemas zod)
 - PostgreSQL + Prisma, seed com cursos, turmas, disciplinas e professores do IFPE Garanhuns
@@ -11,7 +11,7 @@ com diferenciais de portfólio incluídos.
 - README inicial
 - **Diferencial:** tipos e schemas compartilhados entre front e back (fonte única)
 
-## Sprint 1 — Design System (Fase 1)
+## Sprint 1 — Design System (Fase 1) ✅
 
 - Tailwind + tokens glassmorphism do documento
 - `GlassCard`, `GlassButton`, `GlassInput`, `GlassBadge`, layout base
