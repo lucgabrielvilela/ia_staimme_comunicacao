@@ -31,7 +31,7 @@ export function ScoreParts({ score, compact }: { score: Breakdown; compact?: boo
               <span className="text-fg-subtle"> × {weight}</span>
             </span>
           </dt>
-          <dd className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+          <dd className="h-1.5 overflow-hidden rounded-full bg-ink/[0.06]">
             <div className="h-full rounded-full bg-leaf" style={{ width: `${score[key]}%` }} />
           </dd>
         </div>
@@ -52,7 +52,9 @@ export function TierScale({ score }: { score: number }) {
             key={t.label}
             className={cn(
               'flex flex-col gap-0.5 rounded-lg border px-3 py-2 text-xs',
-              active ? 'border-leaf/40 bg-leaf/12 text-fg' : 'border-white/[0.06] text-fg-subtle',
+              active
+                ? 'border-leaf/40 bg-leaf/12 text-fg'
+                : 'border-ink/10 bg-white/60 text-fg-muted',
             )}
           >
             <span className="font-medium">{t.label}</span>

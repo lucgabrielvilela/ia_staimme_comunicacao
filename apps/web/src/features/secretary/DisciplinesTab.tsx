@@ -117,7 +117,7 @@ export function DisciplinesTab() {
             aria-pressed={filter === c}
             onClick={() => setFilter(c)}
             className={`rounded-xl px-3.5 py-1.5 text-sm transition-colors ${
-              filter === c ? 'bg-white/10 text-fg' : 'text-fg-muted hover:text-fg'
+              filter === c ? 'bg-ink/10 text-fg' : 'text-fg-muted hover:text-fg'
             }`}
           >
             {c === 'all' ? 'Todos os cursos' : COURSES[c].label}
@@ -139,19 +139,22 @@ export function DisciplinesTab() {
               <h3 className="font-display font-medium">
                 {COURSES[items[0]!.course].label} · {items[0]!.period}º período
               </h3>
-              <span className="font-mono text-xs text-fg-subtle">{classGroup}</span>
+              <span className="font-mono text-sm text-fg-muted">{classGroup}</span>
             </div>
-            <ul className="divide-y divide-white/[0.06]">
+            <ul className="flex flex-col gap-2">
               {items.map((d) => (
-                <li key={d.id} className="flex flex-wrap items-center gap-3 py-3">
-                  <p className="min-w-40 flex-1 text-sm">{d.name}</p>
+                <li
+                  key={d.id}
+                  className="flex flex-wrap items-center gap-3 rounded-xl border border-ink/10 bg-white/80 px-4 py-2.5"
+                >
+                  <p className="min-w-40 flex-1 font-medium">{d.name}</p>
                   <div className="w-56">
                     <Select
                       aria-label={`Professor de ${d.name}`}
                       value={d.teacher.id}
                       onChange={(e) => update.mutate({ id: d.id, teacherId: e.target.value })}
                       options={teacherOptions}
-                      className="h-9 text-xs"
+                      className="h-9 text-sm"
                     />
                   </div>
                   <Button

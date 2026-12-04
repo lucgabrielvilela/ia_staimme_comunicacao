@@ -64,12 +64,15 @@ export function TeachersTab() {
         <h2 className="font-display text-lg font-medium">Professores</h2>
         {teachers.isPending && <p className="py-4 text-sm text-fg-muted">Carregando…</p>}
         {teachers.error && <p className="text-sm text-danger">{teachers.error.message}</p>}
-        <ul className="divide-y divide-white/[0.06]">
+        <ul className="flex flex-col gap-2">
           {teachers.data?.map((t) => (
-            <li key={t.id} className="flex flex-wrap items-center gap-x-6 gap-y-2 py-3.5">
+            <li
+              key={t.id}
+              className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-ink/10 bg-white/80 px-4 py-3"
+            >
               <div className="min-w-0 flex-1">
                 <p className="font-medium">{t.name}</p>
-                <p className="truncate text-xs text-fg-subtle">{t.email}</p>
+                <p className="truncate text-sm text-fg-muted">{t.email}</p>
               </div>
               <span className="text-sm text-fg-muted">
                 {t.disciplineCount} {t.disciplineCount === 1 ? 'disciplina' : 'disciplinas'}

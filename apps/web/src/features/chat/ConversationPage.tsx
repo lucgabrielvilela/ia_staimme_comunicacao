@@ -5,6 +5,7 @@ import { ArrowLeft, Send, Star } from 'lucide-react';
 import { Button, Card, Textarea } from '../../components/ui';
 import { cn } from '../../lib/cn';
 import { formatTime } from '../../lib/format';
+import { initials } from '../../lib/initials';
 import { useAuthStore } from '../../stores/auth';
 import { useCloseConversation, useConversation, useSendFeedback, useSendMessage } from './api';
 import { ConversationStatus } from './ConversationStatus';
@@ -24,7 +25,7 @@ function Evaluation({ conversation }: { conversation: ConversationDetail }) {
       <div className="flex items-baseline justify-between gap-4">
         <h2 className="font-medium">Avaliação do atendimento</h2>
         {e.provider && (
-          <span className="text-xs text-fg-subtle">
+          <span className="text-sm text-fg-muted">
             {e.provider === 'gemini' ? 'Gemini' : 'avaliador local'}
           </span>
         )}
@@ -52,7 +53,7 @@ function Evaluation({ conversation }: { conversation: ConversationDetail }) {
                   </span>
                   <span className="text-fg">{e.criteria![key]}</span>
                 </dt>
-                <dd className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+                <dd className="h-1.5 overflow-hidden rounded-full bg-ink/[0.06]">
                   <div
                     className="h-full rounded-full bg-leaf"
                     style={{ width: `${e.criteria![key]}%` }}
@@ -110,7 +111,7 @@ function Feedback({ conversation }: { conversation: ConversationDetail }) {
               'rounded-xl border px-4 py-2 text-sm transition-colors',
               resolved === value
                 ? 'border-leaf/50 bg-leaf/15'
-                : 'border-white/10 text-fg-muted hover:text-fg',
+                : 'border-ink/10 text-fg-muted hover:text-fg',
             )}
           >
             {value ? 'Resolveu' : 'Não resolveu'}
@@ -181,46 +182,59 @@ export function ConversationPage() {
         >
           <ArrowLeft className="size-4" aria-hidden="true" /> Voltar
         </Link>
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
+        <Card className="flex flex-wrap items-start justify-between gap-4 p-5">
+          <div className="flex flex-col gap-1">
             <h1 className="font-display text-2xl font-semibold tracking-tight">
               {c.suggestedTopic}
             </h1>
-            <p className="text-sm text-fg-muted">
-              {c.discipline.name} · {c.classGroup} · {ISSUE_CATEGORIES[c.category].label}
+            <p className="text-fg-muted">
+              <span className="font-medium text-fg">{c.discipline.name}</span> · {c.classGroup} ·{' '}
+              {ISSUE_CATEGORIES[c.category].label}
             </p>
           </div>
           <ConversationStatus conversation={c} />
-        </div>
+        </Card>
       </div>
 
-      <Card variant="inset" className="flex flex-col gap-4 p-5">
+      <ol className="flex flex-col gap-3" aria-label="Mensagens">
         {c.messages.map((m) => {
-          const mine = m.senderId === user.id;
+          const fromTeacher = m.senderId === c.teacher.id;
+          const author = fromTeacher ? c.teacher : c.student;
           return (
-            <div
+            <li
               key={m.id}
               className={cn(
-                'flex max-w-[85%] flex-col gap-1',
-                mine ? 'self-end items-end' : 'self-start',
+                'flex flex-col gap-2.5 rounded-2xl border px-5 py-4',
+                fromTeacher
+                  ? 'border-leaf/30 bg-mint/45 sm:ml-10'
+                  : 'border-ink/10 bg-white/85 sm:mr-10',
               )}
             >
-              <span className="text-xs text-fg-subtle">
-                {mine ? 'Você' : other.name} · {formatTime(m.createdAt)}
-              </span>
-              <p
-                className={cn(
-                  'rounded-2xl px-4 py-2.5 text-sm whitespace-pre-wrap',
-                  mine ? 'rounded-tr-md border border-leaf/25 bg-leaf/15' : 'glass rounded-tl-md',
-                )}
-              >
-                {m.content}
-              </p>
-            </div>
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className={cn(
+                      'flex size-8 items-center justify-center rounded-full text-xs font-semibold',
+                      fromTeacher ? 'bg-leaf text-white' : 'bg-ink/[0.08] text-fg',
+                    )}
+                  >
+                    {initials(author.name)}
+                  </span>
+                  <span className="font-semibold">
+                    {m.senderId === user.id ? 'Você' : author.name}
+                  </span>
+                  <span className="text-sm text-fg-muted">
+                    {fromTeacher ? 'Professor' : 'Aluno'}
+                  </span>
+                </div>
+                <span className="text-sm text-fg-muted">{formatTime(m.createdAt)}</span>
+              </div>
+              <p className="leading-relaxed whitespace-pre-wrap text-fg">{m.content}</p>
+            </li>
           );
         })}
-        <div ref={bottom} />
-      </Card>
+      </ol>
+      <div ref={bottom} />
 
       {c.status !== 'closed' && (
         <form onSubmit={onSubmit} className="flex flex-col gap-3">
@@ -235,7 +249,7 @@ export function ConversationPage() {
             }}
           />
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs text-fg-subtle">Ctrl + Enter para enviar</span>
+            <span className="text-sm text-fg-muted">Ctrl + Enter para enviar</span>
             <div className="flex gap-2">
               {isTeacher && (
                 <Button

@@ -55,13 +55,16 @@ export function ScorePage() {
             {!s.items.length && (
               <p className="py-6 text-sm text-fg-muted">Nenhum atendimento encerrado neste mês.</p>
             )}
-            <ul className="divide-y divide-white/[0.06]">
+            <ul className="flex flex-col gap-2.5">
               {s.items.map((i) => (
-                <li key={i.conversationId} className="flex flex-col gap-1.5 py-4">
+                <li
+                  key={i.conversationId}
+                  className="flex flex-col gap-1.5 rounded-xl border border-ink/10 bg-white/80 px-4 py-3.5"
+                >
                   <div className="flex items-start justify-between gap-4">
                     <Link
                       to={`/chamados/${i.conversationId}`}
-                      className="font-medium hover:text-leaf"
+                      className="font-semibold hover:text-leaf"
                     >
                       {i.suggestedTopic}
                     </Link>
@@ -74,7 +77,7 @@ export function ScorePage() {
                       {i.aiScore?.toFixed(0) ?? '—'}
                     </span>
                   </div>
-                  <p className="text-xs text-fg-subtle">
+                  <p className="text-sm text-fg-muted">
                     {i.discipline} · 1ª resposta em{' '}
                     {i.responseHours === null ? '—' : `${i.responseHours.toFixed(1)}h`} ·{' '}
                     {i.rating ? `${i.rating}★ do aluno` : 'sem avaliação do aluno'}

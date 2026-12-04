@@ -10,7 +10,7 @@ function shift(month: string, delta: number) {
 export function MonthPicker({ month, onChange }: { month: string; onChange: (m: string) => void }) {
   const current = monthKey();
   const button =
-    'flex size-9 items-center justify-center rounded-lg text-fg-muted transition-colors hover:bg-white/[0.06] hover:text-fg disabled:opacity-30';
+    'flex size-9 items-center justify-center rounded-lg text-fg-muted transition-colors hover:bg-ink/[0.06] hover:text-fg disabled:opacity-30';
   return (
     <div className="glass flex items-center gap-1 rounded-xl p-1">
       <button

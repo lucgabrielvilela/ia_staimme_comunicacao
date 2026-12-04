@@ -13,7 +13,7 @@ const chip = (active: boolean) =>
     'rounded-xl border px-3.5 py-2 text-left text-sm transition-colors',
     active
       ? 'border-leaf/50 bg-leaf/15 text-fg'
-      : 'border-white/10 bg-white/[0.03] text-fg-muted hover:border-white/20 hover:text-fg',
+      : 'border-ink/10 bg-ink/[0.03] text-fg-muted hover:border-ink/20 hover:text-fg',
   );
 
 const OTHER = '__outro__';

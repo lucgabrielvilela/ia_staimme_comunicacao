@@ -46,7 +46,7 @@ export function DemoAccess() {
       <div
         role="tablist"
         aria-label="Perfil"
-        className="grid grid-cols-3 gap-1 rounded-2xl bg-white/[0.04] p-1"
+        className="grid grid-cols-3 gap-1 rounded-2xl bg-ink/[0.04] p-1"
       >
         {USER_ROLES.map((r) => (
           <button
@@ -57,7 +57,7 @@ export function DemoAccess() {
             onClick={() => setRole(r)}
             className={cn(
               'flex items-center justify-center gap-2 rounded-xl py-2 text-sm transition-colors',
-              role === r ? 'bg-white/10 text-fg shadow-sm' : 'text-fg-muted hover:text-fg',
+              role === r ? 'bg-ink/10 text-fg shadow-sm' : 'text-fg-muted hover:text-fg',
             )}
           >
             <RoleIcon role={r} className="size-4" />
@@ -78,7 +78,7 @@ export function DemoAccess() {
       >
         {users === null && !loadError
           ? Array.from({ length: 4 }, (_, i) => (
-              <li key={i} className="h-14 animate-pulse rounded-2xl bg-white/[0.04]" />
+              <li key={i} className="h-14 animate-pulse rounded-2xl bg-ink/[0.04]" />
             ))
           : roleUsers.map((user) => (
               <li key={user.id}>
@@ -92,16 +92,16 @@ export function DemoAccess() {
                   aria-busy={pendingId === user.id || undefined}
                   className={cn(
                     'group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors',
-                    'hover:bg-white/[0.06] focus-visible:bg-white/[0.06] focus-visible:outline-none',
+                    'hover:bg-ink/[0.06] focus-visible:bg-ink/[0.06] focus-visible:outline-none',
                     'disabled:cursor-wait disabled:opacity-60',
                   )}
                 >
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-sm font-medium text-sage">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-ink/[0.06] text-sm font-medium text-sage">
                     {initials(user.name)}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium">{user.name}</span>
-                    <span className="block truncate text-xs text-fg-subtle">{describe(user)}</span>
+                    <span className="block truncate text-sm text-fg-muted">{describe(user)}</span>
                   </span>
                   <ChevronRight
                     aria-hidden="true"

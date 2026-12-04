@@ -14,9 +14,9 @@ function Review({ row, month }: { row: TeacherScore; month: string }) {
   const [comment, setComment] = useState(row.proposal?.comment ?? '');
 
   return (
-    <div className="flex flex-col gap-4 border-t border-white/[0.06] pt-4">
+    <div className="flex flex-col gap-4 border-t border-ink/[0.06] pt-4">
       <ScoreParts score={row} />
-      <p className="text-xs text-fg-subtle">
+      <p className="text-sm text-fg-muted">
         {row.conversations} atendimentos encerrados · {row.evaluated} avaliados pela IA ·{' '}
         {row.rated} avaliados por alunos
       </p>

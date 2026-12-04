@@ -32,7 +32,7 @@ export function AuthCard({
       )}
       {children}
       {footer && (
-        <div className="border-t border-white/[0.06] pt-5 text-sm text-fg-muted">{footer}</div>
+        <div className="border-t border-ink/[0.06] pt-5 text-sm text-fg-muted">{footer}</div>
       )}
     </Card>
   );

@@ -33,7 +33,7 @@ export function SecretaryPage() {
             onClick={() => setTab(id)}
             className={cn(
               'flex items-center gap-2 rounded-xl px-4 py-2 text-sm transition-colors',
-              tab === id ? 'bg-white/10 text-fg' : 'text-fg-muted hover:text-fg',
+              tab === id ? 'bg-ink/10 text-fg' : 'text-fg-muted hover:text-fg',
             )}
           >
             <Icon className="size-4" aria-hidden="true" />

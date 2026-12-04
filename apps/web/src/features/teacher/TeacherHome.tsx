@@ -80,7 +80,7 @@ export function TeacherHome() {
                 onClick={() => setTab(key)}
                 className={cn(
                   'rounded-lg px-3.5 py-1.5 text-sm transition-colors',
-                  tab === key ? 'bg-white/[0.08] text-fg' : 'text-fg-muted hover:text-fg',
+                  tab === key ? 'bg-ink/[0.08] text-fg' : 'text-fg-muted hover:text-fg',
                 )}
               >
                 {label}

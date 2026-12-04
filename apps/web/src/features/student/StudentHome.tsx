@@ -47,11 +47,14 @@ export function StudentHome() {
               Sua turma ainda não tem disciplinas cadastradas pela secretaria.
             </p>
           )}
-          <ul className="divide-y divide-white/[0.06]">
+          <ul className="flex flex-col gap-2">
             {disciplines.data?.map((d) => (
-              <li key={d.id} className="flex flex-col py-2.5">
-                <span className="text-sm">{d.name}</span>
-                <span className="text-xs text-fg-muted">{d.teacher.name}</span>
+              <li
+                key={d.id}
+                className="flex flex-col gap-0.5 rounded-xl border border-ink/10 bg-white/80 px-4 py-3"
+              >
+                <span className="font-medium">{d.name}</span>
+                <span className="text-sm text-fg-muted">{d.teacher.name}</span>
               </li>
             ))}
           </ul>

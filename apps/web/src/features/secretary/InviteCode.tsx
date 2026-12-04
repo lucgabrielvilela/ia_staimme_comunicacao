@@ -25,7 +25,7 @@ export function InviteCode({ invite, onClose }: { invite: TeacherInvite; onClose
           Código de primeiro acesso de <span className="text-fg">{invite.teacher.name}</span>
         </p>
         <p className="font-mono text-3xl tracking-[0.3em] text-leaf">{invite.code}</p>
-        <p className="text-xs text-fg-subtle">
+        <p className="text-sm text-fg-muted">
           Válido até {expires}. Ele só aparece agora: repasse ao professor, que vai usá-lo em
           “Primeiro acesso”.
         </p>
