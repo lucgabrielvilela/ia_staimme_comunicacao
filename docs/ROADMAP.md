@@ -13,8 +13,8 @@ com diferenciais de portfólio incluídos.
 
 ## Sprint 1 — Design System (Fase 1) ✅
 
-- Tailwind + tokens glassmorphism do documento
-- `GlassCard`, `GlassButton`, `GlassInput`, `GlassBadge`, layout base
+- Tailwind CSS 4 com paleta própria em tons de verde sobre fundo branco (substitui o glassmorphism do documento)
+- `Button`, `Card`, `Input`, `StatusTag`, layout base e página do design system
 
 ## Sprint 2 — Auth e Navegação (Fase 2)
 
