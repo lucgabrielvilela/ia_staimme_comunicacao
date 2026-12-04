@@ -1,13 +1,13 @@
 import { useId, type InputHTMLAttributes } from 'react';
 import { cn } from '../../lib/cn';
 
-export interface GlassInputProps extends InputHTMLAttributes<HTMLInputElement> {
+export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   hint?: string;
   error?: string;
 }
 
-export function GlassInput({ label, hint, error, id, className, ...props }: GlassInputProps) {
+export function Input({ label, hint, error, id, className, ...props }: InputProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const describedBy = error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined;
@@ -15,7 +15,10 @@ export function GlassInput({ label, hint, error, id, className, ...props }: Glas
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
-        <label htmlFor={inputId} className="text-sm font-medium text-slate-200">
+        <label
+          htmlFor={inputId}
+          className="text-xs font-semibold tracking-wide text-ink-soft uppercase"
+        >
           {label}
         </label>
       )}
@@ -24,23 +27,22 @@ export function GlassInput({ label, hint, error, id, className, ...props }: Glas
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         className={cn(
-          'h-10 rounded-lg border bg-white/5 px-3 text-sm text-slate-100 backdrop-blur-sm',
-          'placeholder:text-slate-500 transition-colors',
-          'focus:outline-none focus:ring-2',
+          'h-10 rounded-[3px] border-[1.5px] bg-white px-3 text-sm text-ink transition-shadow',
+          'placeholder:text-ink-soft/60 focus:outline-none',
           error
-            ? 'border-rose-400/60 focus:ring-rose-400/40'
-            : 'border-white/15 focus:border-emerald-400/50 focus:ring-emerald-400/30',
+            ? 'border-danger focus:shadow-[3px_3px_0_0_var(--color-danger)]'
+            : 'border-line hover:border-sage focus:border-ink focus:shadow-[3px_3px_0_0_var(--color-leaf)]',
           className,
         )}
         {...props}
       />
       {error ? (
-        <p id={`${inputId}-error`} className="text-xs text-rose-300">
+        <p id={`${inputId}-error`} className="text-xs font-medium text-danger">
           {error}
         </p>
       ) : (
         hint && (
-          <p id={`${inputId}-hint`} className="text-xs text-slate-400">
+          <p id={`${inputId}-hint`} className="text-xs text-ink-soft">
             {hint}
           </p>
         )
