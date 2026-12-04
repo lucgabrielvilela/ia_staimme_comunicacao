@@ -20,7 +20,14 @@ export function LoginPage() {
 
   return (
     <div className="mx-auto flex min-h-[calc(100dvh-13rem)] max-w-4xl flex-col justify-center gap-6">
-      <div className="flex flex-col gap-1 text-center">
+      <div className="flex flex-col items-center gap-1 text-center">
+        <img
+          src="/logo.png"
+          alt=""
+          width={48}
+          height={48}
+          className="mb-2 size-12 rounded-xl shadow-[0_8px_20px_-8px_var(--color-leaf)]"
+        />
         <h1 className="font-display text-2xl font-semibold tracking-tight">Acesse o StAimme</h1>
         <p className="text-sm text-fg-muted">
           Dúvidas acadêmicas direto com o professor, organizadas por turma e assunto.
