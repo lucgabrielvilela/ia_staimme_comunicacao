@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { json, mockApi, renderWithProviders } from '../test/render';
+import { json, mockApi, renderWithProviders } from '../../test/render';
 import { SecretaryPage } from './SecretaryPage';
 
 const teachers = [

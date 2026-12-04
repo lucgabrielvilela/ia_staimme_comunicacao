@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Card } from '../ui';
+import { Card } from '../../components/ui';
 
 export const linkClass = 'text-sage underline-offset-4 hover:text-leaf hover:underline';
 

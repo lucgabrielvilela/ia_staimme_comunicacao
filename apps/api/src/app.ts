@@ -6,7 +6,6 @@ import type { DisciplineRepository } from './modules/disciplines/repository.js';
 import { createMyDisciplinesRouter } from './modules/disciplines/routes.js';
 import { createSecretaryRouter } from './modules/secretary/routes.js';
 import type { UserRepository } from './modules/users/repository.js';
-import { healthRouter } from './routes/health.js';
 
 export interface AppDeps {
   users: UserRepository;
@@ -21,7 +20,9 @@ export function createApp({ users, disciplines, tokens }: AppDeps) {
   app.disable('x-powered-by');
   app.use(express.json());
 
-  app.use('/api/health', healthRouter);
+  app.get('/api/health', (_req, res) => {
+    res.json({ status: 'ok', service: 'staimme-api' });
+  });
   app.use('/api/auth', createAuthRouter(tokens, users));
   app.use('/api/me/disciplines', authenticated, createMyDisciplinesRouter(disciplines));
   app.use(

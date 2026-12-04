@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { BookOpen, Users } from 'lucide-react';
-import { DisciplinesTab } from '../features/secretary/DisciplinesTab';
-import { TeachersTab } from '../features/secretary/TeachersTab';
-import { cn } from '../lib/cn';
+import { DisciplinesTab } from './DisciplinesTab';
+import { TeachersTab } from './TeachersTab';
+import { cn } from '../../lib/cn';
 
 const TABS = [
   { id: 'teachers', label: 'Professores', icon: Users },

@@ -4,7 +4,7 @@ import { ROLE_INFO } from '@staimme/shared';
 import { LogOut } from 'lucide-react';
 import { initials } from '../../lib/initials';
 import { useAuthStore } from '../../stores/auth';
-import { Button } from '../ui';
+import { Button } from '../../components/ui';
 
 export function UserMenu() {
   const user = useAuthStore((s) => s.user);

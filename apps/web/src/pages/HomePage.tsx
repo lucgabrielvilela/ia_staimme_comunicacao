@@ -10,9 +10,9 @@ import {
   Trophy,
   Users,
 } from 'lucide-react';
-import { RoleIcon } from '../components/auth/RoleIcon';
+import { RoleIcon } from '../features/auth/RoleIcon';
 import { Button, Card } from '../components/ui';
-import { useMyDisciplines } from '../features/disciplines/api';
+import { useMyDisciplines } from '../lib/disciplines';
 import { useAuthStore } from '../stores/auth';
 
 function subtitle(user: User): string {

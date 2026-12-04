@@ -4,7 +4,7 @@ import { ChevronRight } from 'lucide-react';
 import { api } from '../../lib/api';
 import { cn } from '../../lib/cn';
 import { initials } from '../../lib/initials';
-import { Card } from '../ui';
+import { Card } from '../../components/ui';
 import { RoleIcon } from './RoleIcon';
 import { useSignIn } from './useSignIn';
 

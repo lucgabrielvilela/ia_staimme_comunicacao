@@ -2,16 +2,15 @@ import { useState } from 'react';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { ROLE_INFO } from '@staimme/shared';
-import { ProtectedRoute } from './components/auth/ProtectedRoute';
-import { UserMenu } from './components/auth/UserMenu';
+import { ProtectedRoute } from './features/auth/ProtectedRoute';
+import { UserMenu } from './features/auth/UserMenu';
 import { AppShell } from './components/layout/AppShell';
-import { ActivatePage } from './pages/ActivatePage';
-import { DesignSystemPage } from './pages/DesignSystemPage';
+import { ActivatePage } from './features/auth/ActivatePage';
 import { HomePage } from './pages/HomePage';
-import { LoginPage } from './pages/LoginPage';
+import { LoginPage } from './features/auth/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { RegisterPage } from './pages/RegisterPage';
-import { SecretaryPage } from './pages/SecretaryPage';
+import { RegisterPage } from './features/auth/RegisterPage';
+import { SecretaryPage } from './features/secretary/SecretaryPage';
 import { createQueryClient } from './lib/queryClient';
 import { useAuthStore } from './stores/auth';
 
@@ -27,7 +26,6 @@ export function AppRoutes() {
       <Route path="login" element={<LoginPage />} />
       <Route path="cadastro" element={<RegisterPage />} />
       <Route path="primeiro-acesso" element={<ActivatePage />} />
-      <Route path="design-system" element={<DesignSystemPage />} />
 
       <Route element={<ProtectedRoute roles={['student']} />}>
         <Route path="aluno" element={<HomePage />} />

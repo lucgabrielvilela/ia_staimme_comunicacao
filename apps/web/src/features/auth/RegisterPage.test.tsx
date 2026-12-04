@@ -2,8 +2,8 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Route, Routes } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { json, mockApi, renderWithProviders } from '../test/render';
-import { signInAs, STUDENT } from '../test/session';
+import { json, mockApi, renderWithProviders } from '../../test/render';
+import { signInAs, STUDENT } from '../../test/session';
 import { RegisterPage } from './RegisterPage';
 
 function renderPage() {

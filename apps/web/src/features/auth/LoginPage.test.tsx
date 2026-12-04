@@ -2,8 +2,8 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { useAuthStore } from '../stores/auth';
-import { signInAs, STUDENT, TEACHER } from '../test/session';
+import { useAuthStore } from '../../stores/auth';
+import { signInAs, STUDENT, TEACHER } from '../../test/session';
 import { LoginPage } from './LoginPage';
 
 function json(body: unknown, status = 200) {

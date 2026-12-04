@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 import { COURSES, COURSE_TYPES, type CourseType } from '@staimme/shared';
-import { AuthCard, linkClass } from '../components/auth/AuthCard';
-import { useSignIn } from '../components/auth/useSignIn';
-import { Button, Input, Select } from '../components/ui';
+import { AuthCard, linkClass } from './AuthCard';
+import { useSignIn } from './useSignIn';
+import { Button, Input, Select } from '../../components/ui';
 
 const courseOptions = COURSE_TYPES.map((c) => ({ value: c, label: COURSES[c].label }));
 

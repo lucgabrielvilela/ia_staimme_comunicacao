@@ -1,8 +1,8 @@
 import type { FormEvent } from 'react';
 import { Link } from 'react-router';
-import { AuthCard, linkClass } from '../components/auth/AuthCard';
-import { useSignIn } from '../components/auth/useSignIn';
-import { Button, Input } from '../components/ui';
+import { AuthCard, linkClass } from './AuthCard';
+import { useSignIn } from './useSignIn';
+import { Button, Input } from '../../components/ui';
 
 export function ActivatePage() {
   const { submit, pending, error, fields } = useSignIn('/auth/activate');

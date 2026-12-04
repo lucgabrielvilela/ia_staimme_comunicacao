@@ -1,11 +1,11 @@
 import type { FormEvent } from 'react';
 import { Link, Navigate } from 'react-router';
 import { ROLE_INFO } from '@staimme/shared';
-import { AuthCard, linkClass } from '../components/auth/AuthCard';
-import { DemoAccess } from '../components/auth/DemoAccess';
-import { useSignIn } from '../components/auth/useSignIn';
-import { Button, Input } from '../components/ui';
-import { useAuthStore } from '../stores/auth';
+import { AuthCard, linkClass } from './AuthCard';
+import { DemoAccess } from './DemoAccess';
+import { useSignIn } from './useSignIn';
+import { Button, Input } from '../../components/ui';
+import { useAuthStore } from '../../stores/auth';
 
 export function LoginPage() {
   const currentUser = useAuthStore((s) => s.user);
