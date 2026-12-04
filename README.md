@@ -6,7 +6,7 @@ Plataforma de comunicação acadêmica entre alunos e professores, com avaliaç�
 proposta de bônus docente. O cenário do MVP é o **IFPE — Campus Garanhuns (turno noturno)**, com os
 cursos de ADS, Eletroeletrônica e Meio Ambiente.
 
-> Projeto de portfólio em desenvolvimento. Veja o [roadmap](docs/ROADMAP.md).
+> Projeto de portfólio. Veja o [roadmap](docs/ROADMAP.md) com as decisões tomadas em cada etapa.
 
 ## Como funciona
 
@@ -18,6 +18,28 @@ cursos de ADS, Eletroeletrônica e Meio Ambiente.
    cordialidade). Isso mantém o custo de IA em uma chamada por chamado, não por mensagem.
 6. O backend calcula o **score mensal (0–1000)** combinando nota da IA, pontualidade e feedback do aluno.
 7. A **secretaria** revisa as propostas de bônus e exporta o lote em CSV.
+
+## Score e bônus
+
+```
+score = nota da IA × 4 + pontualidade × 3 + avaliação dos alunos × 3     (0 a 1000)
+```
+
+- **Nota da IA (0–100):** média ponderada dos critérios (relevância 30%, clareza 25%, utilidade 30%,
+  cordialidade 15%), sempre recalculada no backend. O JSON da IA é validado com zod e, se a chamada
+  falhar, o atendimento volta para a fila e é tentado de novo.
+- **Pontualidade (0–100):** 100 se a primeira resposta sai em até 24h, caindo até 0 em 72h.
+- **Avaliação dos alunos (0–100):** estrelas de 1 a 5 dadas ao encerrar. Sem avaliações no mês, fica neutra em 70.
+
+| Score    | Faixa     | Bônus  |
+| -------- | --------- | ------ |
+| 900–1000 | Excelente | R$ 500 |
+| 800–899  | Muito bom | R$ 300 |
+| 700–799  | Bom       | R$ 150 |
+| abaixo   | Regular   | —      |
+
+Sem `GEMINI_API_KEY` no `.env`, a API usa um avaliador local determinístico, então o projeto roda
+inteiro sem nenhuma chave.
 
 ## Stack
 
@@ -49,7 +71,7 @@ npm install
 cp apps/api/.env.example apps/api/.env
 npm run db:up        # sobe o PostgreSQL no Docker
 npm run db:migrate   # cria as tabelas
-npm run db:seed      # cursos, disciplinas, professores, alunos e secretaria fictícios
+npm run db:seed      # turmas, professores, alunos e ~200 chamados de exemplo
 npm run dev          # API em :3333 e web em :5173
 ```
 

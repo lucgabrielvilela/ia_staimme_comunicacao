@@ -30,26 +30,29 @@ com diferenciais de portfólio incluídos.
 - Primeiro acesso do professor: a secretaria cadastra o e-mail e o professor define a senha
 - Aluno vê automaticamente as disciplinas e professores da sua turma
 
-## Sprint 3 — Chat e Atendimento (Fase 3)
+## Sprint 3 — Chat e Atendimento (Fase 3) ✅
 
 - Aluno: curso → período → professor → categoria → assunto sugerido → chat
 - Professor: inbox por turma/disciplina, filtro por categoria, responder e encerrar
 - **Diferencial:** SLA visual (amarelo > 24h, vermelho > 48h sem resposta) — base da métrica de pontualidade
 - **Diferencial:** avaliação do aluno em 1 clique ao encerrar ("Resolveu?" + estrelas) — supre o `Feedback_Aluno`
 
-## Sprint 4 — IA Low-Cost (Fase 4)
+## Sprint 4 — IA Low-Cost (Fase 4) ✅
 
 - `POST /conversations/:id/close` dispara a Gemini (mock automático sem chave)
 - **Diferencial:** IA à prova de falha — validação zod do JSON, média ponderada recalculada no backend, retry em fila se a chamada falhar
 - **Diferencial:** score explicável — rationale da IA + conta do score visíveis ao professor
 
-## Sprint 5 — Score, Bônus e Secretaria (Fase 5)
+## Sprint 5 — Score, Bônus e Secretaria (Fase 5) ✅
 
 - Motor de score mensal (0–1000) e tabela de bônus
 - Painel do professor (score acumulado + prévia do bônus)
 - Painel da secretaria: aprovar/rejeitar proposta com comentário e histórico, exportar CSV
-- **Diferencial:** testes unitários do motor de score + badge de cobertura
-- **Diferencial:** deploy gratuito (Vercel + Render/Fly + Neon) e README com GIF, diagrama e decisões técnicas
+- **Diferencial:** testes unitários do motor de score
+
+## Próximos passos
+
+- Deploy gratuito (Vercel + Render/Fly + Neon) e GIF no README
 
 ## Bônus (se sobrar tempo)
 
@@ -63,7 +66,6 @@ com diferenciais de portfólio incluídos.
 | Faixas de bônus abaixo de 900 | 800–899 R$ 300 · 700–799 R$ 150 · < 700 sem bônus        | Sprint 5 |
 | Pontualidade (0–100)          | 100 se 1ª resposta ≤ 24h, decai linearmente até 0 em 72h | Sprint 3 |
 | Feedback do aluno (0–100)     | estrelas 1–5 → 0–100                                     | Sprint 3 |
-| Encerramento automático       | 7 dias sem atividade após resposta                       | Sprint 4 |
 | Status `answered`             | quando o professor envia a 1ª resposta                   | Sprint 3 |
 | Perfil RH do documento        | renomeado para Secretaria (contexto acadêmico)           | Sprint 2 |
 | Papel `manager`               | fora do MVP                                              | —        |
