@@ -1,6 +1,7 @@
-import type { TeacherSummary, User } from '@staimme/shared';
+import type { DisciplineWithTeacher, TeacherSummary, User } from '@staimme/shared';
 import { createApp } from '../app.js';
 import { createTokenService } from '../modules/auth/token.js';
+import type { DisciplineRepository } from '../modules/disciplines/repository.js';
 import type { UserCredentials, UserRepository } from '../modules/users/repository.js';
 
 export const TEST_SECRET = 'segredo-de-teste-com-mais-de-32-caracteres';
@@ -133,8 +134,86 @@ export function createFakeUserRepository(
   };
 }
 
-export function createTestApp() {
+/** Disciplinas em memória. `withConversations` simula disciplinas que já têm chamados. */
+export function createFakeDisciplineRepository(
+  users: () => StoredUser[],
+  withConversations = new Set<string>(),
+): DisciplineRepository & { items: DisciplineWithTeacher[] } {
+  const items: DisciplineWithTeacher[] = [
+    {
+      id: 'd-bd',
+      name: 'Banco de Dados',
+      course: 'ADS',
+      period: 3,
+      classGroup: 'ADS-N3',
+      teacher: { id: 'u-prof', name: 'Profa. Ana' },
+    },
+    {
+      id: 'd-redes',
+      name: 'Redes de Computadores',
+      course: 'ADS',
+      period: 4,
+      classGroup: 'ADS-N4',
+      teacher: { id: 'u-prof', name: 'Profa. Ana' },
+    },
+  ];
+  let seq = 0;
+  const teacherRef = (id: string) => {
+    const t = users().find((u) => u.id === id)!;
+    return { id: t.id, name: t.name };
+  };
+
+  return {
+    items,
+    list: async (filter = {}) =>
+      items.filter(
+        (d) =>
+          (filter.course === undefined || d.course === filter.course) &&
+          (filter.period === undefined || d.period === filter.period) &&
+          (filter.teacherId === undefined || d.teacher.id === filter.teacherId),
+      ),
+    findById: async (id) => items.find((d) => d.id === id) ?? null,
+    exists: async (name, classGroup) =>
+      items.some((d) => d.name === name && d.classGroup === classGroup),
+    create: async ({ teacherId, ...data }) => {
+      const d = { ...data, id: `d-${++seq}`, teacher: teacherRef(teacherId) };
+      items.push(d);
+      return d;
+    },
+    updateTeacher: async (id, teacherId) => {
+      const d = items.find((x) => x.id === id)!;
+      d.teacher = teacherRef(teacherId);
+      return d;
+    },
+    delete: async (id) => {
+      items.splice(
+        items.findIndex((d) => d.id === id),
+        1,
+      );
+    },
+    hasConversations: async (id) => withConversations.has(id),
+  };
+}
+
+export function createTestApp(options: { disciplinesWithConversations?: string[] } = {}) {
   const tokens = createTokenService(TEST_SECRET);
-  const users = createFakeUserRepository();
-  return { app: createApp({ users, tokens }), tokens, users };
+  const store = seedUsers();
+  const disciplines = createFakeDisciplineRepository(
+    () => store,
+    new Set(options.disciplinesWithConversations),
+  );
+  const users = createFakeUserRepository(
+    store,
+    (teacherId) => disciplines.items.filter((d) => d.teacher.id === teacherId).length,
+  );
+  return { app: createApp({ users, disciplines, tokens }), tokens, users, disciplines };
+}
+
+/** Gera o header Authorization para o usuário informado. */
+export async function authHeader(
+  tokens: ReturnType<typeof createTokenService>,
+  userId: string,
+  role: User['role'],
+) {
+  return `Bearer ${await tokens.sign({ userId, role })}`;
 }
