@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { loginRequestSchema, type AuthResponse } from '@staimme/shared';
+import { demoLoginSchema, type AuthResponse } from '@staimme/shared';
 import type { UserRepository } from '../users/repository.js';
 import { requireAuth } from './middleware.js';
 import type { TokenService } from './token.js';
@@ -13,7 +13,7 @@ export function createAuthRouter(tokens: TokenService, users: UserRepository): R
   });
 
   router.post('/login', async (req, res) => {
-    const body = loginRequestSchema.safeParse(req.body);
+    const body = demoLoginSchema.safeParse(req.body);
     if (!body.success) {
       res.status(400).json({ error: 'Requisição inválida' });
       return;
