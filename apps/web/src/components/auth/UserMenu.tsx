@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 import { ROLE_INFO } from '@staimme/shared';
 import { LogOut } from 'lucide-react';
@@ -9,6 +10,7 @@ export function UserMenu() {
   const user = useAuthStore((s) => s.user);
   const signOut = useAuthStore((s) => s.signOut);
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   if (!user) return null;
 
@@ -30,6 +32,8 @@ export function UserMenu() {
         aria-label="Sair"
         onClick={() => {
           signOut();
+          // Evita que dados de um perfil apareçam para o próximo.
+          queryClient.clear();
           navigate('/login', { replace: true });
         }}
       >
