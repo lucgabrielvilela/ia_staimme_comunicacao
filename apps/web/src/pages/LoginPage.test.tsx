@@ -27,18 +27,53 @@ describe('LoginPage', () => {
     vi.unstubAllGlobals();
   });
 
-  it('agrupa os perfis de demonstração por papel', async () => {
+  it('entra com e-mail e senha e vai para a página do perfil', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(json([]))
+      .mockResolvedValueOnce(json({ token: 'tk', user: STUDENT }));
+    vi.stubGlobal('fetch', fetchMock);
+    renderLogin();
+
+    await userEvent.type(screen.getByLabelText('E-mail'), 'lucas@x.br');
+    await userEvent.type(screen.getByLabelText('Senha'), 'senha-forte');
+    await userEvent.click(screen.getByRole('button', { name: 'Entrar' }));
+
+    expect(await screen.findByText('Página do aluno')).toBeInTheDocument();
+    expect(useAuthStore.getState().token).toBe('tk');
+    const [url, init] = fetchMock.mock.calls[1]!;
+    expect(url).toBe('/api/auth/login');
+    expect(JSON.parse(init.body)).toEqual({ email: 'lucas@x.br', password: 'senha-forte' });
+  });
+
+  it('mostra o erro de credenciais', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn()
+        .mockResolvedValueOnce(json([]))
+        .mockResolvedValueOnce(json({ error: 'E-mail ou senha incorretos' }, 401)),
+    );
+    renderLogin();
+    await userEvent.type(screen.getByLabelText('E-mail'), 'x@x.br');
+    await userEvent.type(screen.getByLabelText('Senha'), 'errada');
+    await userEvent.click(screen.getByRole('button', { name: 'Entrar' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('E-mail ou senha incorretos');
+  });
+
+  it('o acesso de visitante separa os perfis em abas', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json([STUDENT, TEACHER])));
     renderLogin();
-    const alunos = await screen.findByRole('list', { name: 'Perfis de Aluno' });
-    expect(alunos).toHaveTextContent('Lucas Ferreira');
-    expect(alunos).toHaveTextContent('ADS · 3º período');
+    expect(await screen.findByRole('list', { name: 'Perfis de Aluno' })).toHaveTextContent(
+      'ADS · 3º período',
+    );
+    await userEvent.click(screen.getByRole('tab', { name: /Professor/ }));
     expect(screen.getByRole('list', { name: 'Perfis de Professor' })).toHaveTextContent(
       'Profa. Ana Lima',
     );
   });
 
-  it('entra com um clique e vai para a página do perfil', async () => {
+  it('entra como visitante com um clique', async () => {
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(json([STUDENT]))
@@ -49,16 +84,9 @@ describe('LoginPage', () => {
     await userEvent.click(await screen.findByRole('button', { name: /Lucas Ferreira/ }));
 
     expect(await screen.findByText('Página do aluno')).toBeInTheDocument();
-    expect(useAuthStore.getState().token).toBe('tk');
     expect(fetchMock).toHaveBeenLastCalledWith(
-      '/api/auth/login',
+      '/api/auth/demo-login',
       expect.objectContaining({ method: 'POST' }),
     );
-  });
-
-  it('mostra o erro quando a API falha', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json({ error: 'Servidor fora do ar' }, 500)));
-    renderLogin();
-    expect(await screen.findByRole('alert')).toHaveTextContent('Servidor fora do ar');
   });
 });

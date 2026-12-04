@@ -22,7 +22,9 @@ describe('rotas protegidas', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('[]')));
     signInAs(null);
     renderAt('/professor');
-    expect(await screen.findByRole('heading', { name: 'Entrar no StAimme' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'Bem-vindo ao StAimme' }),
+    ).toBeInTheDocument();
   });
 
   it('mostra a página inicial do perfil logado', () => {

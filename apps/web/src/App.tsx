@@ -3,10 +3,12 @@ import { ROLE_INFO } from '@staimme/shared';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { UserMenu } from './components/auth/UserMenu';
 import { AppShell } from './components/layout/AppShell';
+import { ActivatePage } from './pages/ActivatePage';
 import { DesignSystemPage } from './pages/DesignSystemPage';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { RegisterPage } from './pages/RegisterPage';
 import { useAuthStore } from './stores/auth';
 
 function RootRedirect() {
@@ -19,6 +21,8 @@ export function AppRoutes() {
     <Routes>
       <Route index element={<RootRedirect />} />
       <Route path="login" element={<LoginPage />} />
+      <Route path="cadastro" element={<RegisterPage />} />
+      <Route path="primeiro-acesso" element={<ActivatePage />} />
       <Route path="design-system" element={<DesignSystemPage />} />
 
       <Route element={<ProtectedRoute roles={['student']} />}>
