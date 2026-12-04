@@ -50,9 +50,16 @@ com diferenciais de portfólio incluídos.
 - Painel da secretaria: aprovar/rejeitar proposta com comentário e histórico, exportar CSV
 - **Diferencial:** testes unitários do motor de score
 
+## Sprint 6 — Deploy e acabamento ✅
+
+- Deploy gratuito: web e API em um só projeto na Vercel, banco na Neon
+- Tema escuro, cores de status e animações
+- Botão para refazer uma avaliação de IA que falhou
+
 ## Próximos passos
 
-- Deploy gratuito (Vercel + Render/Fly + Neon) e GIF no README
+- Várias instituições: a secretaria cadastra a própria escola e os cursos
+- GIF de demonstração no README
 
 ## Bônus (se sobrar tempo)
 

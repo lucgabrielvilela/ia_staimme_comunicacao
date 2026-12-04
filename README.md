@@ -8,6 +8,9 @@ Plataforma de comunicação acadêmica entre alunos e professores, com avaliaç�
 proposta de bônus docente. O cenário do MVP é o **IFPE — Campus Garanhuns (turno noturno)**, com os
 cursos de ADS, Eletroeletrônica e Meio Ambiente.
 
+**🔗 Demo:** [iastaimmecomunicacao.vercel.app](https://iastaimmecomunicacao.vercel.app): entre como
+visitante, sem cadastro, com o perfil de aluno, professor ou secretaria.
+
 > Projeto de portfólio. Veja o [roadmap](docs/ROADMAP.md) com as decisões tomadas em cada etapa.
 
 ## Como funciona
@@ -16,6 +19,7 @@ cursos de ADS, Eletroeletrônica e Meio Ambiente.
 2. O **aluno** cria a conta informando curso e período e vê as disciplinas e os professores da turma.
 3. O **aluno** abre um chamado escolhendo professor, categoria e um assunto sugerido.
 4. O **professor** atende pela caixa de entrada organizada por turma e categoria e encerra o chamado.
+   Cada mensagem nova do aluno devolve o chamado para "aguardando" e o leva ao topo da lista.
 5. No encerramento, e **somente nele**, a IA avalia o atendimento (relevância, clareza, utilidade e
    cordialidade). Isso mantém o custo de IA em uma chamada por chamado, não por mensagem.
 6. O backend calcula o **score mensal (0–1000)** combinando nota da IA, pontualidade e feedback do aluno.
@@ -54,6 +58,15 @@ inteiro sem nenhuma chave.
 | Banco     | PostgreSQL 17, Prisma 7                         |
 | Qualidade | Vitest, ESLint, Prettier, GitHub Actions        |
 | IA        | Gemini API (com mock local quando não há chave) |
+| Deploy    | Vercel (web + API serverless) e Neon (Postgres) |
+
+## Destaques
+
+- **Tema claro e escuro**, com troca animada e preferência salva antes do primeiro paint.
+- **Status por cor** nos chamados: aguardando, respondido, atrasado e encerrado.
+- **IA tolerante a falhas:** resposta validada com zod, nova tentativa automática e botão
+  "Tentar novamente" para o professor.
+- **Rotas carregadas sob demanda** e pacote compartilhado sem efeitos colaterais, para um bundle menor.
 
 ## Estrutura
 
@@ -78,6 +91,18 @@ npm run db:migrate   # cria as tabelas
 npm run db:seed      # turmas, professores, alunos e ~200 chamados de exemplo
 npm run dev          # API em :3333 e web em :5173
 ```
+
+## Deploy
+
+O projeto roda como um único projeto na Vercel:
+
+- **Web:** o build do Vite é servido como site estático, com fallback para a SPA.
+- **API:** o Express roda como função serverless em `api/index.js`. A avaliação de IA continua
+  depois da resposta com `waitUntil`.
+- **Banco:** Postgres na Neon. O build aplica as migrations e, em produção, roda o seed.
+
+Variáveis na Vercel: `DATABASE_URL` (criada pela integração com a Neon), `AUTH_SECRET` e, opcionalmente,
+`GEMINI_API_KEY`.
 
 ## Acesso
 
