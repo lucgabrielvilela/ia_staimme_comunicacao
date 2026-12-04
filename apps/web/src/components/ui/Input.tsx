@@ -13,12 +13,9 @@ export function Input({ label, hint, error, id, className, ...props }: InputProp
   const describedBy = error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined;
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex flex-col gap-2">
       {label && (
-        <label
-          htmlFor={inputId}
-          className="text-xs font-semibold tracking-wide text-ink-soft uppercase"
-        >
+        <label htmlFor={inputId} className="text-sm text-fg-muted">
           {label}
         </label>
       )}
@@ -27,22 +24,22 @@ export function Input({ label, hint, error, id, className, ...props }: InputProp
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         className={cn(
-          'h-10 rounded-[3px] border-[1.5px] bg-white px-3 text-sm text-ink transition-shadow',
-          'placeholder:text-ink-soft/60 focus:outline-none',
+          'h-11 rounded-xl border bg-white/[0.04] px-4 text-sm text-fg transition-colors',
+          'placeholder:text-fg-subtle focus:bg-white/[0.07] focus:outline-none focus:ring-2',
           error
-            ? 'border-danger focus:shadow-[3px_3px_0_0_var(--color-danger)]'
-            : 'border-line hover:border-sage focus:border-ink focus:shadow-[3px_3px_0_0_var(--color-leaf)]',
+            ? 'border-danger/50 focus:ring-danger/30'
+            : 'border-white/10 hover:border-white/20 focus:border-leaf/50 focus:ring-leaf/25',
           className,
         )}
         {...props}
       />
       {error ? (
-        <p id={`${inputId}-error`} className="text-xs font-medium text-danger">
+        <p id={`${inputId}-error`} className="text-xs text-danger">
           {error}
         </p>
       ) : (
         hint && (
-          <p id={`${inputId}-hint`} className="text-xs text-ink-soft">
+          <p id={`${inputId}-hint`} className="text-xs text-fg-subtle">
             {hint}
           </p>
         )

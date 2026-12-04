@@ -25,8 +25,8 @@ describe('Card', () => {
     expect(card).not.toHaveClass('p-6');
   });
 
-  it('aplica a faixa lateral na variante accent', () => {
-    render(<Card variant="accent">Destaque</Card>);
-    expect(screen.getByText('Destaque')).toHaveClass('border-l-leaf');
+  it('aplica o tom verde na variante highlight', () => {
+    render(<Card variant="highlight">Destaque</Card>);
+    expect(screen.getByText('Destaque')).toHaveClass('bg-leaf/10');
   });
 });
