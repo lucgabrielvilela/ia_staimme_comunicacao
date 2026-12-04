@@ -27,7 +27,7 @@ export function StudentHome() {
         }
       />
 
-      <div className="grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <Card>
           <h2 className="mb-2 font-display text-lg font-medium">Meus chamados</h2>
           {conversations.isPending && <p className="text-sm text-fg-muted">Carregando…</p>}
