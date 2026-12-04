@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@plugin '@tailwindcss/typography';
 
 /*
  * Tema claro com vidro fluido inspirado no One UI: painéis brancos translúcidos
@@ -31,6 +30,30 @@
   --radius-panel: 1.125rem;
 
   --animate-drift: drift 38s ease-in-out infinite alternate;
+  --animate-fade-up: fade-up 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  --animate-pop: pop 0.25s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  --animate-grow: grow 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.97);
+    }
+  }
+
+  /* Barras de progresso crescem da esquerda. */
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
 
   @keyframes drift {
     0% {

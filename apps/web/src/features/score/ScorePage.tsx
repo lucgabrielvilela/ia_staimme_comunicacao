@@ -36,7 +36,7 @@ export function ScorePage() {
       {s && (
         <>
           <Card className="flex flex-col gap-8">
-            <div className="grid gap-6 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-4">
               <Stat value={s.score.toFixed(0)} label="score do mês" tone={scoreTone(s.score)} />
               <Stat value={s.tier} label="faixa" />
               <Stat

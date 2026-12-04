@@ -25,7 +25,9 @@ export function PageHeader({
 export function Stat({ value, label, tone }: { value: ReactNode; label: string; tone?: string }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className={`font-display text-3xl font-semibold tabular-nums ${tone ?? ''}`}>
+      <span
+        className={`font-display text-2xl font-semibold tabular-nums sm:text-3xl ${tone ?? ''}`}
+      >
         {value}
       </span>
       <span className="text-sm text-fg-muted">{label}</span>

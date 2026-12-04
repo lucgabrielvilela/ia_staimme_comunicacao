@@ -21,7 +21,7 @@ export function scoreTone(score: number) {
 /** Mostra a conta do score: cada componente (0–100) vezes o peso. */
 export function ScoreParts({ score, compact }: { score: Breakdown; compact?: boolean }) {
   return (
-    <dl className={cn('grid gap-4', !compact && 'sm:grid-cols-3')}>
+    <dl className={cn('grid gap-4', !compact && 'md:grid-cols-3')}>
       {PARTS.map(([key, label, weight]) => (
         <div key={key} className="flex flex-col gap-2">
           <dt className="flex justify-between text-sm">
@@ -32,7 +32,10 @@ export function ScoreParts({ score, compact }: { score: Breakdown; compact?: boo
             </span>
           </dt>
           <dd className="h-1.5 overflow-hidden rounded-full bg-ink/[0.06]">
-            <div className="h-full rounded-full bg-leaf" style={{ width: `${score[key]}%` }} />
+            <div
+              className="h-full origin-left animate-grow rounded-full bg-leaf"
+              style={{ width: `${score[key]}%` }}
+            />
           </dd>
         </div>
       ))}

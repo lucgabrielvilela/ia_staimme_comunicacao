@@ -59,7 +59,7 @@ export function TeacherHome() {
         subtitle="Professor · IFPE — Campus Garanhuns"
       />
 
-      <Card className="grid gap-6 sm:grid-cols-4">
+      <Card className="grid grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-4">
         <Stat value={waiting.length} label="aguardando resposta" />
         <Stat
           value={late.length}
@@ -72,7 +72,7 @@ export function TeacherHome() {
           tone={score.data && scoreTone(score.data.score)}
         />
         <Link to="/professor/desempenho" className="group flex flex-col gap-1">
-          <span className="font-display text-3xl font-semibold tabular-nums">
+          <span className="font-display text-2xl font-semibold tabular-nums sm:text-3xl">
             {score.data ? formatBRL(score.data.amountCents) : '—'}
           </span>
           <span className="flex items-center gap-1 text-sm text-fg-muted group-hover:text-leaf">
@@ -99,13 +99,13 @@ export function TeacherHome() {
               </button>
             ))}
           </div>
-          <div className="flex gap-2">
+          <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
             <Select
               aria-label="Turma"
               value={classGroup}
               onChange={(e) => setClassGroup(e.target.value)}
               options={[
-                { value: '', label: 'Todas as turmas' },
+                { value: '', label: 'Turmas' },
                 ...groups.map((g) => ({ value: g, label: g })),
               ]}
             />
@@ -114,7 +114,7 @@ export function TeacherHome() {
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               options={[
-                { value: '', label: 'Todas as categorias' },
+                { value: '', label: 'Categorias' },
                 ...ISSUE_CATEGORY_TYPES.map((c) => ({
                   value: c,
                   label: ISSUE_CATEGORIES[c].label,

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { FluidBackground } from './FluidBackground';
 
 export interface AppShellProps {
@@ -21,6 +21,7 @@ function Wordmark() {
 }
 
 export function AppShell({ headerActions, children }: AppShellProps) {
+  const { pathname } = useLocation();
   return (
     <div className="relative flex min-h-screen flex-col">
       <FluidBackground />
@@ -29,14 +30,18 @@ export function AppShell({ headerActions, children }: AppShellProps) {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-4">
             <Wordmark />
-            <span className="hidden h-5 w-px bg-ink/10 sm:block" aria-hidden="true" />
-            <span className="hidden text-sm text-fg-muted sm:inline">IFPE — Campus Garanhuns</span>
+            <span className="hidden h-5 w-px bg-ink/10 md:block" aria-hidden="true" />
+            <span className="hidden text-sm text-fg-muted md:inline">IFPE — Campus Garanhuns</span>
           </div>
           {headerActions && <div className="flex items-center gap-3">{headerActions}</div>}
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">{children}</main>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+        <div key={pathname} className="animate-fade-up">
+          {children}
+        </div>
+      </main>
 
       <footer className="py-8 text-center text-sm text-fg-subtle">Lucas Vilela</footer>
     </div>

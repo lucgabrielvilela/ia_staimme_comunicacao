@@ -36,8 +36,12 @@ export function ConversationList({
 
   return (
     <ul className="flex flex-col gap-2.5">
-      {conversations.map((c) => (
-        <li key={c.id}>
+      {conversations.map((c, i) => (
+        <li
+          key={c.id}
+          className="animate-fade-up"
+          style={{ animationDelay: `${Math.min(i, 10) * 35}ms` }}
+        >
           <Link
             to={`/chamados/${c.id}`}
             className={cn(
@@ -48,7 +52,7 @@ export function ConversationList({
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <div className="flex items-start justify-between gap-4">
                 <p className="font-semibold text-fg">{c.suggestedTopic}</p>
-                <span className="shrink-0 text-sm text-fg-muted">
+                <span className="shrink-0 text-xs text-fg-muted sm:text-sm">
                   {timeAgo(c.lastMessage?.createdAt ?? c.createdAt)}
                 </span>
               </div>

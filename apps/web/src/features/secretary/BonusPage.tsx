@@ -14,7 +14,7 @@ function Review({ row, month }: { row: TeacherScore; month: string }) {
   const [comment, setComment] = useState(row.proposal?.comment ?? '');
 
   return (
-    <div className="flex flex-col gap-4 border-t border-ink/[0.06] pt-4">
+    <div className="flex animate-fade-up flex-col gap-4 border-t border-ink/[0.06] pt-4">
       <ScoreParts score={row} />
       <p className="text-sm text-fg-muted">
         {row.conversations} atendimentos encerrados · {row.evaluated} avaliados pela IA ·{' '}
@@ -88,7 +88,7 @@ export function BonusPage() {
       {exportError && <p className="text-sm text-danger">{exportError}</p>}
 
       {data && (
-        <Card className="grid gap-6 sm:grid-cols-3">
+        <Card className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3">
           <Stat value={data.length} label="professores" />
           <Stat
             value={pending}
@@ -104,7 +104,11 @@ export function BonusPage() {
 
       <ol className="flex flex-col gap-3">
         {data?.map((row, index) => (
-          <li key={row.teacher.id}>
+          <li
+            key={row.teacher.id}
+            className="animate-fade-up"
+            style={{ animationDelay: `${Math.min(index, 10) * 35}ms` }}
+          >
             <Card className="flex flex-col gap-4 p-5">
               <button
                 type="button"

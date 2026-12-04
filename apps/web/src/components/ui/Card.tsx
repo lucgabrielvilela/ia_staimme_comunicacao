@@ -16,6 +16,9 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 
 export function Card({ variant = 'glass', className, ...props }: CardProps) {
   return (
-    <div className={cn('rounded-(--radius-panel) p-6', variants[variant], className)} {...props} />
+    <div
+      className={cn('rounded-(--radius-panel) p-4 sm:p-6', variants[variant], className)}
+      {...props}
+    />
   );
 }

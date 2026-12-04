@@ -62,7 +62,7 @@ function Evaluation({ conversation }: { conversation: ConversationDetail }) {
                 </dt>
                 <dd className="h-1.5 overflow-hidden rounded-full bg-ink/[0.06]">
                   <div
-                    className="h-full rounded-full bg-leaf"
+                    className="h-full origin-left animate-grow rounded-full bg-leaf"
                     style={{ width: `${e.criteria![key]}%` }}
                   />
                 </dd>
@@ -192,7 +192,7 @@ export function ConversationPage() {
               {ISSUE_CATEGORIES[c.category].label}
             </p>
           </div>
-          <div className="flex flex-col items-end gap-2">
+          <div className="flex flex-col items-start gap-2 sm:items-end">
             <ConversationStatus conversation={c} />
             {isTeacher && c.status !== 'closed' && (
               <Button
@@ -246,7 +246,7 @@ export function ConversationPage() {
                   data-side={mine ? 'right' : 'left'}
                   title={formatClock(m.createdAt)}
                   className={cn(
-                    'max-w-[75%] rounded-xl border px-3.5 py-2 text-[0.9375rem] leading-snug whitespace-pre-wrap',
+                    'max-w-[85%] animate-pop rounded-xl border sm:max-w-[75%] px-3.5 py-2 text-[0.9375rem] leading-snug whitespace-pre-wrap',
                     mine
                       ? 'self-end border-leaf/25 bg-leaf/10 text-fg'
                       : 'self-start border-ink/10 bg-white text-fg',
