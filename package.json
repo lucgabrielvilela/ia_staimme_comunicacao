@@ -14,6 +14,7 @@
     "dev:web": "npm run dev --workspace=@staimme/web",
     "dev:api": "npm run dev --workspace=@staimme/api",
     "build": "npm run build --workspaces --if-present",
+    "build:vercel": "npm run build -w @staimme/api && npm run db:deploy -w @staimme/api && npm run build -w @staimme/web",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "lint": "eslint .",
