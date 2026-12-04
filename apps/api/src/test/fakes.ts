@@ -100,6 +100,10 @@ export function createFakeUserRepository(
       return publicUser(u);
     },
     createTeacher: async (data) => {
+      // Como o Prisma, recusa campos que não existem na tabela.
+      const allowed = ['name', 'email', 'inviteCodeHash', 'inviteExpiresAt'];
+      const unknown = Object.keys(data).filter((k) => !allowed.includes(k));
+      if (unknown.length) throw new Error(`Campos inválidos: ${unknown.join(', ')}`);
       const u: StoredUser = {
         ...base,
         ...data,

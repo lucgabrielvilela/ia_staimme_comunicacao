@@ -50,7 +50,11 @@ export function createSecretaryRouter(
       return;
     }
     const invite = await newInvite();
-    const teacher = await users.createTeacher({ ...body, ...invite });
+    const teacher = await users.createTeacher({
+      ...body,
+      inviteCodeHash: invite.inviteCodeHash,
+      inviteExpiresAt: invite.inviteExpiresAt,
+    });
     res.status(201).json(inviteResponse(teacher, invite));
   });
 
@@ -79,12 +83,10 @@ export function createSecretaryRouter(
     if (!body) return;
 
     if (!(await users.findTeacher(body.teacherId))) {
-      res
-        .status(400)
-        .json({
-          error: 'Professor não encontrado',
-          fields: { teacherId: 'Professor não encontrado' },
-        });
+      res.status(400).json({
+        error: 'Professor não encontrado',
+        fields: { teacherId: 'Professor não encontrado' },
+      });
       return;
     }
     const classGroup = classGroupCode(body.course, body.period);
