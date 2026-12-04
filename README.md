@@ -48,7 +48,7 @@ cp apps/api/.env.example apps/api/.env
 npm run db:up        # sobe o PostgreSQL no Docker
 npm run db:migrate   # cria as tabelas
 npm run db:seed      # cursos, disciplinas, professores, alunos e RH fictícios
-npm run dev          # API em :3333 e web em :5173
+npm run dev          # API em :3333 e web em :5173 (entre como Aluno, Professor ou RH)
 ```
 
 ## Scripts

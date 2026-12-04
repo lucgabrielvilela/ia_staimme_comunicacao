@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-router';
 import { FluidBackground } from './FluidBackground';
 
 export interface AppShellProps {
@@ -9,7 +10,7 @@ export interface AppShellProps {
 
 function Wordmark() {
   return (
-    <a href="/" className="flex items-center gap-2.5" aria-label="StAimme — início">
+    <Link to="/" className="flex items-center gap-2.5" aria-label="StAimme — início">
       <span
         aria-hidden="true"
         className="flex size-8 items-center justify-center rounded-xl bg-gradient-to-br from-leaf to-sage font-display text-sm font-semibold text-base"
@@ -17,7 +18,7 @@ function Wordmark() {
         S
       </span>
       <span className="font-display text-lg font-semibold tracking-tight">StAimme</span>
-    </a>
+    </Link>
   );
 }
 

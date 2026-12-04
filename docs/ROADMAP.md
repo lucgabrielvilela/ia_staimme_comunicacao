@@ -16,7 +16,7 @@ com diferenciais de portfólio incluídos.
 - Tailwind CSS 4 com tema escuro grafite, vidro fluido inspirado no One UI e verde como destaque
 - `Button`, `Card`, `Input`, `StatusTag`, layout base e página do design system
 
-## Sprint 2 — Auth e Navegação (Fase 2)
+## Sprint 2 — Auth e Navegação (Fase 2) ✅
 
 - Login simulado com troca de perfil (Aluno / Professor / RH)
 - Rotas protegidas por perfil
