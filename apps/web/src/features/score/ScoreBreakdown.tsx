@@ -57,7 +57,7 @@ export function TierScale({ score }: { score: number }) {
               'flex flex-col gap-0.5 rounded-lg border px-3 py-2 text-xs',
               active
                 ? 'border-leaf/40 bg-leaf/12 text-fg'
-                : 'border-ink/10 bg-white/60 text-fg-muted',
+                : 'border-ink/10 bg-pane/60 text-fg-muted',
             )}
           >
             <span className="font-medium">{t.label}</span>

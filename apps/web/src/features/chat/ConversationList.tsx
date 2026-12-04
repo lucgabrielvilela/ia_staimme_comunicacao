@@ -10,7 +10,7 @@ const TONES = {
   overdue: 'border-danger/30 border-l-4 border-l-danger bg-danger/[0.06]',
   action: 'border-leaf/30 border-l-4 border-l-leaf bg-mint/50',
   waiting: 'border-alert/25 border-l-4 border-l-alert/70 bg-cream/40',
-  plain: 'border-ink/10 bg-white/80',
+  plain: 'border-ink/10 bg-pane/80',
 };
 
 /**

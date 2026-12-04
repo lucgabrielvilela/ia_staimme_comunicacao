@@ -5,12 +5,17 @@
  * sobre um fundo com manchas suaves de verde. O verde da paleta é o destaque;
  * os tons de texto foram escolhidos para ter bom contraste no fundo claro.
  */
+/* Modo noturno: classe .dark no <html>, ligada pelo botão do cabeçalho. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Telas com altura folgada (o painel do login mostra mais detalhes). */
 @custom-variant tall (@media (min-height: 46rem));
 
 @theme {
   --color-canvas: #edf1e8;
   --color-surface: #ffffff;
+  /* Fundo de blocos e balões: branco no claro, grafite esverdeado no escuro. */
+  --color-pane: #ffffff;
   /* Tinta usada em linhas, divisores e fundos sutis sobre o vidro. */
   --color-ink: #1c2a20;
   --color-fg: #142019;
@@ -106,23 +111,65 @@
   }
 }
 
-/* Vidro padrão: branco translúcido + desfoque + borda clara e sombra suave. */
+/* Vidro padrão: translúcido + desfoque + borda e sombra. As cores vêm do tema. */
 @utility glass {
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.62));
+  background: linear-gradient(180deg, var(--glass-from), var(--glass-to));
   backdrop-filter: blur(24px) saturate(160%);
-  border: 1px solid rgb(255 255 255 / 0.9);
+  border: 1px solid var(--glass-border);
   box-shadow:
-    0 0 0 1px rgb(28 42 32 / 0.06),
-    0 10px 30px -14px rgb(28 42 32 / 0.22);
+    inset 0 1px 0 var(--glass-shine),
+    0 0 0 1px var(--glass-ring),
+    0 10px 30px -14px var(--glass-shadow);
 }
 
 /* Vidro mais denso, para barras fixas e elementos sobre conteúdo. */
 @utility glass-strong {
-  background: rgb(255 255 255 / 0.85);
+  background: var(--glass-strong);
   backdrop-filter: blur(28px) saturate(170%);
 }
 
 @layer base {
+  :root {
+    --glass-from: rgb(255 255 255 / 0.82);
+    --glass-to: rgb(255 255 255 / 0.62);
+    --glass-border: rgb(255 255 255 / 0.9);
+    --glass-shine: rgb(255 255 255 / 0);
+    --glass-ring: rgb(28 42 32 / 0.06);
+    --glass-shadow: rgb(28 42 32 / 0.22);
+    --glass-strong: rgb(255 255 255 / 0.85);
+  }
+
+  /*
+   * Noite: preto esverdeado profundo, vidro fumê com um fio de luz na borda de
+   * cima e os mesmos verdes, clareados para ter contraste no escuro.
+   */
+  .dark {
+    color-scheme: dark;
+    --color-canvas: #070b08;
+    --color-surface: #111813;
+    --color-pane: #131b16;
+    --color-ink: #dfeadb;
+    --color-fg: #eef4eb;
+    --color-fg-muted: #b3c0b4;
+    --color-fg-subtle: #8a978c;
+    --color-leaf: #8cc27a;
+    --color-leaf-strong: #a6d694;
+    --color-leaf-soft: #4f8a3d;
+    --color-sage: #b5cf87;
+    --color-mint: #1b3320;
+    --color-cream: #2c3318;
+    --color-alert: #e8a948;
+    --color-danger: #f0806f;
+
+    --glass-from: rgb(28 38 31 / 0.72);
+    --glass-to: rgb(16 23 18 / 0.58);
+    --glass-border: rgb(255 255 255 / 0.07);
+    --glass-shine: rgb(255 255 255 / 0.06);
+    --glass-ring: rgb(0 0 0 / 0.35);
+    --glass-shadow: rgb(0 0 0 / 0.7);
+    --glass-strong: rgb(17 24 19 / 0.85);
+  }
+
   html {
     color-scheme: light;
     /* Sem o "puxão" da página que mostrava o fundo por trás do topo. */
@@ -137,6 +184,13 @@
   ::selection {
     @apply bg-mint text-fg;
   }
+}
+
+/* Troca de tema: a nova cor abre em círculo a partir do botão (ver ThemeToggle). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {

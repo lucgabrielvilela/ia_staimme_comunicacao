@@ -34,8 +34,8 @@ export function Select({
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${selectId}-error` : undefined}
           className={cn(
-            'h-11 w-full appearance-none rounded-xl border bg-white/85 pr-10 pl-4 text-sm text-fg transition-colors',
-            'focus:bg-white focus:ring-2 focus:outline-none',
+            'h-11 w-full appearance-none rounded-xl border bg-pane/85 pr-10 pl-4 text-sm text-fg transition-colors',
+            'focus:bg-pane focus:ring-2 focus:outline-none',
             '[&>option]:bg-surface [&>option]:text-fg',
             error
               ? 'border-danger/50 focus:ring-danger/30'

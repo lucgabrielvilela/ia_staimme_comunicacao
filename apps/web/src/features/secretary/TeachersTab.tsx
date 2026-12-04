@@ -39,7 +39,7 @@ export function TeachersTab() {
         <form
           onSubmit={onSubmit}
           noValidate
-          className="grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-start"
+          className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-start"
         >
           <Input label="Nome completo" name="name" required error={fields.name} />
           <Input
@@ -49,7 +49,7 @@ export function TeachersTab() {
             required
             error={fields.email}
           />
-          <Button type="submit" loading={create.isPending} className="sm:mt-7">
+          <Button type="submit" loading={create.isPending} className="md:mt-7">
             <UserPlus className="size-4" aria-hidden="true" /> Cadastrar
           </Button>
         </form>
@@ -68,7 +68,7 @@ export function TeachersTab() {
           {teachers.data?.map((t) => (
             <li
               key={t.id}
-              className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-ink/10 bg-white/80 px-4 py-3"
+              className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-ink/10 bg-pane/80 px-4 py-3"
             >
               <div className="min-w-0 flex-1">
                 <p className="font-medium">{t.name}</p>

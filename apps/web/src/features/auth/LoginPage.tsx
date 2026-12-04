@@ -56,7 +56,7 @@ export function LoginPage() {
               className={cn(
                 'rounded-full py-2 text-sm transition-all',
                 mode === key
-                  ? 'bg-leaf font-medium text-white shadow-sm'
+                  ? 'bg-leaf font-medium text-white shadow-sm dark:text-[#0b1a0e]'
                   : 'text-fg-muted hover:text-fg',
               )}
             >

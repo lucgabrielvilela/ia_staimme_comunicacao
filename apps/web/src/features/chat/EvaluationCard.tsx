@@ -68,7 +68,7 @@ function ScoreRing({ score, low }: { score: number; low: boolean }) {
           cy="64"
           r={radius}
           fill="none"
-          stroke="rgb(255 255 255 / 0.65)"
+          className="stroke-white/65 dark:stroke-white/10"
           strokeWidth="10"
         />
         <circle
@@ -89,7 +89,7 @@ function ScoreRing({ score, low }: { score: number; low: boolean }) {
         <span
           className={cn(
             'font-display text-4xl font-semibold tabular-nums',
-            low ? 'text-danger' : 'text-[#2f5d24]',
+            low ? 'text-danger' : 'text-[#2f5d24] dark:text-leaf-strong',
           )}
         >
           {shown.toFixed(1)}
@@ -107,7 +107,7 @@ function Thinking() {
       <div aria-hidden="true" className="relative size-28 shrink-0">
         <div className="absolute inset-2 animate-[spin_6s_linear_infinite] rounded-full bg-[conic-gradient(from_0deg,#7fb069,#cbe9be,#dfe9a8,#7fb069)] opacity-95 blur-lg" />
         <div className="absolute inset-6 animate-[spin_4s_linear_infinite_reverse] rounded-full bg-[conic-gradient(from_90deg,#3f772f,#a7d18f,#3f772f)] opacity-85 blur-sm" />
-        <div className="absolute inset-9 flex items-center justify-center rounded-full bg-white/70 backdrop-blur">
+        <div className="absolute inset-9 flex items-center justify-center rounded-full bg-pane/70 backdrop-blur">
           <Sparkles className="size-5 animate-twinkle text-leaf" />
         </div>
       </div>
@@ -116,7 +116,7 @@ function Thinking() {
         {[80, 65, 72, 55].map((w, i) => (
           <div
             key={i}
-            className="h-2 animate-shimmer rounded-full bg-[linear-gradient(90deg,rgb(255_255_255/0.5),rgb(127_176_105/0.45),rgb(255_255_255/0.5))] bg-[length:200%_100%]"
+            className="h-2 animate-shimmer rounded-full bg-[linear-gradient(90deg,rgb(255_255_255/0.5),rgb(127_176_105/0.45),rgb(255_255_255/0.5))] dark:bg-[linear-gradient(90deg,rgb(255_255_255/0.05),rgb(140_194_122/0.4),rgb(255_255_255/0.05))] bg-[length:200%_100%]"
             style={{ width: `${w}%`, animationDelay: `${i * 120}ms` }}
           />
         ))}
@@ -137,7 +137,7 @@ export function EvaluationCard({ conversation }: { conversation: ConversationDet
   return (
     <section
       aria-live="polite"
-      className="relative isolate overflow-hidden rounded-[1.75rem] border border-white/70 bg-gradient-to-br from-[#e4efdb]/85 via-[#d3e5c4]/75 to-[#ecf0d6]/85 p-6 shadow-[0_24px_50px_-28px_rgb(38_77_29/0.55)] backdrop-blur-xl sm:p-7"
+      className="relative isolate overflow-hidden rounded-[1.75rem] border border-white/70 bg-gradient-to-br from-[#e4efdb]/85 via-[#d3e5c4]/75 to-[#ecf0d6]/85 dark:border-white/[0.08] dark:from-[#1c3321]/80 dark:via-[#142718]/75 dark:to-[#28301a]/75 p-6 shadow-[0_24px_50px_-28px_rgb(38_77_29/0.55)] backdrop-blur-xl sm:p-7"
     >
       {/* Luzes suaves que se movem por trás do vidro. */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
@@ -147,7 +147,7 @@ export function EvaluationCard({ conversation }: { conversation: ConversationDet
 
       <div className="mb-5 flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-9 items-center justify-center rounded-full bg-white/70 shadow-sm">
+          <span className="flex size-9 items-center justify-center rounded-full bg-pane/70 shadow-sm">
             <Sparkles
               className={cn(
                 'size-[18px] text-leaf',
@@ -158,7 +158,7 @@ export function EvaluationCard({ conversation }: { conversation: ConversationDet
           <h2 className="font-display text-lg font-semibold">Avaliação da IA</h2>
         </div>
         {e.provider && done && (
-          <span className="rounded-full bg-white/55 px-3 py-1 text-xs text-fg-muted">
+          <span className="rounded-full bg-pane/55 px-3 py-1 text-xs text-fg-muted">
             {PROVIDERS[e.provider]}
           </span>
         )}
@@ -188,7 +188,12 @@ export function EvaluationCard({ conversation }: { conversation: ConversationDet
         <div className="grid animate-fade-up items-center gap-6 sm:grid-cols-[auto_minmax(0,1fr)]">
           <div className="flex flex-col items-center gap-2">
             <ScoreRing score={score} low={low} />
-            <span className={cn('text-sm font-medium', low ? 'text-danger' : 'text-[#2f5d24]')}>
+            <span
+              className={cn(
+                'text-sm font-medium',
+                low ? 'text-danger' : 'text-[#2f5d24] dark:text-leaf-strong',
+              )}
+            >
               {verdict(score, conduct)}
             </span>
           </div>
@@ -203,7 +208,7 @@ export function EvaluationCard({ conversation }: { conversation: ConversationDet
                     </span>
                     <span className="font-semibold tabular-nums">{e.criteria![key]}</span>
                   </dt>
-                  <dd className="h-2 overflow-hidden rounded-full bg-white/65">
+                  <dd className="h-2 overflow-hidden rounded-full bg-pane/65">
                     <div
                       className={cn(
                         'h-full origin-left animate-grow rounded-full',
@@ -221,7 +226,7 @@ export function EvaluationCard({ conversation }: { conversation: ConversationDet
               ))}
             </dl>
             {e.rationale && (
-              <p className="rounded-2xl border border-white/70 bg-white/55 px-4 py-3 text-sm leading-relaxed text-fg">
+              <p className="rounded-2xl border border-white/70 bg-pane/55 dark:border-white/[0.06] px-4 py-3 text-sm leading-relaxed text-fg">
                 {e.rationale}
               </p>
             )}

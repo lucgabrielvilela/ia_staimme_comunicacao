@@ -6,7 +6,7 @@ import { Sparkles } from 'lucide-react';
  */
 export function LoginHero() {
   return (
-    <section className="relative isolate flex h-full flex-col justify-between gap-6 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#264d1d] via-[#3f772f] to-[#62a14a] p-7 text-white shadow-[0_24px_60px_-28px_#264d1d] sm:p-9">
+    <section className="relative isolate flex h-full flex-col justify-between gap-6 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#264d1d] via-[#3f772f] to-[#62a14a] dark:from-[#0f2210] dark:via-[#1f4219] dark:to-[#3a6e2c] p-7 text-white shadow-[0_24px_60px_-28px_#264d1d] sm:p-9">
       {/* Luzes que se movem atrás do conteúdo. */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="absolute -top-24 -left-16 size-72 animate-drift rounded-full bg-mint/35 blur-3xl" />
@@ -31,7 +31,7 @@ export function LoginHero() {
           <span className="block text-xs text-white/70">Aluno · ADS-N3</span>
           Professora, pode revisar a questão 3 da prova?
         </div>
-        <div className="max-w-[80%] animate-pop self-end rounded-2xl rounded-br-md bg-white px-4 py-2.5 text-sm text-fg shadow-lg [animation-delay:1s]">
+        <div className="max-w-[80%] animate-pop self-end rounded-2xl rounded-br-md bg-pane px-4 py-2.5 text-sm text-fg shadow-lg [animation-delay:1s]">
           <span className="block text-xs text-fg-muted">Professora</span>
           Revisei com calma: você ganhou 0,5 ponto. Já atualizei no sistema!
         </div>

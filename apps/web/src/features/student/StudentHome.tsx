@@ -51,7 +51,7 @@ export function StudentHome() {
             {disciplines.data?.map((d) => (
               <li
                 key={d.id}
-                className="flex flex-col gap-0.5 rounded-xl border border-ink/10 bg-white/80 px-4 py-3"
+                className="flex flex-col gap-0.5 rounded-xl border border-ink/10 bg-pane/80 px-4 py-3"
               >
                 <span className="font-medium">{d.name}</span>
                 <span className="text-sm text-fg-muted">{d.teacher.name}</span>

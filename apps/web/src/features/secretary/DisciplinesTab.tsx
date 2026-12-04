@@ -145,7 +145,7 @@ export function DisciplinesTab() {
               {items.map((d) => (
                 <li
                   key={d.id}
-                  className="flex flex-wrap items-center gap-3 rounded-xl border border-ink/10 bg-white/80 px-4 py-2.5"
+                  className="flex flex-wrap items-center gap-3 rounded-xl border border-ink/10 bg-pane/80 px-4 py-2.5"
                 >
                   <p className="min-w-40 flex-1 font-medium">{d.name}</p>
                   <div className="w-56">

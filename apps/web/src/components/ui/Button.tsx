@@ -3,7 +3,8 @@ import { cn } from '../../lib/cn';
 
 const variants = {
   /** Ação principal: verde sólido com texto escuro. */
-  primary: 'bg-leaf text-white hover:bg-leaf-strong shadow-[0_6px_18px_-8px_var(--color-leaf)]',
+  primary:
+    'bg-leaf text-white dark:text-[#0b1a0e] hover:bg-leaf-strong shadow-[0_6px_18px_-8px_var(--color-leaf)]',
   /** Ação secundária: vidro. */
   secondary: 'glass text-fg hover:bg-ink/10',
   /** Ação discreta: só texto, com fundo ao passar o mouse. */

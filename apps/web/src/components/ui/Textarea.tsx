@@ -20,8 +20,8 @@ export function Textarea({ label, error, id, className, ...props }: TextareaProp
         id={textareaId}
         aria-invalid={error ? true : undefined}
         className={cn(
-          'min-h-24 resize-y rounded-xl border bg-white/85 px-4 py-3 text-sm text-fg transition-colors',
-          'placeholder:text-fg-subtle focus:bg-white focus:ring-2 focus:outline-none',
+          'min-h-24 resize-y rounded-xl border bg-pane/85 px-4 py-3 text-sm text-fg transition-colors',
+          'placeholder:text-fg-subtle focus:bg-pane focus:ring-2 focus:outline-none',
           error
             ? 'border-danger/50 focus:ring-danger/30'
             : 'border-ink/15 hover:border-ink/25 focus:border-leaf/50 focus:ring-leaf/25',

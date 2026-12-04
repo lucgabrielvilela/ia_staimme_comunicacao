@@ -47,7 +47,7 @@ export function DemoAccess({ className }: { className?: string }) {
             onClick={() => setRole(r)}
             className={cn(
               'flex items-center justify-center gap-1.5 rounded-full py-1.5 text-sm transition-all',
-              role === r ? 'bg-white font-medium text-fg shadow-sm' : 'text-fg-muted hover:text-fg',
+              role === r ? 'bg-pane font-medium text-fg shadow-sm' : 'text-fg-muted hover:text-fg',
             )}
           >
             <RoleIcon role={r} className="size-4" />

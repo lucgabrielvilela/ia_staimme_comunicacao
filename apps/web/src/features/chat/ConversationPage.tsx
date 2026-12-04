@@ -193,7 +193,7 @@ export function ConversationPage() {
                     'max-w-[85%] animate-pop rounded-xl border sm:max-w-[75%] px-3.5 py-2 text-[0.9375rem] leading-snug whitespace-pre-wrap [overflow-wrap:anywhere]',
                     mine
                       ? 'self-end border-leaf/25 bg-leaf/10 text-fg'
-                      : 'self-start border-ink/10 bg-white text-fg',
+                      : 'self-start border-ink/10 bg-pane text-fg',
                   )}
                 >
                   {m.content}

@@ -59,7 +59,7 @@ export function ScorePage() {
               {s.items.map((i) => (
                 <li
                   key={i.conversationId}
-                  className="flex flex-col gap-1.5 rounded-xl border border-ink/10 bg-white/80 px-4 py-3.5"
+                  className="flex flex-col gap-1.5 rounded-xl border border-ink/10 bg-pane/80 px-4 py-3.5"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <Link
