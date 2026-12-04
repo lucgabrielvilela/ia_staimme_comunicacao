@@ -64,4 +64,3 @@ const linkBase =
 
 /** Classes para um `<Link>` com cara de botão. */
 export const primaryLink = cn(linkBase, variants.primary);
-export const secondaryLink = cn(linkBase, variants.secondary);

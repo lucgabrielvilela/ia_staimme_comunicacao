@@ -3,7 +3,6 @@ import { Link } from 'react-router';
 import { formatBRL, monthKey } from '@staimme/shared';
 import { Card } from '../../components/ui';
 import { PageHeader, Stat } from '../../components/layout/PageHeader';
-import { BackLink } from '../../components/layout/BackLink';
 import { cn } from '../../lib/cn';
 import { useMyScore } from './api';
 import { MonthPicker } from './MonthPicker';
@@ -21,9 +20,6 @@ export function ScorePage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="pt-4">
-        <BackLink to="/professor" label="Voltar à caixa de entrada" />
-      </div>
       <PageHeader
         title="Meu desempenho"
         subtitle="Score mensal de 0 a 1000 e a proposta de bônus que ele gera."

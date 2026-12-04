@@ -54,10 +54,7 @@ export function TeacherHome() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title={`Olá, ${firstName(user.name)}`}
-        subtitle="Professor · IFPE — Campus Garanhuns"
-      />
+      <PageHeader title={`Olá, ${firstName(user.name)}`} subtitle="Professor" />
 
       <Card className="grid grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-4">
         <Stat value={waiting.length} label="aguardando resposta" />

@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { ROLE_INFO } from '@staimme/shared';
 import { ProtectedRoute } from './features/auth/ProtectedRoute';
 import { UserMenu } from './features/auth/UserMenu';
+import { MainNav } from './features/auth/MainNav';
 import { AppShell } from './components/layout/AppShell';
 import { ActivatePage } from './features/auth/ActivatePage';
 import { LoginPage } from './features/auth/LoginPage';
@@ -55,12 +56,13 @@ export function AppRoutes() {
 }
 
 export function App() {
+  const user = useAuthStore((s) => s.user);
   const [queryClient] = useState(createQueryClient);
 
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <AppShell headerActions={<UserMenu />}>
+        <AppShell nav={user ? <MainNav /> : undefined} headerActions={<UserMenu />}>
           <AppRoutes />
         </AppShell>
       </BrowserRouter>

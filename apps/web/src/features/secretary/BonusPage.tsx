@@ -1,10 +1,8 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
 import { formatBRL, monthKey, type TeacherScore } from '@staimme/shared';
-import { Download, Settings2 } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { Button, Card, Input, StatusTag } from '../../components/ui';
 import { PageHeader, Stat } from '../../components/layout/PageHeader';
-import { secondaryLink } from '../../components/ui/Button';
 import { downloadBonusCsv, useBonus, useReviewBonus } from '../score/api';
 import { MonthPicker } from '../score/MonthPicker';
 import { ScoreParts, scoreTone } from '../score/ScoreBreakdown';
@@ -69,11 +67,6 @@ export function BonusPage() {
       <PageHeader
         title="Bônus dos professores"
         subtitle="Ranking do mês pelo score de atendimento. Revise cada proposta antes de exportar."
-        actions={
-          <Link to="/secretaria/gestao" className={secondaryLink}>
-            <Settings2 className="size-4" aria-hidden="true" /> Turmas e professores
-          </Link>
-        }
       />
 
       <div className="flex flex-wrap items-center justify-between gap-4">
