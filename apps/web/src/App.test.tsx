@@ -1,25 +1,16 @@
 import { screen } from '@testing-library/react';
+import { monthKey } from '@staimme/shared';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppRoutes } from './App';
 import { mockApi, renderWithProviders } from './test/render';
 import { signInAs, STUDENT, TEACHER } from './test/session';
-
-const disciplines = [
-  {
-    id: 'd1',
-    name: 'Banco de Dados',
-    course: 'ADS',
-    period: 3,
-    classGroup: 'ADS-N3',
-    teacher: { id: 'u-prof', name: 'Profa. Ana Lima' },
-  },
-];
+import { DISCIPLINES, MY_SCORE, scoreRoute, SUMMARY } from './test/fixtures';
 
 function renderAt(path: string) {
   return renderWithProviders(<AppRoutes />, { path });
 }
 
-describe('rotas protegidas', () => {
+describe('rotas e telas iniciais', () => {
   afterEach(() => {
     signInAs(null);
     vi.unstubAllGlobals();
@@ -33,31 +24,43 @@ describe('rotas protegidas', () => {
     ).toBeInTheDocument();
   });
 
-  it('o aluno vê as disciplinas da turma com o professor', async () => {
-    mockApi({ 'GET /api/me/disciplines': disciplines });
+  it('o aluno vê os chamados e as disciplinas da turma', async () => {
+    mockApi({ 'GET /api/me/disciplines': DISCIPLINES, 'GET /api/conversations': [SUMMARY] });
     signInAs(STUDENT);
     renderAt('/aluno');
     expect(screen.getByRole('heading', { name: 'Olá, Lucas' })).toBeInTheDocument();
-    expect(await screen.findByText('Banco de Dados')).toBeInTheDocument();
-    expect(screen.getByText('Profa. Ana Lima')).toBeInTheDocument();
+    expect(await screen.findByText('Revisão da nota da prova')).toBeInTheDocument();
+    expect(screen.getByText('Atrasado (+48h)')).toBeInTheDocument();
+    expect(screen.getAllByText('Banco de Dados').length).toBeGreaterThan(0);
   });
 
-  it('o professor vê as turmas agrupadas', async () => {
-    mockApi({ 'GET /api/me/disciplines': disciplines });
+  it('o professor vê a caixa de entrada e o score do mês', async () => {
+    mockApi({ 'GET /api/conversations': [SUMMARY], [scoreRoute]: MY_SCORE });
     signInAs(TEACHER);
     renderAt('/professor');
-    expect(await screen.findByText('ADS-N3')).toBeInTheDocument();
+    expect(await screen.findByText('Revisão da nota da prova')).toBeInTheDocument();
+    expect(await screen.findByText('885')).toBeInTheDocument();
+    expect(screen.getByText('R$ 300,00')).toBeInTheDocument();
   });
 
-  it('avisa quando a turma ainda não tem disciplinas', async () => {
-    mockApi({ 'GET /api/me/disciplines': [] });
-    signInAs(STUDENT);
-    renderAt('/aluno');
-    expect(await screen.findByText(/ainda não tem disciplinas/)).toBeInTheDocument();
+  it('a secretaria vê o ranking de bônus', async () => {
+    mockApi({
+      [`GET /api/secretaria/bonus?month=${monthKey()}`]: [
+        {
+          ...MY_SCORE,
+          teacher: { id: 'u-prof', name: 'Profa. Ana Lima', email: 'a@x' },
+          proposal: null,
+        },
+      ],
+    });
+    signInAs({ ...TEACHER, id: 'u-sec', name: 'Renata', role: 'secretary' });
+    renderAt('/secretaria');
+    expect(await screen.findByText('Profa. Ana Lima')).toBeInTheDocument();
+    expect(screen.getByText('Pendente')).toBeInTheDocument();
   });
 
   it('perfil sem acesso volta para a própria página', () => {
-    mockApi({ 'GET /api/me/disciplines': [] });
+    mockApi({ 'GET /api/me/disciplines': [], 'GET /api/conversations': [] });
     signInAs(STUDENT);
     renderAt('/secretaria/gestao');
     expect(screen.getByRole('heading', { name: 'Olá, Lucas' })).toBeInTheDocument();

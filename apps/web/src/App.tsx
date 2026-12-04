@@ -6,11 +6,16 @@ import { ProtectedRoute } from './features/auth/ProtectedRoute';
 import { UserMenu } from './features/auth/UserMenu';
 import { AppShell } from './components/layout/AppShell';
 import { ActivatePage } from './features/auth/ActivatePage';
-import { HomePage } from './pages/HomePage';
 import { LoginPage } from './features/auth/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { RegisterPage } from './features/auth/RegisterPage';
 import { SecretaryPage } from './features/secretary/SecretaryPage';
+import { BonusPage } from './features/secretary/BonusPage';
+import { StudentHome } from './features/student/StudentHome';
+import { TeacherHome } from './features/teacher/TeacherHome';
+import { ScorePage } from './features/score/ScorePage';
+import { NewConversationPage } from './features/chat/NewConversationPage';
+import { ConversationPage } from './features/chat/ConversationPage';
 import { createQueryClient } from './lib/queryClient';
 import { useAuthStore } from './stores/auth';
 
@@ -28,14 +33,20 @@ export function AppRoutes() {
       <Route path="primeiro-acesso" element={<ActivatePage />} />
 
       <Route element={<ProtectedRoute roles={['student']} />}>
-        <Route path="aluno" element={<HomePage />} />
+        <Route path="aluno" element={<StudentHome />} />
+        <Route path="aluno/novo" element={<NewConversationPage />} />
       </Route>
       <Route element={<ProtectedRoute roles={['teacher']} />}>
-        <Route path="professor" element={<HomePage />} />
+        <Route path="professor" element={<TeacherHome />} />
+        <Route path="professor/desempenho" element={<ScorePage />} />
       </Route>
       <Route element={<ProtectedRoute roles={['secretary']} />}>
-        <Route path="secretaria" element={<HomePage />} />
+        <Route path="secretaria" element={<BonusPage />} />
         <Route path="secretaria/gestao" element={<SecretaryPage />} />
+      </Route>
+
+      <Route element={<ProtectedRoute roles={['student', 'teacher']} />}>
+        <Route path="chamados/:id" element={<ConversationPage />} />
       </Route>
 
       <Route path="*" element={<NotFoundPage />} />
