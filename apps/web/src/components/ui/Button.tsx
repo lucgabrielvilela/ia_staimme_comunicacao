@@ -59,3 +59,10 @@ export function Button({
     </button>
   );
 }
+
+const linkBase =
+  'inline-flex h-10 items-center justify-center gap-2 rounded-xl px-5 text-sm font-medium transition-all active:scale-[0.97]';
+
+/** Classes para um `<Link>` com cara de botão. */
+export const primaryLink = cn(linkBase, variants.primary);
+export const secondaryLink = cn(linkBase, variants.secondary);
