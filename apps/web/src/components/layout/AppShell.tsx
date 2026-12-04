@@ -14,7 +14,7 @@ function Wordmark() {
   return (
     <Link
       to="/"
-      className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight"
+      className="flex items-center gap-2 font-display text-lg font-semibold tracking-tight"
       aria-label="StAimme — início"
     >
       <img src="/logo.png" alt="" width={28} height={28} className="size-7 rounded-[7px]" />
@@ -29,16 +29,19 @@ export function AppShell({ nav, headerActions, children }: AppShellProps) {
     <div className="relative flex min-h-screen flex-col">
       <FluidBackground />
 
-      <header className="glass glass-strong sticky top-0 z-20 rounded-none border-x-0 border-t-0">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-6">
-            <Wordmark />
-            {nav && <div className="hidden md:block">{nav}</div>}
+      {/* Barra flutuante de vidro, descolada das bordas da tela. */}
+      <header className="sticky top-0 z-20 px-3 pt-3 sm:px-6">
+        <div className="mx-auto max-w-6xl rounded-[1.5rem] border border-white/80 bg-white/55 shadow-[0_8px_30px_-12px_rgb(28_42_32/0.25)] ring-1 ring-ink/[0.04] backdrop-blur-xl backdrop-saturate-150 md:rounded-full">
+          <div className="flex h-14 items-center justify-between gap-4 pr-2 pl-4 sm:pl-5">
+            <div className="flex items-center gap-6">
+              <Wordmark />
+              {nav && <div className="hidden md:block">{nav}</div>}
+            </div>
+            {headerActions && <div className="flex items-center gap-3">{headerActions}</div>}
           </div>
-          {headerActions && <div className="flex items-center gap-3">{headerActions}</div>}
+          {/* No celular o menu desce para uma segunda linha. */}
+          {nav && <div className="overflow-x-auto px-2 pb-2 md:hidden">{nav}</div>}
         </div>
-        {/* No celular o menu desce para uma segunda linha. */}
-        {nav && <div className="overflow-x-auto px-3 pb-2 md:hidden">{nav}</div>}
       </header>
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
@@ -47,9 +50,7 @@ export function AppShell({ nav, headerActions, children }: AppShellProps) {
         </div>
       </main>
 
-      <footer className="py-8 text-center text-sm text-fg-muted">
-        IFPE — Campus Garanhuns · Lucas Vilela
-      </footer>
+      <footer className="py-8 text-center text-sm text-fg-muted">by Lucas Vilela</footer>
     </div>
   );
 }

@@ -182,7 +182,7 @@ export function ConversationPage() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-3 pt-2">
       {/* Barra fina no topo, como em apps de mensagem. */}
-      <div className="glass sticky top-[7rem] md:top-[4.5rem] z-10 flex items-center gap-2 rounded-2xl py-2 pr-2.5 pl-1.5">
+      <div className="glass sticky top-[7.75rem] md:top-[5rem] z-10 flex items-center gap-2 rounded-2xl py-2 pr-2.5 pl-1.5">
         <Link
           to={ROLE_INFO[user.role].home}
           aria-label="Voltar aos chamados"

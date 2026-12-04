@@ -32,7 +32,7 @@ export function MainNav({ className }: { className?: string }) {
           end={link.end}
           className={({ isActive }) =>
             cn(
-              'rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors',
+              'rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors',
               isActive ? 'bg-leaf/12 text-leaf' : 'text-fg-muted hover:bg-ink/[0.05] hover:text-fg',
             )
           }

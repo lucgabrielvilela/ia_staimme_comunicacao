@@ -97,6 +97,9 @@
 @layer base {
   html {
     color-scheme: light;
+    /* Sem o "puxão" da página que mostrava o fundo por trás do topo. */
+    background-color: var(--color-canvas);
+    overscroll-behavior-y: none;
   }
 
   body {
