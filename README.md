@@ -28,6 +28,8 @@ score = nota da IA × 4 + pontualidade × 3 + avaliação dos alunos × 3     (0
 - **Nota da IA (0–100):** média ponderada dos critérios (relevância 30%, clareza 25%, utilidade 30%,
   cordialidade 15%), sempre recalculada no backend. O JSON da IA é validado com zod e, se a chamada
   falhar, o atendimento volta para a fila e é tentado de novo.
+- **Regra de conduta:** xingamento ou desrespeito ao aluno zera a nota do atendimento antes de
+  qualquer chamada de IA.
 - **Pontualidade (0–100):** 100 se a primeira resposta sai em até 24h, caindo até 0 em 72h.
 - **Avaliação dos alunos (0–100):** estrelas de 1 a 5 dadas ao encerrar. Sem avaliações no mês, fica neutra em 70.
 
