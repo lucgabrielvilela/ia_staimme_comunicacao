@@ -8,7 +8,6 @@ const variants = {
   secondary: 'glass text-fg hover:bg-ink/10',
   /** Ação discreta: só texto, com fundo ao passar o mouse. */
   ghost: 'text-leaf hover:bg-ink/[0.06]',
-  danger: 'bg-danger/12 text-danger border border-danger/30 hover:bg-danger/20',
 } as const;
 
 const sizes = {

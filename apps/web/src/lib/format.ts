@@ -10,15 +10,6 @@ export function timeAgo(date: string | Date, now = new Date()): string {
   return rtf.format(Math.round(diff / 86400), 'day');
 }
 
-export function formatTime(date: string | Date): string {
-  return new Date(date).toLocaleString('pt-BR', {
-    day: '2-digit',
-    month: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-}
-
 export function monthLabel(month: string): string {
   const [y, m] = month.split('-').map(Number) as [number, number];
   const label = new Date(y, m - 1, 1).toLocaleDateString('pt-BR', {
