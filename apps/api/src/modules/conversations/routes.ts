@@ -36,8 +36,11 @@ export function createConversationsRouter(prisma: PrismaClient, hooks: Conversat
     const rows = await prisma.conversation.findMany({
       where: user.role === 'student' ? { studentId: user.id } : { teacherId: user.id },
       include: summaryInclude,
-      orderBy: { createdAt: 'desc' },
     });
+    // Mais recentes primeiro, pela última mensagem trocada.
+    const lastActivity = (r: (typeof rows)[number]) =>
+      (r.messages[0]?.createdAt ?? r.createdAt).getTime();
+    rows.sort((a, b) => lastActivity(b) - lastActivity(a));
     res.json(rows.map(toSummary));
   });
 
@@ -91,19 +94,19 @@ export function createConversationsRouter(prisma: PrismaClient, hooks: Conversat
       return;
     }
 
-    const isFirstReply = user.id === row.teacherId && !row.firstResponseAt;
+    // Mensagem do professor marca como respondido; nova mensagem do aluno volta para aguardando.
+    const fromTeacher = user.id === row.teacherId;
     await prisma.$transaction([
       prisma.message.create({
         data: { conversationId: row.id, senderId: user.id, content: body.content },
       }),
-      ...(isFirstReply
-        ? [
-            prisma.conversation.update({
-              where: { id: row.id },
-              data: { firstResponseAt: new Date(), status: 'answered' },
-            }),
-          ]
-        : []),
+      prisma.conversation.update({
+        where: { id: row.id },
+        data: {
+          status: fromTeacher ? 'answered' : 'open',
+          ...(fromTeacher && !row.firstResponseAt ? { firstResponseAt: new Date() } : {}),
+        },
+      }),
     ]);
     const updated = await prisma.conversation.findUniqueOrThrow({
       where: { id: row.id },
