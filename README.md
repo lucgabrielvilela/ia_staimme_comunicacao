@@ -10,12 +10,14 @@ cursos de ADS, Eletroeletrônica e Meio Ambiente.
 
 ## Como funciona
 
-1. O **aluno** abre um chamado escolhendo curso, período, professor, categoria e um assunto sugerido.
-2. O **professor** atende pela caixa de entrada organizada por turma e categoria e encerra o chamado.
-3. No encerramento, e **somente nele**, a IA avalia o atendimento (relevância, clareza, utilidade e
+1. A **secretaria** cadastra os professores e as disciplinas de cada turma. O professor recebe um código de primeiro acesso e já encontra as turmas prontas.
+2. O **aluno** cria a conta informando curso e período e vê as disciplinas e os professores da turma.
+3. O **aluno** abre um chamado escolhendo professor, categoria e um assunto sugerido.
+4. O **professor** atende pela caixa de entrada organizada por turma e categoria e encerra o chamado.
+5. No encerramento, e **somente nele**, a IA avalia o atendimento (relevância, clareza, utilidade e
    cordialidade). Isso mantém o custo de IA em uma chamada por chamado, não por mensagem.
-4. O backend calcula o **score mensal (0–1000)** combinando nota da IA, pontualidade e feedback do aluno.
-5. A **secretaria** organiza turmas e professores, revisa as propostas de bônus e exporta o lote em CSV.
+6. O backend calcula o **score mensal (0–1000)** combinando nota da IA, pontualidade e feedback do aluno.
+7. A **secretaria** revisa as propostas de bônus e exporta o lote em CSV.
 
 ## Stack
 
@@ -48,8 +50,14 @@ cp apps/api/.env.example apps/api/.env
 npm run db:up        # sobe o PostgreSQL no Docker
 npm run db:migrate   # cria as tabelas
 npm run db:seed      # cursos, disciplinas, professores, alunos e secretaria fictícios
-npm run dev          # API em :3333 e web em :5173 (entre como Aluno, Professor ou Secretaria)
+npm run dev          # API em :3333 e web em :5173
 ```
+
+## Acesso
+
+- **Visitante:** na tela inicial, "Explorar como visitante" entra sem senha como qualquer perfil do seed.
+- **Aluno:** "Criar conta", informando curso e período.
+- **Professor:** a secretaria cadastra e gera um código; o professor usa em "Primeiro acesso" para criar a senha.
 
 ## Scripts
 

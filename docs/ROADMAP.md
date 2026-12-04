@@ -22,7 +22,7 @@ com diferenciais de portfólio incluídos.
 - Rotas protegidas por perfil
 - **Diferencial:** botões "Entrar como…" com dados demo prontos
 
-## Sprint 2.5 — Cadastro e gestão pela Secretaria
+## Sprint 2.5 — Cadastro e gestão pela Secretaria ✅
 
 - Login real com e-mail e senha (hash), mantendo o acesso de demonstração para visitantes
 - Cadastro do aluno: nome, e-mail, senha, curso e período
