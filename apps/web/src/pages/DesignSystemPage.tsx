@@ -119,7 +119,7 @@ export function DesignSystemPage() {
                 <GraduationCap className="size-5" aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
-                <h3 className="truncate font-medium">{course.label}</h3>
+                <h3 className="font-medium leading-snug">{course.label}</h3>
                 <p className="text-sm text-fg-muted">{course.periods} períodos</p>
               </div>
             </Card>
