@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import type { ConversationDetail } from '@staimme/shared';
-import { Sparkles } from 'lucide-react';
+import { RotateCw, Sparkles } from 'lucide-react';
+import { Button } from '../../components/ui';
 import { cn } from '../../lib/cn';
+import { useRetryEvaluation } from './api';
 
 const CRITERIA = [
   ['relevance', 'Relevância', '30%'],
@@ -124,6 +126,7 @@ function Thinking() {
 }
 
 export function EvaluationCard({ conversation }: { conversation: ConversationDetail }) {
+  const retry = useRetryEvaluation(conversation.id);
   const e = conversation.evaluation;
   if (!e) return null;
   const done = e.status === 'done' && e.criteria && e.aiScore !== null;
@@ -154,7 +157,7 @@ export function EvaluationCard({ conversation }: { conversation: ConversationDet
           </span>
           <h2 className="font-display text-lg font-semibold">Avaliação da IA</h2>
         </div>
-        {e.provider && e.status !== 'pending' && (
+        {e.provider && done && (
           <span className="rounded-full bg-white/55 px-3 py-1 text-xs text-fg-muted">
             {PROVIDERS[e.provider]}
           </span>
@@ -163,9 +166,22 @@ export function EvaluationCard({ conversation }: { conversation: ConversationDet
 
       {e.status === 'pending' && <Thinking />}
       {e.status === 'failed' && (
-        <p className="text-sm text-fg-muted">
-          A avaliação falhou e será tentada de novo em instantes.
-        </p>
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-fg-muted">
+            A IA não conseguiu avaliar este atendimento agora.
+            {retry.error && <span className="block text-danger">{retry.error.message}</span>}
+          </p>
+          <Button
+            variant="secondary"
+            size="sm"
+            className="shrink-0"
+            loading={retry.isPending}
+            onClick={() => retry.mutate()}
+          >
+            {!retry.isPending && <RotateCw className="size-4" aria-hidden="true" />}
+            Tentar novamente
+          </Button>
+        </div>
       )}
 
       {done && (

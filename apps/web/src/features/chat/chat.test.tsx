@@ -60,6 +60,35 @@ describe('chat', () => {
     expect(screen.getByText('Resposta clara e cordial.')).toBeInTheDocument();
   });
 
+  it('o professor pede uma nova tentativa quando a avaliação falha', async () => {
+    const failed = {
+      status: 'failed' as const,
+      aiScore: null,
+      rationale: null,
+      criteria: null,
+      provider: null,
+    };
+    const fetch = mockApi({
+      'GET /api/conversations/c1': { ...DETAIL, status: 'closed', evaluation: failed },
+      'POST /api/conversations/c1/evaluation/retry': {
+        ...DETAIL,
+        status: 'closed',
+        evaluation: { ...failed, status: 'pending' },
+      },
+    });
+    signInAs(TEACHER);
+    renderWithProviders(<AppRoutes />, { path: '/chamados/c1' });
+
+    await userEvent.setup().click(await screen.findByRole('button', { name: 'Tentar novamente' }));
+
+    expect(await screen.findByText('A IA está lendo o atendimento…')).toBeInTheDocument();
+    expect(
+      fetch.mock.calls.some(
+        ([url, i]) => String(url).endsWith('/evaluation/retry') && i?.method === 'POST',
+      ),
+    ).toBe(true);
+  });
+
   it('o aluno avalia o atendimento encerrado', async () => {
     const closed = { ...DETAIL, status: 'closed' as const };
     const fetch = mockApi({

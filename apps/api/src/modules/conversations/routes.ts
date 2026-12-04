@@ -142,6 +142,31 @@ export function createConversationsRouter(prisma: PrismaClient, hooks: Conversat
     res.json(toDetail(updated));
   });
 
+  /** O professor pede uma nova tentativa quando a avaliação de IA falhou. */
+  router.post('/:id/evaluation/retry', async (req, res) => {
+    const user = res.locals.user!;
+    const row = await loadOwn(req.params.id, user, res);
+    if (!row) return;
+    if (user.id !== row.teacherId) {
+      res.status(403).json({ error: 'Só o professor pede uma nova avaliação' });
+      return;
+    }
+    if (row.evaluation?.status !== 'failed') {
+      res.status(409).json({ error: 'Só uma avaliação que falhou pode ser refeita' });
+      return;
+    }
+    await prisma.evaluation.update({
+      where: { conversationId: row.id },
+      data: { status: 'pending', attempts: 0, lastError: null },
+    });
+    hooks.onClosed(row.id);
+    const updated = await prisma.conversation.findUniqueOrThrow({
+      where: { id: row.id },
+      include: detailInclude,
+    });
+    res.json(toDetail(updated));
+  });
+
   router.post('/:id/feedback', async (req, res) => {
     const user = res.locals.user!;
     const body = parseBody(feedbackSchema, req, res);

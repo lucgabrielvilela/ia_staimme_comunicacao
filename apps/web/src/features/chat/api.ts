@@ -67,6 +67,15 @@ export function useCloseConversation(id: string) {
   });
 }
 
+export function useRetryEvaluation(id: string) {
+  const update = useUpdateConversation();
+  return useMutation({
+    mutationFn: () =>
+      api<ConversationDetail>(`/conversations/${id}/evaluation/retry`, { method: 'POST' }),
+    onSuccess: update,
+  });
+}
+
 export function useSendFeedback(id: string) {
   const update = useUpdateConversation();
   return useMutation({
