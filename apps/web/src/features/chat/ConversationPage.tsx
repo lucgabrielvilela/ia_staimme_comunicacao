@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import { ISSUE_CATEGORIES, ROLE_INFO, type ConversationDetail } from '@staimme/shared';
-import { Send, Star } from 'lucide-react';
-import { BackLink } from '../../components/layout/BackLink';
+import { ArrowLeft, Send, Star } from 'lucide-react';
 import { Button, Card } from '../../components/ui';
 import { cn } from '../../lib/cn';
 import { firstName, formatClock, formatDay } from '../../lib/format';
@@ -181,33 +180,42 @@ export function ConversationPage() {
   }
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-5">
-      <div className="flex flex-col gap-3 pt-4">
-        <BackLink to={ROLE_INFO[user.role].home} label="Voltar aos chamados" />
-        <Card className="flex flex-wrap items-start justify-between gap-3 px-5 py-4">
-          <div className="flex flex-col gap-0.5">
-            <h1 className="font-display text-lg font-semibold">{c.suggestedTopic}</h1>
-            <p className="text-sm text-fg-muted">
-              <span className="font-medium text-fg">{c.discipline.name}</span> · {c.classGroup} ·{' '}
-              {ISSUE_CATEGORIES[c.category].label}
-            </p>
-          </div>
-          <div className="flex flex-col items-start gap-2 sm:items-end">
-            <ConversationStatus conversation={c} />
-            {isTeacher && c.status !== 'closed' && (
-              <Button
-                variant="secondary"
-                size="sm"
-                disabled={!c.firstResponseAt}
-                title={c.firstResponseAt ? undefined : 'Responda o aluno antes de encerrar'}
-                loading={close.isPending}
-                onClick={() => close.mutate()}
-              >
-                Encerrar atendimento
-              </Button>
-            )}
-          </div>
-        </Card>
+    <div className="mx-auto flex max-w-3xl flex-col gap-3 pt-2">
+      {/* Barra fina no topo, como em apps de mensagem. */}
+      <div className="glass sticky top-[4.5rem] z-10 flex items-center gap-2 rounded-2xl py-2 pr-2.5 pl-1.5">
+        <Link
+          to={ROLE_INFO[user.role].home}
+          aria-label="Voltar aos chamados"
+          className="flex size-9 shrink-0 items-center justify-center rounded-full text-leaf transition-colors hover:bg-ink/[0.06]"
+        >
+          <ArrowLeft className="size-5" aria-hidden="true" />
+        </Link>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <h1 className="truncate text-[0.9375rem] leading-tight font-semibold">
+            {c.suggestedTopic}
+          </h1>
+          <p className="flex min-w-0 items-center gap-2 text-xs text-fg-muted">
+            <span className="truncate">
+              {c.discipline.name} · {c.classGroup}
+              <span className="hidden sm:inline"> · {ISSUE_CATEGORIES[c.category].label}</span>
+            </span>
+            <ConversationStatus conversation={c} className="shrink-0 gap-1.5 text-xs" />
+          </p>
+        </div>
+        {isTeacher && c.status !== 'closed' && (
+          <Button
+            variant="secondary"
+            size="sm"
+            className="h-8 shrink-0 px-3 text-xs"
+            aria-label="Encerrar atendimento"
+            disabled={!c.firstResponseAt}
+            title={c.firstResponseAt ? undefined : 'Responda o aluno antes de encerrar'}
+            loading={close.isPending}
+            onClick={() => close.mutate()}
+          >
+            Encerrar
+          </Button>
+        )}
       </div>
 
       <Card className="flex flex-col gap-1 p-3 sm:p-4">
