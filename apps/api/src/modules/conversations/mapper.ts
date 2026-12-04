@@ -75,7 +75,10 @@ export function toDetail(row: SummaryRow): ConversationDetail {
                 cordiality: e.cordiality,
               }
             : null,
-        provider: e.provider === 'gemini' || e.provider === 'mock' ? e.provider : null,
+        provider:
+          e.provider === 'gemini' || e.provider === 'mock' || e.provider === 'conduct'
+            ? e.provider
+            : null,
       }
     : null;
 

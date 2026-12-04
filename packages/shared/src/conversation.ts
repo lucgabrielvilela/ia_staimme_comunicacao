@@ -56,7 +56,8 @@ export interface EvaluationDetail {
   aiScore: number | null;
   rationale: string | null;
   criteria: { relevance: number; clarity: number; helpfulness: number; cordiality: number } | null;
-  provider: 'gemini' | 'mock' | null;
+  /** `conduct`: zerada pela regra de conduta, sem chamar a IA. */
+  provider: 'gemini' | 'mock' | 'conduct' | null;
 }
 
 export interface ConversationDetail extends ConversationSummary {

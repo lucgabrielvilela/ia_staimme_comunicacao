@@ -26,6 +26,7 @@ Dê notas de 0 a 100 para cada critério:
 - clarity: a resposta é compreensível e objetiva
 - helpfulness: orienta na prática ou resolve o problema
 - cordiality: cortesia profissional
+Xingamento, ironia ofensiva ou desrespeito ao aluno: todas as notas 0, sem exceção.
 Se não houver conteúdo suficiente para avaliar, use evaluable=false.
 Responda SOMENTE com JSON no formato:
 {"rubric_version":"1.0-mvp","criterion_scores":{"relevance":0,"clarity":0,"helpfulness":0,"cordiality":0},"overall_ai_score":0,"rationale":"uma frase em português","evaluable":true}

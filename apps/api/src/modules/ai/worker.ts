@@ -1,5 +1,6 @@
 import { computeOverallAiScore, ISSUE_CATEGORIES } from '@staimme/shared';
 import type { PrismaClient } from '../../lib/prisma.js';
+import { conductEvaluation } from './conduct.js';
 import type { AiEvaluator } from './evaluator.js';
 
 const MAX_ATTEMPTS = 3;
@@ -25,12 +26,16 @@ export async function evaluateConversation(
     .join('\n');
 
   try {
-    const { result, provider, tokensUsed } = await evaluator.evaluate({
-      category: ISSUE_CATEGORIES[conversation.category].label,
-      topic: conversation.suggestedTopic,
-      question,
-      answer,
-    });
+    // Ofensa ao aluno zera a nota direto, sem chamar a IA.
+    const conduct = conductEvaluation(answer);
+    const { result, provider, tokensUsed } = conduct
+      ? { result: conduct, provider: 'conduct' as const, tokensUsed: null }
+      : await evaluator.evaluate({
+          category: ISSUE_CATEGORIES[conversation.category].label,
+          topic: conversation.suggestedTopic,
+          question,
+          answer,
+        });
     const s = result.criterion_scores;
     await prisma.evaluation.update({
       where: { conversationId },

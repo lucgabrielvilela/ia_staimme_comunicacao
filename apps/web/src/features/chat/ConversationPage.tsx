@@ -16,6 +16,12 @@ const CRITERIA = [
   ['cordiality', 'Cordialidade', '15%'],
 ] as const;
 
+const PROVIDERS = {
+  gemini: 'Gemini',
+  mock: 'avaliador local',
+  conduct: 'regra de conduta',
+} as const;
+
 function Evaluation({ conversation }: { conversation: ConversationDetail }) {
   const e = conversation.evaluation;
   if (!e) return null;
@@ -23,11 +29,7 @@ function Evaluation({ conversation }: { conversation: ConversationDetail }) {
     <Card className="flex flex-col gap-4">
       <div className="flex items-baseline justify-between gap-4">
         <h2 className="font-medium">Avaliação do atendimento</h2>
-        {e.provider && (
-          <span className="text-sm text-fg-muted">
-            {e.provider === 'gemini' ? 'Gemini' : 'avaliador local'}
-          </span>
-        )}
+        {e.provider && <span className="text-sm text-fg-muted">{PROVIDERS[e.provider]}</span>}
       </div>
       {e.status === 'pending' && (
         <p className="text-sm text-fg-muted">A IA está avaliando o atendimento…</p>
@@ -38,7 +40,12 @@ function Evaluation({ conversation }: { conversation: ConversationDetail }) {
       {e.status === 'done' && e.criteria && (
         <>
           <div className="flex items-end gap-3">
-            <span className="font-display text-4xl font-semibold text-leaf">
+            <span
+              className={cn(
+                'font-display text-4xl font-semibold',
+                (e.aiScore ?? 0) < 50 ? 'text-danger' : 'text-leaf',
+              )}
+            >
               {e.aiScore?.toFixed(1)}
             </span>
             <span className="pb-1 text-sm text-fg-muted">nota da IA (0–100)</span>
