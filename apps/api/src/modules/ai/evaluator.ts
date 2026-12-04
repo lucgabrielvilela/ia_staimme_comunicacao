@@ -50,7 +50,7 @@ export function createGeminiEvaluator(apiKey: string, model: string): AiEvaluato
             contents: [{ role: 'user', parts: [{ text: buildPrompt(input) }] }],
             generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
           }),
-          signal: AbortSignal.timeout(20_000),
+          signal: AbortSignal.timeout(45_000),
         },
       );
       if (!res.ok) throw new Error(`Gemini respondeu ${res.status}`);
