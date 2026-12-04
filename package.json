@@ -36,6 +36,12 @@
     "typescript": "~6.0",
     "typescript-eslint": "^8.74.0"
   },
+  "prettier": {
+    "semi": true,
+    "singleQuote": true,
+    "trailingComma": "all",
+    "printWidth": 100
+  },
   "allowScripts": {
     "esbuild@0.28.2": true,
     "prisma@7.10.1": true,

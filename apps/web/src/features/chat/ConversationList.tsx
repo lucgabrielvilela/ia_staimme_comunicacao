@@ -5,25 +5,21 @@ import { ChevronRight } from 'lucide-react';
 import { timeAgo } from '../../lib/format';
 import { ConversationStatus } from './ConversationStatus';
 
+/** Mesmas cores do status (ConversationStatus), para aluno e professor. */
 const TONES = {
-  closed: 'border-ink/[0.06] bg-ink/[0.03] opacity-75 hover:opacity-100',
-  overdue: 'border-danger/30 border-l-4 border-l-danger bg-danger/[0.06]',
-  action: 'border-leaf/30 border-l-4 border-l-leaf bg-mint/50',
-  waiting: 'border-alert/25 border-l-4 border-l-alert/70 bg-cream/40',
-  plain: 'border-ink/10 bg-pane/80',
+  closed:
+    'border-ink/[0.06] bg-ink/[0.03] opacity-75 hover:opacity-100 dark:border-white/[0.04] dark:bg-transparent dark:opacity-55',
+  overdue: 'border-danger/30 border-l-4 border-l-danger bg-danger/[0.06] dark:bg-danger/[0.08]',
+  answered:
+    'border-leaf/30 border-l-4 border-l-leaf bg-mint/50 dark:border-leaf/20 dark:bg-leaf/[0.07]',
+  waiting:
+    'border-alert/25 border-l-4 border-l-alert/70 bg-cream/40 dark:border-alert/20 dark:border-l-alert dark:bg-alert/[0.07]',
 };
 
-/**
- * Cor da linha conforme o status. O destaque verde vai para quem precisa agir:
- * o professor, nos chamados sem resposta; o aluno, nos já respondidos.
- */
-function tone(c: ConversationSummary, show: 'teacher' | 'student') {
+function tone(c: ConversationSummary) {
   if (c.status === 'closed') return TONES.closed;
-  const overdue = c.status === 'open' && slaStatus(c.createdAt, c.firstResponseAt) === 'overdue';
-  if (overdue) return TONES.overdue;
-  // show === 'student': quem vê é o professor.
-  if (show === 'student') return c.status === 'open' ? TONES.action : TONES.plain;
-  return c.status === 'answered' ? TONES.action : TONES.waiting;
+  if (c.status === 'answered') return TONES.answered;
+  return slaStatus(c.createdAt, c.firstResponseAt) === 'overdue' ? TONES.overdue : TONES.waiting;
 }
 
 export function ConversationList({
@@ -55,8 +51,8 @@ export function ConversationList({
           <Link
             to={`/chamados/${c.id}`}
             className={cn(
-              'group flex items-center gap-4 rounded-xl border px-4 py-3.5 shadow-[0_1px_2px_rgb(28_42_32/0.05)] transition-all hover:shadow-md',
-              tone(c, show),
+              'group flex items-center gap-4 rounded-xl border px-4 py-3.5 shadow-[0_1px_2px_rgb(28_42_32/0.05)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.995]',
+              tone(c),
             )}
           >
             <div className="flex min-w-0 flex-1 flex-col gap-1">

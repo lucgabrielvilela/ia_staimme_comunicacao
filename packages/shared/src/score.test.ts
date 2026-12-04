@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { bonusForScore, computeMonthlyScore, feedbackScore, punctualityScore } from './score.js';
-import { slaStatus } from './conversation.js';
+import { slaStatus } from './sla.js';
 
 describe('pontualidade', () => {
   it('100 até 24h, 0 a partir de 72h e linear no meio', () => {

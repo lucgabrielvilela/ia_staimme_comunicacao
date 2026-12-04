@@ -1,5 +1,2 @@
-node_modules
-dist
-coverage
+# O resto já é ignorado pelo .gitignore, que o Prettier também lê.
 package-lock.json
-apps/api/src/generated

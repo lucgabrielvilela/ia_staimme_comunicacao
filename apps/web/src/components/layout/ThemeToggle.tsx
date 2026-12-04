@@ -23,7 +23,8 @@ export function ThemeToggle() {
       applyTheme(next);
     };
 
-    if (!document.startViewTransition || prefersReducedMotion()) {
+    // Sem animação quando o navegador não suporta, o usuário pede menos movimento ou a aba está oculta.
+    if (!document.startViewTransition || prefersReducedMotion() || document.hidden) {
       swap();
       return;
     }
@@ -33,16 +34,21 @@ export function ThemeToggle() {
     const y = top + height / 2;
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
 
-    void document.startViewTransition(swap).ready.then(() => {
-      document.documentElement.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        {
-          duration: 650,
-          easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
-          pseudoElement: '::view-transition-new(root)',
-        },
-      );
-    });
+    const transition = document.startViewTransition(swap);
+    // Se o navegador cancelar a animação, o tema já trocou; só não há o círculo.
+    transition.finished.catch(() => {});
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          {
+            duration: 650,
+            easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          },
+        );
+      })
+      .catch(() => {});
   }
 
   return (

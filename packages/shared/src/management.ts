@@ -24,7 +24,6 @@ export const updateDisciplineSchema = z.object({
 
 export type CreateTeacherRequest = z.infer<typeof createTeacherSchema>;
 export type CreateDisciplineRequest = z.infer<typeof createDisciplineSchema>;
-export type UpdateDisciplineRequest = z.infer<typeof updateDisciplineSchema>;
 
 export interface TeacherSummary {
   id: string;

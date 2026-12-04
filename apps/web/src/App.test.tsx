@@ -28,7 +28,7 @@ describe('rotas e telas iniciais', () => {
     mockApi({ 'GET /api/me/disciplines': DISCIPLINES, 'GET /api/conversations': [SUMMARY] });
     signInAs(STUDENT);
     renderAt('/aluno');
-    expect(screen.getByRole('heading', { name: 'Olá, Lucas' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Olá, Lucas' })).toBeInTheDocument();
     expect(await screen.findByText('Revisão da nota da prova')).toBeInTheDocument();
     expect(screen.getByText('Atrasado (+48h)')).toBeInTheDocument();
     expect(screen.getAllByText('Banco de Dados').length).toBeGreaterThan(0);
@@ -59,15 +59,15 @@ describe('rotas e telas iniciais', () => {
     expect(screen.getByText('Pendente')).toBeInTheDocument();
   });
 
-  it('perfil sem acesso volta para a própria página', () => {
+  it('perfil sem acesso volta para a própria página', async () => {
     mockApi({ 'GET /api/me/disciplines': [], 'GET /api/conversations': [] });
     signInAs(STUDENT);
     renderAt('/secretaria/gestao');
-    expect(screen.getByRole('heading', { name: 'Olá, Lucas' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Olá, Lucas' })).toBeInTheDocument();
   });
 
-  it('rota desconhecida mostra 404', () => {
+  it('rota desconhecida mostra 404', async () => {
     renderAt('/nao-existe');
-    expect(screen.getByText('Esta página não existe.')).toBeInTheDocument();
+    expect(await screen.findByText('Esta página não existe.')).toBeInTheDocument();
   });
 });

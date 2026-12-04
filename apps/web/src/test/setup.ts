@@ -1,8 +1,8 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterEach } from 'vitest';
 
-afterEach(() => cleanup());
+// As páginas carregam sob demanda; a primeira importação no jsdom pode passar de 1s.
+configure({ asyncUtilTimeout: 3000 });
 
-// jsdom não implementa scrollIntoView.
-Element.prototype.scrollIntoView = () => {};
+afterEach(() => cleanup());

@@ -14,7 +14,7 @@ export function SecretaryPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 py-6">
+      <div className="flex flex-col gap-3 pt-1 pb-2">
         <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
           Turmas e professores
         </h1>

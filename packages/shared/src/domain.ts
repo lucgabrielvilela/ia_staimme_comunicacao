@@ -1,5 +1,3 @@
-export const INSTITUTION = 'IFPE_Garanhuns' as const;
-
 export const COURSES = {
   ADS: { label: 'Análise e Desenvolvimento de Sistemas', code: 'ADS', periods: 7 },
   Eletroeletronica: { label: 'Eletroeletrônica', code: 'ELE', periods: 4 },
@@ -52,3 +50,10 @@ export type ConversationStatus = (typeof CONVERSATION_STATUSES)[number];
 export function classGroupCode(course: CourseType, period: number): string {
   return `${COURSES[course].code}-N${period}`;
 }
+
+/** Rótulo e rota inicial de cada perfil. */
+export const ROLE_INFO: Record<UserRole, { label: string; home: string }> = {
+  student: { label: 'Aluno', home: '/aluno' },
+  teacher: { label: 'Professor', home: '/professor' },
+  secretary: { label: 'Secretaria', home: '/secretaria' },
+};

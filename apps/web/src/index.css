@@ -24,7 +24,6 @@
 
   /* Verde principal escurecido para texto e botões legíveis no claro. */
   --color-leaf: #4c8a39;
-  --color-leaf-strong: #3f772f;
   /* Verde de fundo de botão, com texto branco por cima. */
   --color-leaf-solid: #4c8a39;
   --color-leaf-solid-hover: #3f772f;
@@ -48,6 +47,7 @@
   --animate-twinkle-once: twinkle 0.9s ease-out 1;
   --animate-shimmer: shimmer 1.6s linear infinite;
   --animate-ring: ring 1.2s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  --animate-glow: glow 18s ease-in-out infinite alternate;
   --animate-grow: grow 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 
   @keyframes fade-up {
@@ -101,6 +101,22 @@
     }
   }
 
+  /* Brilho dos cantos: cresce, desloca e respira. */
+  @keyframes glow {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0.7;
+    }
+    50% {
+      transform: translate3d(-4%, 6%, 0) scale(1.12);
+      opacity: 1;
+    }
+    100% {
+      transform: translate3d(5%, -3%, 0) scale(0.95);
+      opacity: 0.8;
+    }
+  }
+
   @keyframes drift {
     0% {
       transform: translate3d(0, 0, 0) scale(1);
@@ -125,12 +141,6 @@
     0 10px 30px -14px var(--glass-shadow);
 }
 
-/* Vidro mais denso, para barras fixas e elementos sobre conteúdo. */
-@utility glass-strong {
-  background: var(--glass-strong);
-  backdrop-filter: blur(28px) saturate(170%);
-}
-
 @layer base {
   :root {
     --glass-from: rgb(255 255 255 / 0.82);
@@ -139,7 +149,6 @@
     --glass-shine: rgb(255 255 255 / 0);
     --glass-ring: rgb(28 42 32 / 0.06);
     --glass-shadow: rgb(28 42 32 / 0.22);
-    --glass-strong: rgb(255 255 255 / 0.85);
   }
 
   /*
@@ -158,7 +167,6 @@
     --color-fg-muted: #b3bab5;
     --color-fg-subtle: #8b938d;
     --color-leaf: #86c674;
-    --color-leaf-strong: #9dd68b;
     --color-leaf-solid: #3f8636;
     --color-leaf-solid-hover: #48953e;
     --color-leaf-soft: #3d6b30;
@@ -168,13 +176,13 @@
     --color-alert: #e3a64a;
     --color-danger: #ef8476;
 
-    --glass-from: rgb(36 42 38 / 0.62);
-    --glass-to: rgb(25 30 27 / 0.5);
-    --glass-border: rgb(255 255 255 / 0.08);
-    --glass-shine: rgb(255 255 255 / 0.07);
-    --glass-ring: rgb(0 0 0 / 0.3);
-    --glass-shadow: rgb(0 0 0 / 0.55);
-    --glass-strong: rgb(24 29 26 / 0.8);
+    /* No escuro os blocos são opacos (leitura melhor); só o cabeçalho fica translúcido. */
+    --glass-from: #1b211d;
+    --glass-to: #181d1a;
+    --glass-border: rgb(255 255 255 / 0.07);
+    --glass-shine: rgb(255 255 255 / 0.05);
+    --glass-ring: rgb(0 0 0 / 0.25);
+    --glass-shadow: rgb(0 0 0 / 0.45);
   }
 
   html {

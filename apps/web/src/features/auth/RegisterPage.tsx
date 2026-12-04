@@ -24,7 +24,7 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="mx-auto flex max-w-lg flex-col gap-6 py-6">
+    <div className="mx-auto flex max-w-lg flex-col gap-6 pt-1 pb-6">
       <AuthCard
         title="Criar conta de aluno"
         description="Informe sua turma para ver as disciplinas e os professores dela."

@@ -59,8 +59,21 @@ function ScoreRing({ score, low }: { score: number; low: boolean }) {
       <svg viewBox="0 0 128 128" className="size-full -rotate-90">
         <defs>
           <linearGradient id="ai-ring" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor={low ? '#e58a7c' : '#a7d18f'} />
-            <stop offset="100%" stopColor={low ? '#c0392b' : '#3f772f'} />
+            {/* No escuro o anel vai do verde médio ao claro, como um brilho; no claro, do claro ao escuro. */}
+            <stop
+              offset="0%"
+              className={
+                low ? '[stop-color:#e58a7c]' : '[stop-color:#a7d18f] dark:[stop-color:#5fae4e]'
+              }
+            />
+            <stop
+              offset="100%"
+              className={
+                low
+                  ? '[stop-color:#c0392b] dark:[stop-color:#f0a094]'
+                  : '[stop-color:#3f772f] dark:[stop-color:#bfe8ad]'
+              }
+            />
           </linearGradient>
         </defs>
         <circle
@@ -68,7 +81,7 @@ function ScoreRing({ score, low }: { score: number; low: boolean }) {
           cy="64"
           r={radius}
           fill="none"
-          className="stroke-white/65 dark:stroke-white/10"
+          className="stroke-white/65 dark:stroke-white/[0.07]"
           strokeWidth="10"
         />
         <circle
@@ -89,7 +102,7 @@ function ScoreRing({ score, low }: { score: number; low: boolean }) {
         <span
           className={cn(
             'font-display text-4xl font-semibold tabular-nums',
-            low ? 'text-danger' : 'text-[#2f5d24] dark:text-leaf-strong',
+            low ? 'text-danger' : 'text-[#2f5d24] dark:text-fg',
           )}
         >
           {shown.toFixed(1)}
@@ -137,17 +150,17 @@ export function EvaluationCard({ conversation }: { conversation: ConversationDet
   return (
     <section
       aria-live="polite"
-      className="relative isolate overflow-hidden rounded-[1.75rem] border border-white/70 bg-gradient-to-br from-[#e4efdb]/85 via-[#d3e5c4]/75 to-[#ecf0d6]/85 dark:border-white/[0.08] dark:from-[#1f2c23]/85 dark:via-[#1a231d]/80 dark:to-[#252a1f]/80 p-6 shadow-[0_24px_50px_-28px_rgb(38_77_29/0.55)] backdrop-blur-xl sm:p-7"
+      className="relative isolate overflow-hidden rounded-[1.75rem] border border-white/70 bg-gradient-to-br from-[#e4efdb]/85 via-[#d3e5c4]/75 to-[#ecf0d6]/85 p-6 shadow-[0_24px_50px_-28px_rgb(38_77_29/0.55)] dark:border-white/[0.08] dark:from-[#1e2421] dark:via-[#1a1f1c] dark:to-[#1d2220] dark:shadow-[0_24px_50px_-24px_rgb(0_0_0/0.7),inset_0_1px_0_rgb(255_255_255/0.06)] backdrop-blur-xl sm:p-7"
     >
       {/* Luzes suaves que se movem por trás do vidro. */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <div className="absolute -top-16 -left-10 size-56 animate-drift rounded-full bg-leaf-soft/30 blur-3xl" />
-        <div className="absolute -right-10 -bottom-20 size-64 animate-drift rounded-full bg-cream/60 blur-3xl [animation-delay:-15s]" />
+        <div className="absolute -top-16 -left-10 size-56 animate-drift rounded-full bg-leaf-soft/30 blur-3xl dark:bg-leaf/[0.08]" />
+        <div className="absolute -right-10 -bottom-20 size-64 animate-drift rounded-full bg-cream/60 blur-3xl [animation-delay:-15s] dark:bg-leaf/[0.04]" />
       </div>
 
       <div className="mb-5 flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-9 items-center justify-center rounded-full bg-pane/70 shadow-sm">
+          <span className="flex size-9 items-center justify-center rounded-full bg-pane/70 shadow-sm dark:bg-white/[0.06]">
             <Sparkles
               className={cn(
                 'size-[18px] text-leaf',
@@ -158,7 +171,7 @@ export function EvaluationCard({ conversation }: { conversation: ConversationDet
           <h2 className="font-display text-lg font-semibold">Avaliação da IA</h2>
         </div>
         {e.provider && done && (
-          <span className="rounded-full bg-pane/55 px-3 py-1 text-xs text-fg-muted">
+          <span className="rounded-full bg-pane/55 px-3 py-1 text-xs text-fg-muted dark:bg-white/[0.06]">
             {PROVIDERS[e.provider]}
           </span>
         )}
@@ -191,7 +204,7 @@ export function EvaluationCard({ conversation }: { conversation: ConversationDet
             <span
               className={cn(
                 'text-sm font-medium',
-                low ? 'text-danger' : 'text-[#2f5d24] dark:text-leaf-strong',
+                low ? 'text-danger' : 'text-[#2f5d24] dark:text-leaf',
               )}
             >
               {verdict(score, conduct)}
@@ -208,13 +221,13 @@ export function EvaluationCard({ conversation }: { conversation: ConversationDet
                     </span>
                     <span className="font-semibold tabular-nums">{e.criteria![key]}</span>
                   </dt>
-                  <dd className="h-2 overflow-hidden rounded-full bg-pane/65">
+                  <dd className="h-2 overflow-hidden rounded-full bg-pane/65 dark:bg-white/[0.07]">
                     <div
                       className={cn(
                         'h-full origin-left animate-grow rounded-full',
                         low
                           ? 'bg-gradient-to-r from-[#e58a7c] to-danger'
-                          : 'bg-gradient-to-r from-[#a7d18f] to-[#3f772f]',
+                          : 'bg-gradient-to-r from-[#a7d18f] to-[#3f772f] dark:from-[#5fae4e] dark:to-[#bfe8ad]',
                       )}
                       style={{
                         width: `${e.criteria![key]}%`,
@@ -226,7 +239,7 @@ export function EvaluationCard({ conversation }: { conversation: ConversationDet
               ))}
             </dl>
             {e.rationale && (
-              <p className="rounded-2xl border border-white/70 bg-pane/55 dark:border-white/[0.06] px-4 py-3 text-sm leading-relaxed text-fg">
+              <p className="rounded-2xl border border-white/70 bg-pane/55 px-4 py-3 dark:border-white/[0.06] dark:bg-white/[0.035] text-sm leading-relaxed text-fg">
                 {e.rationale}
               </p>
             )}

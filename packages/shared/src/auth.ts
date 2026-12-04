@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { COURSES, COURSE_TYPES, USER_ROLES, type UserRole } from './domain.js';
+import { COURSES, COURSE_TYPES, USER_ROLES } from './domain.js';
 import type { User } from './entities.js';
 
 const email = z.string().trim().toLowerCase().email('E-mail inválido');
@@ -40,21 +40,9 @@ export const activateAccountSchema = z.object({
   password,
 });
 
-export type DemoLoginRequest = z.infer<typeof demoLoginSchema>;
-export type LoginRequest = z.infer<typeof loginSchema>;
-export type RegisterStudentRequest = z.infer<typeof registerStudentSchema>;
-export type ActivateAccountRequest = z.infer<typeof activateAccountSchema>;
-
 export interface AuthResponse {
   token: string;
   user: User;
 }
 
 export const userRoleSchema = z.enum(USER_ROLES);
-
-/** Rótulo e rota inicial de cada perfil. */
-export const ROLE_INFO: Record<UserRole, { label: string; home: string }> = {
-  student: { label: 'Aluno', home: '/aluno' },
-  teacher: { label: 'Professor', home: '/professor' },
-  secretary: { label: 'Secretaria', home: '/secretaria' },
-};

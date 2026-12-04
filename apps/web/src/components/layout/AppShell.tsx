@@ -44,7 +44,7 @@ export function AppShell({ nav, headerActions, children }: AppShellProps) {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-5 pb-8 sm:px-6 sm:pt-6">
         <div key={pathname} className="animate-fade-up">
           {children}
         </div>

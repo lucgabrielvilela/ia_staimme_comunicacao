@@ -117,7 +117,7 @@ export function ConversationPage() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-3 pt-2">
       {/* Barra fina no topo, como em apps de mensagem. */}
-      <div className="glass sticky top-[7.75rem] md:top-[5rem] z-10 flex items-center gap-2 rounded-2xl py-2 pr-2.5 pl-1.5">
+      <div className="glass sticky top-[7.75rem] md:top-[5rem] z-10 dark:bg-[linear-gradient(180deg,rgb(36_42_38/0.6),rgb(25_30_27/0.5))] flex items-center gap-2 rounded-2xl py-2 pr-2.5 pl-1.5">
         <Link
           to={ROLE_INFO[user.role].home}
           aria-label="Voltar aos chamados"
@@ -154,7 +154,8 @@ export function ConversationPage() {
       </div>
 
       {/* Altura presa à tela: mensagens longas rolam dentro da caixa, sem esticar a página. */}
-      <Card className="flex max-h-[calc(100dvh-18.5rem)] min-h-40 flex-col gap-1 overflow-y-auto overscroll-contain p-3 sm:p-4 md:max-h-[calc(100dvh-17.5rem)]">
+      {/* No escuro a área de leitura é plana e opaca: sem vidro, sem sombra, para não cansar a vista. */}
+      <Card className="flex max-h-[calc(100dvh-17.75rem)] min-h-40 flex-col gap-1 overflow-y-auto overscroll-contain p-3 sm:p-4 md:max-h-[calc(100dvh-16.75rem)] dark:border-white/[0.06] dark:bg-surface dark:bg-none dark:shadow-none dark:backdrop-blur-none">
         <ol className="flex flex-col gap-1" aria-label="Mensagens">
           {c.messages.map((m, i) => {
             // O lado depende de quem está vendo: as minhas à direita, as recebidas à esquerda.
@@ -190,10 +191,10 @@ export function ConversationPage() {
                   data-side={mine ? 'right' : 'left'}
                   title={formatClock(m.createdAt)}
                   className={cn(
-                    'max-w-[85%] animate-pop rounded-xl border sm:max-w-[75%] px-3.5 py-2 text-[0.9375rem] leading-snug whitespace-pre-wrap [overflow-wrap:anywhere]',
+                    'max-w-[85%] animate-pop rounded-xl border sm:max-w-[75%] px-3.5 py-2 text-[0.9375rem] leading-snug whitespace-pre-wrap [overflow-wrap:anywhere] dark:leading-relaxed',
                     mine
-                      ? 'self-end border-leaf/25 bg-leaf/10 text-fg'
-                      : 'self-start border-ink/10 bg-pane text-fg',
+                      ? 'self-end border-leaf/25 bg-leaf/10 text-fg dark:border-transparent dark:bg-[#24402a] dark:text-white'
+                      : 'self-start border-ink/10 bg-pane text-fg dark:border-transparent dark:bg-[#252b28] dark:text-white',
                   )}
                 >
                   {m.content}
@@ -207,7 +208,7 @@ export function ConversationPage() {
 
       {c.status !== 'closed' && (
         <form onSubmit={onSubmit} className="flex flex-col gap-2">
-          <div className="glass flex items-end gap-2 rounded-2xl p-2">
+          <div className="glass flex items-end gap-2 rounded-2xl p-2 dark:shadow-none">
             <textarea
               aria-label="Mensagem"
               rows={1}

@@ -13,7 +13,7 @@ export function ActivatePage() {
   }
 
   return (
-    <div className="mx-auto flex max-w-lg flex-col gap-6 py-6">
+    <div className="mx-auto flex max-w-lg flex-col gap-6 pt-1 pb-6">
       <AuthCard
         title="Primeiro acesso"
         description="Use o código de 8 caracteres que a secretaria te passou para criar sua senha. Suas turmas já estarão prontas."
