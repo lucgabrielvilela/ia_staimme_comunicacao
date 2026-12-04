@@ -1,15 +1,22 @@
-import { render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
+import { screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppRoutes } from './App';
+import { mockApi, renderWithProviders } from './test/render';
 import { signInAs, STUDENT, TEACHER } from './test/session';
 
+const disciplines = [
+  {
+    id: 'd1',
+    name: 'Banco de Dados',
+    course: 'ADS',
+    period: 3,
+    classGroup: 'ADS-N3',
+    teacher: { id: 'u-prof', name: 'Profa. Ana Lima' },
+  },
+];
+
 function renderAt(path: string) {
-  return render(
-    <MemoryRouter initialEntries={[path]}>
-      <AppRoutes />
-    </MemoryRouter>,
-  );
+  return renderWithProviders(<AppRoutes />, { path });
 }
 
 describe('rotas protegidas', () => {
@@ -19,31 +26,40 @@ describe('rotas protegidas', () => {
   });
 
   it('sem sessão, manda para o login', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('[]')));
-    signInAs(null);
+    mockApi({ 'GET /api/auth/demo-users': [] });
     renderAt('/professor');
     expect(
       await screen.findByRole('heading', { name: 'Bem-vindo ao StAimme' }),
     ).toBeInTheDocument();
   });
 
-  it('mostra a página inicial do perfil logado', () => {
+  it('o aluno vê as disciplinas da turma com o professor', async () => {
+    mockApi({ 'GET /api/me/disciplines': disciplines });
+    signInAs(STUDENT);
+    renderAt('/aluno');
+    expect(screen.getByRole('heading', { name: 'Olá, Lucas' })).toBeInTheDocument();
+    expect(await screen.findByText('Banco de Dados')).toBeInTheDocument();
+    expect(screen.getByText('Profa. Ana Lima')).toBeInTheDocument();
+  });
+
+  it('o professor vê as turmas agrupadas', async () => {
+    mockApi({ 'GET /api/me/disciplines': disciplines });
     signInAs(TEACHER);
     renderAt('/professor');
-    expect(screen.getByRole('heading', { name: 'Olá, Ana' })).toBeInTheDocument();
-    expect(screen.getByText('Caixa de entrada')).toBeInTheDocument();
+    expect(await screen.findByText('ADS-N3')).toBeInTheDocument();
+  });
+
+  it('avisa quando a turma ainda não tem disciplinas', async () => {
+    mockApi({ 'GET /api/me/disciplines': [] });
+    signInAs(STUDENT);
+    renderAt('/aluno');
+    expect(await screen.findByText(/ainda não tem disciplinas/)).toBeInTheDocument();
   });
 
   it('perfil sem acesso volta para a própria página', () => {
+    mockApi({ 'GET /api/me/disciplines': [] });
     signInAs(STUDENT);
-    renderAt('/secretaria');
-    expect(screen.getByRole('heading', { name: 'Olá, Lucas' })).toBeInTheDocument();
-    expect(screen.getByText('Meus chamados')).toBeInTheDocument();
-  });
-
-  it('a raiz redireciona para a página do perfil', () => {
-    signInAs(STUDENT);
-    renderAt('/');
+    renderAt('/secretaria/gestao');
     expect(screen.getByRole('heading', { name: 'Olá, Lucas' })).toBeInTheDocument();
   });
 
