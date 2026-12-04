@@ -28,8 +28,8 @@ async function main() {
     const email = emailFrom(t.name);
     const user = await prisma.user.upsert({
       where: { email },
-      update: { name: t.name },
-      create: { name: t.name, email, role: 'teacher' },
+      update: { name: t.name, isDemo: true },
+      create: { name: t.name, email, role: 'teacher', isDemo: true },
     });
     teacherIds.set(t.key, user.id);
   }
@@ -48,8 +48,15 @@ async function main() {
     const email = emailFrom(s.name).replace(DOMAIN, `discente.${DOMAIN}`);
     await prisma.user.upsert({
       where: { email },
-      update: { name: s.name, course: s.course, period: s.period },
-      create: { name: s.name, email, role: 'student', course: s.course, period: s.period },
+      update: { name: s.name, course: s.course, period: s.period, isDemo: true },
+      create: {
+        name: s.name,
+        email,
+        role: 'student',
+        course: s.course,
+        period: s.period,
+        isDemo: true,
+      },
     });
   }
 
@@ -57,8 +64,8 @@ async function main() {
     const email = emailFrom(s.name);
     await prisma.user.upsert({
       where: { email },
-      update: { name: s.name },
-      create: { name: s.name, email, role: 'secretary' },
+      update: { name: s.name, isDemo: true },
+      create: { name: s.name, email, role: 'secretary', isDemo: true },
     });
   }
 

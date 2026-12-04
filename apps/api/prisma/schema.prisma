@@ -45,14 +45,21 @@ enum BonusStatus {
 }
 
 model User {
-  id          String   @id @default(cuid())
-  name        String
-  email       String   @unique
-  role        Role
-  institution String   @default("IFPE_Garanhuns")
-  course      Course?
-  period      Int?
-  createdAt   DateTime @default(now())
+  id              String    @id @default(cuid())
+  name            String
+  email           String    @unique
+  role            Role
+  institution     String    @default("IFPE_Garanhuns")
+  course          Course?
+  period          Int?
+  /// Hash scrypt da senha. Nulo até o primeiro acesso (professor) ou em perfis de demonstração.
+  passwordHash    String?
+  /// Perfis do seed, acessíveis sem senha pelo login de demonstração.
+  isDemo          Boolean   @default(false)
+  /// Hash do código de primeiro acesso gerado pela secretaria.
+  inviteCodeHash  String?
+  inviteExpiresAt DateTime?
+  createdAt       DateTime  @default(now())
 
   disciplines          Discipline[]
   studentConversations Conversation[]  @relation("StudentConversations")
@@ -92,9 +99,9 @@ model Conversation {
   firstResponseAt DateTime?
   closedAt        DateTime?
 
-  student    User               @relation("StudentConversations", fields: [studentId], references: [id])
-  teacher    User               @relation("TeacherConversations", fields: [teacherId], references: [id])
-  discipline Discipline         @relation(fields: [disciplineId], references: [id])
+  student    User             @relation("StudentConversations", fields: [studentId], references: [id])
+  teacher    User             @relation("TeacherConversations", fields: [teacherId], references: [id])
+  discipline Discipline       @relation(fields: [disciplineId], references: [id])
   messages   Message[]
   evaluation Evaluation?
   feedback   StudentFeedback?
