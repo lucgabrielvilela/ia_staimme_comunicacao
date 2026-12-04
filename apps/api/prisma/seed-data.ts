@@ -51,12 +51,21 @@ export const DISCIPLINES: {
 ];
 
 export const STUDENTS: { name: string; course: CourseType; period: number }[] = [
-  { name: 'Lucas Ferreira', course: 'ADS', period: 3 },
   { name: 'Mariana Costa', course: 'ADS', period: 1 },
+  { name: 'Pedro Henrique Lima', course: 'ADS', period: 2 },
+  { name: 'Lucas Ferreira', course: 'ADS', period: 3 },
+  { name: 'Amanda Silva', course: 'ADS', period: 4 },
   { name: 'Gabriel Santos', course: 'ADS', period: 5 },
+  { name: 'Larissa Moura', course: 'ADS', period: 6 },
+  { name: 'Thiago Barbosa', course: 'ADS', period: 7 },
+  { name: 'Igor Nascimento', course: 'Eletroeletronica', period: 1 },
   { name: 'Juliana Araújo', course: 'Eletroeletronica', period: 2 },
   { name: 'Rafael Oliveira', course: 'Eletroeletronica', period: 3 },
+  { name: 'Camila Rocha', course: 'Eletroeletronica', period: 4 },
+  { name: 'Vinícius Alves', course: 'MeioAmbiente', period: 1 },
   { name: 'Beatriz Cavalcanti', course: 'MeioAmbiente', period: 2 },
+  { name: 'Letícia Gomes', course: 'MeioAmbiente', period: 3 },
+  { name: 'Diego Freitas', course: 'MeioAmbiente', period: 4 },
 ];
 
 export const SECRETARY_USERS = [{ name: 'Renata Gomes (Secretaria)' }];

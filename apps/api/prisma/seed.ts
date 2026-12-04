@@ -1,5 +1,6 @@
 import { classGroupCode } from '@staimme/shared';
 import { createPrismaClient } from '../src/lib/prisma.js';
+import { seedConversations } from './seed-conversations.js';
 import { DISCIPLINES, SECRETARY_USERS, STUDENTS, TEACHERS } from './seed-data.js';
 
 const DOMAIN = 'garanhuns.ifpe.edu.br';
@@ -69,8 +70,11 @@ async function main() {
     });
   }
 
+  const conversations = await seedConversations(prisma);
   const [users, disciplines] = await Promise.all([prisma.user.count(), prisma.discipline.count()]);
-  console.log(`Seed concluído: ${users} usuários, ${disciplines} disciplinas.`);
+  console.log(
+    `Seed concluído: ${users} usuários, ${disciplines} disciplinas, ${conversations} chamados.`,
+  );
 }
 
 main()
