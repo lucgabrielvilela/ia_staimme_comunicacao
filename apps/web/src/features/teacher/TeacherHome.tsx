@@ -41,7 +41,10 @@ export function TeacherHome() {
   const open = data.filter((c) => c.status !== 'closed');
   const waiting = open.filter((c) => c.status === 'open');
   const late = waiting.filter((c) => slaStatus(c.createdAt, c.firstResponseAt) === 'overdue');
-  const groups = useMemo(() => [...new Set(data.map((c) => c.classGroup))].sort(), [data]);
+  const groups = useMemo(
+    () => [...new Set(data.map((c) => c.classGroup))].sort((a, b) => a.localeCompare(b)),
+    [data],
+  );
 
   const visible = (tab === 'open' ? open : data.filter((c) => c.status === 'closed'))
     .filter(
