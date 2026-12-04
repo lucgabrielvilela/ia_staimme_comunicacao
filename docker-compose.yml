@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: staimme-db
+    environment:
+      POSTGRES_USER: staimme
+      POSTGRES_PASSWORD: staimme
+      POSTGRES_DB: staimme
+    ports:
+      - '5432:5432'
+    volumes:
+      - staimme-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U staimme']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  staimme-db:

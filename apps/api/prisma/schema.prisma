@@ -1,0 +1,175 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  student
+  teacher
+  rh
+}
+
+enum Course {
+  ADS
+  Eletroeletronica
+  MeioAmbiente
+}
+
+enum IssueCategory {
+  nota_prova
+  falta_frequencia
+  conteudo_aula
+  orientacao
+}
+
+enum ConversationStatus {
+  open
+  answered
+  closed
+}
+
+enum EvaluationStatus {
+  pending
+  done
+  failed
+}
+
+enum BonusStatus {
+  pending
+  approved
+  rejected
+}
+
+model User {
+  id          String   @id @default(cuid())
+  name        String
+  email       String   @unique
+  role        Role
+  institution String   @default("IFPE_Garanhuns")
+  course      Course?
+  period      Int?
+  createdAt   DateTime @default(now())
+
+  disciplines          Discipline[]
+  studentConversations Conversation[]  @relation("StudentConversations")
+  teacherConversations Conversation[]  @relation("TeacherConversations")
+  messages             Message[]
+  bonusProposals       BonusProposal[] @relation("TeacherBonus")
+  reviewedProposals    BonusProposal[] @relation("ReviewerBonus")
+}
+
+model Discipline {
+  id         String @id @default(cuid())
+  name       String
+  course     Course
+  period     Int
+  classGroup String
+  teacherId  String
+  teacher    User   @relation(fields: [teacherId], references: [id])
+
+  conversations Conversation[]
+
+  @@unique([name, classGroup])
+  @@index([teacherId])
+}
+
+model Conversation {
+  id              String             @id @default(cuid())
+  studentId       String
+  teacherId       String
+  disciplineId    String
+  course          Course
+  period          Int
+  classGroup      String
+  category        IssueCategory
+  suggestedTopic  String
+  status          ConversationStatus @default(open)
+  createdAt       DateTime           @default(now())
+  firstResponseAt DateTime?
+  closedAt        DateTime?
+
+  student    User               @relation("StudentConversations", fields: [studentId], references: [id])
+  teacher    User               @relation("TeacherConversations", fields: [teacherId], references: [id])
+  discipline Discipline         @relation(fields: [disciplineId], references: [id])
+  messages   Message[]
+  evaluation Evaluation?
+  feedback   StudentFeedback?
+
+  @@index([teacherId, status])
+  @@index([studentId])
+}
+
+model Message {
+  id             String   @id @default(cuid())
+  conversationId String
+  senderId       String
+  content        String
+  createdAt      DateTime @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User         @relation(fields: [senderId], references: [id])
+
+  @@index([conversationId, createdAt])
+}
+
+/// Resultado da avaliação de IA, disparada somente no encerramento do chamado.
+model Evaluation {
+  id             String           @id @default(cuid())
+  conversationId String           @unique
+  status         EvaluationStatus @default(pending)
+  rubricVersion  String?
+  relevance      Float?
+  clarity        Float?
+  helpfulness    Float?
+  cordiality     Float?
+  aiScore        Float?
+  rationale      String?
+  evaluable      Boolean?
+  attempts       Int              @default(0)
+  lastError      String?
+  tokensUsed     Int?
+  calculatedAt   DateTime?
+  createdAt      DateTime         @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+}
+
+/// Avaliação do aluno em 1 clique ao encerrar o chamado.
+model StudentFeedback {
+  id             String   @id @default(cuid())
+  conversationId String   @unique
+  resolved       Boolean
+  rating         Int
+  createdAt      DateTime @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+}
+
+/// Proposta mensal de bônus enviada ao RH.
+model BonusProposal {
+  id              String      @id @default(cuid())
+  teacherId       String
+  month           String
+  aiComponent     Float
+  punctuality     Float
+  studentFeedback Float
+  score           Float
+  tier            String
+  amountCents     Int
+  status          BonusStatus @default(pending)
+  reviewerId      String?
+  reviewComment   String?
+  reviewedAt      DateTime?
+  createdAt       DateTime    @default(now())
+
+  teacher  User  @relation("TeacherBonus", fields: [teacherId], references: [id])
+  reviewer User? @relation("ReviewerBonus", fields: [reviewerId], references: [id])
+
+  @@unique([teacherId, month])
+}
