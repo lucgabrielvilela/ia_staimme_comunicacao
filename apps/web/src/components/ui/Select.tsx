@@ -34,12 +34,12 @@ export function Select({
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${selectId}-error` : undefined}
           className={cn(
-            'h-11 w-full appearance-none rounded-xl border bg-white/[0.04] pr-10 pl-4 text-sm text-fg transition-colors',
-            'focus:bg-white/[0.07] focus:ring-2 focus:outline-none',
-            '[&>option]:bg-base-raised [&>option]:text-fg',
+            'h-11 w-full appearance-none rounded-xl border bg-white/85 pr-10 pl-4 text-sm text-fg transition-colors',
+            'focus:bg-white focus:ring-2 focus:outline-none',
+            '[&>option]:bg-surface [&>option]:text-fg',
             error
               ? 'border-danger/50 focus:ring-danger/30'
-              : 'border-white/10 hover:border-white/20 focus:border-leaf/50 focus:ring-leaf/25',
+              : 'border-ink/15 hover:border-ink/25 focus:border-leaf/50 focus:ring-leaf/25',
             className,
           )}
           {...props}

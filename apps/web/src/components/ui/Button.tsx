@@ -3,11 +3,11 @@ import { cn } from '../../lib/cn';
 
 const variants = {
   /** Ação principal: verde sólido com texto escuro. */
-  primary: 'bg-leaf text-base hover:bg-leaf-strong shadow-[0_6px_20px_-8px_var(--color-leaf)]',
+  primary: 'bg-leaf text-white hover:bg-leaf-strong shadow-[0_6px_18px_-8px_var(--color-leaf)]',
   /** Ação secundária: vidro. */
-  secondary: 'glass text-fg hover:bg-white/10',
+  secondary: 'glass text-fg hover:bg-ink/10',
   /** Ação discreta: só texto, com fundo ao passar o mouse. */
-  ghost: 'text-sage hover:bg-white/[0.06]',
+  ghost: 'text-leaf hover:bg-ink/[0.06]',
   danger: 'bg-danger/12 text-danger border border-danger/30 hover:bg-danger/20',
 } as const;
 

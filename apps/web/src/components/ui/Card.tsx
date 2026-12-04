@@ -7,7 +7,7 @@ const variants = {
   /** Vidro com leve tom verde, para destacar conteúdo. */
   highlight: 'glass bg-leaf/10 border-leaf/25',
   /** Superfície interna, sem desfoque, para agrupar dentro de um painel. */
-  inset: 'bg-white/[0.03] border border-white/[0.06]',
+  inset: 'bg-ink/[0.03] border border-ink/[0.06]',
 } as const;
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {

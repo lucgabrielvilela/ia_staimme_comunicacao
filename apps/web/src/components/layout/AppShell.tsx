@@ -29,7 +29,7 @@ export function AppShell({ headerActions, children }: AppShellProps) {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-4">
             <Wordmark />
-            <span className="hidden h-5 w-px bg-white/10 sm:block" aria-hidden="true" />
+            <span className="hidden h-5 w-px bg-ink/10 sm:block" aria-hidden="true" />
             <span className="hidden text-sm text-fg-muted sm:inline">IFPE — Campus Garanhuns</span>
           </div>
           {headerActions && <div className="flex items-center gap-3">{headerActions}</div>}
