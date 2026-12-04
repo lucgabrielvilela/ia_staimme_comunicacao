@@ -61,23 +61,27 @@ describe('token', () => {
 describe('requireRole', () => {
   const tokens = createTokenService(TEST_SECRET);
   const protectedApp = express().get(
-    '/rh-only',
+    '/secretaria-only',
     requireAuth(tokens, createFakeUserRepository()),
-    requireRole('rh'),
+    requireRole('secretary'),
     (_req, res) => {
       res.json({ ok: true });
     },
   );
 
   it('permite o perfil autorizado', async () => {
-    const token = await tokens.sign({ userId: 'u-rh', role: 'rh' });
-    const res = await request(protectedApp).get('/rh-only').set('Authorization', `Bearer ${token}`);
+    const token = await tokens.sign({ userId: 'u-sec', role: 'secretary' });
+    const res = await request(protectedApp)
+      .get('/secretaria-only')
+      .set('Authorization', `Bearer ${token}`);
     expect(res.status).toBe(200);
   });
 
   it('bloqueia outros perfis com 403', async () => {
     const token = await tokens.sign({ userId: 'u-aluno', role: 'student' });
-    const res = await request(protectedApp).get('/rh-only').set('Authorization', `Bearer ${token}`);
+    const res = await request(protectedApp)
+      .get('/secretaria-only')
+      .set('Authorization', `Bearer ${token}`);
     expect(res.status).toBe(403);
   });
 });

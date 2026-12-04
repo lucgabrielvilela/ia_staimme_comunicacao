@@ -19,7 +19,7 @@ import { useAuthStore } from '../stores/auth';
 const ROLE_DESCRIPTION: Record<UserRole, string> = {
   student: 'Abra chamados e converse com seus professores.',
   teacher: 'Atenda as turmas e acompanhe seu desempenho.',
-  rh: 'Revise as propostas de bônus e exporte o lote.',
+  secretary: 'Organize turmas e professores e revise os bônus.',
 };
 
 function describe(user: User): string {

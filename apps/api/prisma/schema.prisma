@@ -10,7 +10,7 @@ datasource db {
 enum Role {
   student
   teacher
-  rh
+  secretary
 }
 
 enum Course {
@@ -151,7 +151,7 @@ model StudentFeedback {
   conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
 }
 
-/// Proposta mensal de bônus enviada ao RH.
+/// Proposta mensal de bônus enviada à secretaria.
 model BonusProposal {
   id              String      @id @default(cuid())
   teacherId       String

@@ -34,7 +34,7 @@ describe('rotas protegidas', () => {
 
   it('perfil sem acesso volta para a própria página', () => {
     signInAs(STUDENT);
-    renderAt('/rh');
+    renderAt('/secretaria');
     expect(screen.getByRole('heading', { name: 'Olá, Lucas' })).toBeInTheDocument();
     expect(screen.getByText('Meus chamados')).toBeInTheDocument();
   });

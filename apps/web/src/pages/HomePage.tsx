@@ -1,5 +1,5 @@
 import { COURSES, ROLE_INFO, type User, type UserRole } from '@staimme/shared';
-import { FileSpreadsheet, Inbox, MessageSquarePlus, Trophy } from 'lucide-react';
+import { FileSpreadsheet, Inbox, MessageSquarePlus, Trophy, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { RoleIcon } from '../components/auth/RoleIcon';
 import { Button, Card } from '../components/ui';
@@ -35,7 +35,13 @@ const PANELS: Record<UserRole, Panel[]> = {
       action: 'Ver detalhes',
     },
   ],
-  rh: [
+  secretary: [
+    {
+      icon: <Users className="size-5" aria-hidden="true" />,
+      title: 'Turmas e professores',
+      empty: 'Cadastre professores, disciplinas e turmas da instituição.',
+      action: 'Gerenciar',
+    },
     {
       icon: <FileSpreadsheet className="size-5" aria-hidden="true" />,
       title: 'Propostas de bônus',

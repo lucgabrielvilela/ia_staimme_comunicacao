@@ -1,6 +1,6 @@
 import { classGroupCode } from '@staimme/shared';
 import { createPrismaClient } from '../src/lib/prisma.js';
-import { DISCIPLINES, RH_USERS, STUDENTS, TEACHERS } from './seed-data.js';
+import { DISCIPLINES, SECRETARY_USERS, STUDENTS, TEACHERS } from './seed-data.js';
 
 const DOMAIN = 'garanhuns.ifpe.edu.br';
 
@@ -53,12 +53,12 @@ async function main() {
     });
   }
 
-  for (const r of RH_USERS) {
-    const email = emailFrom(r.name);
+  for (const s of SECRETARY_USERS) {
+    const email = emailFrom(s.name);
     await prisma.user.upsert({
       where: { email },
-      update: { name: r.name },
-      create: { name: r.name, email, role: 'rh' },
+      update: { name: s.name },
+      create: { name: s.name, email, role: 'secretary' },
     });
   }
 
