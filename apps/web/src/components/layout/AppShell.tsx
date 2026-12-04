@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { FluidBackground } from './FluidBackground';
 
 export interface AppShellProps {
   /** Conteúdo à direita do cabeçalho (ex.: usuário logado, ações). */
@@ -8,38 +9,37 @@ export interface AppShellProps {
 
 function Wordmark() {
   return (
-    <a href="/" className="group flex items-baseline gap-2" aria-label="StAimme — início">
+    <a href="/" className="flex items-center gap-2.5" aria-label="StAimme — início">
       <span
         aria-hidden="true"
-        className="size-3 translate-y-px bg-leaf transition-transform group-hover:rotate-45"
-      />
-      <span className="font-display text-2xl font-semibold tracking-tight">StAimme</span>
+        className="flex size-8 items-center justify-center rounded-xl bg-gradient-to-br from-leaf to-sage font-display text-sm font-semibold text-base"
+      >
+        S
+      </span>
+      <span className="font-display text-lg font-semibold tracking-tight">StAimme</span>
     </a>
   );
 }
 
 export function AppShell({ headerActions, children }: AppShellProps) {
   return (
-    <div className="flex min-h-screen flex-col">
-      <div className="h-1.5 bg-[linear-gradient(90deg,var(--color-leaf),var(--color-sage),var(--color-mint),var(--color-cream))]" />
-      <header className="border-b border-line bg-white">
+    <div className="relative flex min-h-screen flex-col">
+      <FluidBackground />
+
+      <header className="glass glass-strong sticky top-0 z-20 rounded-none border-x-0 border-t-0">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-baseline gap-4">
+          <div className="flex items-center gap-4">
             <Wordmark />
-            <span className="hidden text-xs text-ink-soft sm:inline">IFPE — Campus Garanhuns</span>
+            <span className="hidden h-5 w-px bg-white/10 sm:block" aria-hidden="true" />
+            <span className="hidden text-sm text-fg-muted sm:inline">IFPE — Campus Garanhuns</span>
           </div>
           {headerActions && <div className="flex items-center gap-3">{headerActions}</div>}
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">{children}</main>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">{children}</main>
 
-      <footer className="border-t border-line bg-mint/30">
-        <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-6 text-xs text-ink-soft sm:flex-row sm:justify-between sm:px-6">
-          <span>StAimme — comunicação acadêmica</span>
-          <span>Projeto de portfólio</span>
-        </div>
-      </footer>
+      <footer className="py-8 text-center text-sm text-fg-subtle">Lucas Vilela</footer>
     </div>
   );
 }
