@@ -24,7 +24,7 @@
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Lexend', 'Inter', ui-sans-serif, sans-serif;
 
-  --radius-panel: 1.5rem;
+  --radius-panel: 1.125rem;
 
   --animate-drift: drift 38s ease-in-out infinite alternate;
 

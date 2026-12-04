@@ -10,14 +10,12 @@ export interface AppShellProps {
 
 function Wordmark() {
   return (
-    <Link to="/" className="flex items-center gap-2.5" aria-label="StAimme — início">
-      <span
-        aria-hidden="true"
-        className="flex size-8 items-center justify-center rounded-xl bg-gradient-to-br from-leaf to-sage font-display text-sm font-semibold text-base"
-      >
-        S
-      </span>
-      <span className="font-display text-lg font-semibold tracking-tight">StAimme</span>
+    <Link
+      to="/"
+      className="font-display text-xl font-semibold tracking-tight"
+      aria-label="StAimme — início"
+    >
+      St<span className="text-leaf">A</span>imme
     </Link>
   );
 }

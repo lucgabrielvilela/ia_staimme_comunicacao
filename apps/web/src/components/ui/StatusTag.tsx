@@ -3,10 +3,10 @@ import { cn } from '../../lib/cn';
 
 /** Cor do ponto luminoso à esquerda do texto. */
 const tones = {
-  leaf: 'bg-leaf shadow-[0_0_10px_var(--color-leaf)]',
-  sage: 'bg-sage shadow-[0_0_10px_var(--color-sage)]',
-  alert: 'bg-alert shadow-[0_0_10px_var(--color-alert)]',
-  danger: 'bg-danger shadow-[0_0_10px_var(--color-danger)]',
+  leaf: 'bg-leaf',
+  sage: 'bg-sage',
+  alert: 'bg-alert',
+  danger: 'bg-danger',
   muted: 'bg-fg-subtle',
 } as const;
 
