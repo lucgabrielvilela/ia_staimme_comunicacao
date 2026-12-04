@@ -32,3 +32,19 @@ export function monthLabel(month: string): string {
 export function firstName(name: string): string {
   return name.replace(/^(Prof\.|Profa\.)\s*/, '').split(' ')[0]!;
 }
+
+/** "14:32" */
+export function formatClock(date: string | Date): string {
+  return new Date(date).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+}
+
+/** "Hoje", "Ontem" ou "03/12". */
+export function formatDay(date: string | Date, now = new Date()): string {
+  const d = new Date(date);
+  const days = Math.round(
+    (new Date(now.toDateString()).getTime() - new Date(d.toDateString()).getTime()) / 86_400_000,
+  );
+  if (days === 0) return 'Hoje';
+  if (days === 1) return 'Ontem';
+  return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+}

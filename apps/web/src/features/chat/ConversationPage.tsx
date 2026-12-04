@@ -2,10 +2,9 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router';
 import { ISSUE_CATEGORIES, ROLE_INFO, type ConversationDetail } from '@staimme/shared';
 import { ArrowLeft, Send, Star } from 'lucide-react';
-import { Button, Card, Textarea } from '../../components/ui';
+import { Button, Card } from '../../components/ui';
 import { cn } from '../../lib/cn';
-import { formatTime } from '../../lib/format';
-import { initials } from '../../lib/initials';
+import { firstName, formatClock, formatDay } from '../../lib/format';
 import { useAuthStore } from '../../stores/auth';
 import { useCloseConversation, useConversation, useSendFeedback, useSendMessage } from './api';
 import { ConversationStatus } from './ConversationStatus';
@@ -192,81 +191,100 @@ export function ConversationPage() {
               {ISSUE_CATEGORIES[c.category].label}
             </p>
           </div>
-          <ConversationStatus conversation={c} />
+          <div className="flex flex-col items-end gap-3">
+            <ConversationStatus conversation={c} />
+            {isTeacher && c.status !== 'closed' && (
+              <Button
+                variant="secondary"
+                size="sm"
+                disabled={!c.firstResponseAt}
+                title={c.firstResponseAt ? undefined : 'Responda o aluno antes de encerrar'}
+                loading={close.isPending}
+                onClick={() => close.mutate()}
+              >
+                Encerrar atendimento
+              </Button>
+            )}
+          </div>
         </Card>
       </div>
 
-      <ol className="flex flex-col gap-3" aria-label="Mensagens">
-        {c.messages.map((m) => {
-          const fromTeacher = m.senderId === c.teacher.id;
-          const author = fromTeacher ? c.teacher : c.student;
-          return (
-            <li
-              key={m.id}
-              className={cn(
-                'flex flex-col gap-2.5 rounded-2xl border px-5 py-4',
-                fromTeacher
-                  ? 'border-leaf/30 bg-mint/45 sm:ml-10'
-                  : 'border-ink/10 bg-white/85 sm:mr-10',
-              )}
-            >
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className={cn(
-                      'flex size-8 items-center justify-center rounded-full text-xs font-semibold',
-                      fromTeacher ? 'bg-leaf text-white' : 'bg-ink/[0.08] text-fg',
-                    )}
-                  >
-                    {initials(author.name)}
+      <Card className="flex flex-col gap-1 p-3 sm:p-4">
+        <ol className="flex flex-col gap-1" aria-label="Mensagens">
+          {c.messages.map((m, i) => {
+            // O lado depende de quem está vendo: as minhas à direita, as recebidas à esquerda.
+            const mine = m.senderId === user.id;
+            const prev = c.messages[i - 1];
+            const day = formatDay(m.createdAt);
+            const newDay = !prev || formatDay(prev.createdAt) !== day;
+            const firstOfGroup = newDay || prev?.senderId !== m.senderId;
+            const author = m.senderId === c.teacher.id ? c.teacher : c.student;
+            return (
+              <li key={m.id} className="flex flex-col">
+                {newDay && (
+                  <span className="my-2 self-center rounded-md bg-ink/[0.06] px-2.5 py-0.5 text-xs font-medium text-fg-muted">
+                    {day}
                   </span>
-                  <span className="font-semibold">
-                    {m.senderId === user.id ? 'Você' : author.name}
-                  </span>
-                  <span className="text-sm text-fg-muted">
-                    {fromTeacher ? 'Professor' : 'Aluno'}
+                )}
+                <div
+                  data-side={mine ? 'right' : 'left'}
+                  className={cn(
+                    'flex max-w-[80%] flex-col rounded-2xl px-3 py-1.5 shadow-[0_1px_1px_rgb(28_42_32/0.08)]',
+                    firstOfGroup && 'mt-1.5',
+                    mine
+                      ? 'self-end bg-mint text-fg'
+                      : 'self-start border border-ink/[0.07] bg-white text-fg',
+                    firstOfGroup && (mine ? 'rounded-tr-sm' : 'rounded-tl-sm'),
+                  )}
+                >
+                  {!mine && firstOfGroup && (
+                    <span className="text-xs font-semibold text-leaf">
+                      {firstName(author.name)}
+                    </span>
+                  )}
+                  <p className="text-[0.9375rem] leading-snug whitespace-pre-wrap">
+                    {m.content}
+                    {/* Espaço reservado para o horário não cobrir o texto. */}
+                    <span className="inline-block w-12" aria-hidden="true" />
+                  </p>
+                  <span className="-mt-3.5 self-end text-[0.6875rem] text-fg-muted">
+                    {formatClock(m.createdAt)}
                   </span>
                 </div>
-                <span className="text-sm text-fg-muted">{formatTime(m.createdAt)}</span>
-              </div>
-              <p className="leading-relaxed whitespace-pre-wrap text-fg">{m.content}</p>
-            </li>
-          );
-        })}
-      </ol>
-      <div ref={bottom} />
+              </li>
+            );
+          })}
+        </ol>
+        <div ref={bottom} />
+      </Card>
 
       {c.status !== 'closed' && (
-        <form onSubmit={onSubmit} className="flex flex-col gap-3">
-          <Textarea
-            aria-label="Mensagem"
-            rows={3}
-            placeholder={`Responder ${other.name}…`}
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) onSubmit(e);
-            }}
-          />
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-sm text-fg-muted">Ctrl + Enter para enviar</span>
-            <div className="flex gap-2">
-              {isTeacher && (
-                <Button
-                  variant="secondary"
-                  disabled={!c.firstResponseAt}
-                  title={c.firstResponseAt ? undefined : 'Responda o aluno antes de encerrar'}
-                  loading={close.isPending}
-                  onClick={() => close.mutate()}
-                >
-                  Encerrar atendimento
-                </Button>
-              )}
-              <Button type="submit" loading={send.isPending} disabled={!text.trim()}>
-                <Send className="size-4" aria-hidden="true" /> Enviar
-              </Button>
-            </div>
+        <form onSubmit={onSubmit} className="flex flex-col gap-2">
+          <div className="glass flex items-end gap-2 rounded-2xl p-2">
+            <textarea
+              aria-label="Mensagem"
+              rows={1}
+              placeholder={`Mensagem para ${firstName(other.name)}`}
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) onSubmit(e);
+              }}
+              className="field-sizing-content max-h-40 min-h-10 flex-1 resize-none bg-transparent px-3 py-2 text-[0.9375rem] text-fg placeholder:text-fg-muted focus:outline-none"
+            />
+            <Button
+              type="submit"
+              aria-label="Enviar"
+              className="size-10 shrink-0 rounded-full p-0"
+              loading={send.isPending}
+              disabled={!text.trim()}
+            >
+              {!send.isPending && <Send className="size-4" aria-hidden="true" />}
+            </Button>
           </div>
+          <span className="px-2 text-xs text-fg-muted">
+            Enter envia · Shift + Enter quebra a linha
+          </span>
           {(send.error ?? close.error) && (
             <p role="alert" className="text-sm text-danger">
               {(send.error ?? close.error)!.message}

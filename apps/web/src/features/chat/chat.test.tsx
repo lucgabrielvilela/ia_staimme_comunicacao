@@ -77,3 +77,40 @@ describe('chat', () => {
     expect(fetch).toHaveBeenCalledWith('/api/conversations/c1/feedback', expect.anything());
   });
 });
+
+describe('lado das mensagens', () => {
+  afterEach(() => {
+    signInAs(null);
+    vi.unstubAllGlobals();
+  });
+
+  const withReply = {
+    ...DETAIL,
+    status: 'answered' as const,
+    messages: [
+      ...DETAIL.messages,
+      { id: 'm2', senderId: 'u-prof', content: 'Vou revisar hoje.', createdAt: DETAIL.createdAt },
+    ],
+  };
+
+  const sideOf = (text: string) =>
+    screen.getByText(text).closest('[data-side]')!.getAttribute('data-side');
+
+  it('para o professor, a resposta dele fica à direita', async () => {
+    mockApi({ 'GET /api/conversations/c1': withReply });
+    signInAs(TEACHER);
+    renderWithProviders(<AppRoutes />, { path: '/chamados/c1' });
+    await screen.findByText('Vou revisar hoje.');
+    expect(sideOf('Vou revisar hoje.')).toBe('right');
+    expect(sideOf('Professora, pode revisar a questão 3?')).toBe('left');
+  });
+
+  it('para o aluno, a resposta do professor fica à esquerda', async () => {
+    mockApi({ 'GET /api/conversations/c1': withReply });
+    signInAs(STUDENT);
+    renderWithProviders(<AppRoutes />, { path: '/chamados/c1' });
+    await screen.findByText('Vou revisar hoje.');
+    expect(sideOf('Vou revisar hoje.')).toBe('left');
+    expect(sideOf('Professora, pode revisar a questão 3?')).toBe('right');
+  });
+});
