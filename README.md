@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/lucgabrielvilela/ia_staimme_comunicacao/actions/workflows/ci.yml/badge.svg)](https://github.com/lucgabrielvilela/ia_staimme_comunicacao/actions/workflows/ci.yml)
 
+O nome vem de **Stimme**, "voz" em alemão, com o **AI** de inteligência artificial no meio: a voz do aluno, ouvida com a ajuda da IA.
+
 Plataforma de comunicação acadêmica entre alunos e professores, com avaliação de atendimento por IA e
 proposta de bônus docente. O cenário do MVP é o **IFPE — Campus Garanhuns (turno noturno)**, com os
 cursos de ADS, Eletroeletrônica e Meio Ambiente.
