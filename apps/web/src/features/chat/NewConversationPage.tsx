@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { ISSUE_CATEGORIES, ISSUE_CATEGORY_TYPES, type IssueCategory } from '@staimme/shared';
-import { ArrowLeft } from 'lucide-react';
+import { BackLink } from '../../components/layout/BackLink';
 import { Button, Card, Input, Textarea } from '../../components/ui';
 import { ApiError } from '../../lib/api';
 import { cn } from '../../lib/cn';
@@ -40,13 +40,8 @@ export function NewConversationPage() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="mx-auto flex max-w-3xl flex-col gap-6">
-      <div className="flex flex-col gap-2 py-4">
-        <Link
-          to="/aluno"
-          className="flex w-fit items-center gap-1.5 text-sm text-fg-muted hover:text-fg"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" /> Voltar
-        </Link>
+      <div className="flex flex-col gap-3 py-4">
+        <BackLink to="/aluno" label="Voltar aos chamados" />
         <h1 className="font-display text-3xl font-semibold tracking-tight">Novo chamado</h1>
         <p className="text-fg-muted">
           Escolha a disciplina e o assunto. A mensagem vai direto para o professor.

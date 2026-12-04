@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
 import { ISSUE_CATEGORIES, ROLE_INFO, type ConversationDetail } from '@staimme/shared';
-import { ArrowLeft, Send, Star } from 'lucide-react';
+import { Send, Star } from 'lucide-react';
+import { BackLink } from '../../components/layout/BackLink';
 import { Button, Card } from '../../components/ui';
 import { cn } from '../../lib/cn';
 import { firstName, formatClock, formatDay } from '../../lib/format';
@@ -181,13 +182,8 @@ export function ConversationPage() {
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-5">
-      <div className="flex flex-col gap-2 pt-4">
-        <Link
-          to={ROLE_INFO[user.role].home}
-          className="flex w-fit items-center gap-1.5 text-sm text-fg-muted hover:text-fg"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" /> Voltar
-        </Link>
+      <div className="flex flex-col gap-3 pt-4">
+        <BackLink to={ROLE_INFO[user.role].home} label="Voltar aos chamados" />
         <Card className="flex flex-wrap items-start justify-between gap-3 px-5 py-4">
           <div className="flex flex-col gap-0.5">
             <h1 className="font-display text-lg font-semibold">{c.suggestedTopic}</h1>

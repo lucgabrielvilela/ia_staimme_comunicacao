@@ -1,3 +1,4 @@
+import { BackLink } from '../../components/layout/BackLink';
 import { useState } from 'react';
 import { BookOpen, Users } from 'lucide-react';
 import { DisciplinesTab } from './DisciplinesTab';
@@ -14,7 +15,8 @@ export function SecretaryPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2 py-6">
+      <div className="flex flex-col gap-3 py-6">
+        <BackLink to="/secretaria" label="Voltar aos bônus" />
         <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
           Turmas e professores
         </h1>
