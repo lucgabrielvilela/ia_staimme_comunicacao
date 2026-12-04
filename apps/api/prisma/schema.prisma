@@ -139,6 +139,8 @@ model Evaluation {
   attempts       Int              @default(0)
   lastError      String?
   tokensUsed     Int?
+  /// gemini ou mock
+  provider       String?
   calculatedAt   DateTime?
   createdAt      DateTime         @default(now())
 

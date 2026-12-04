@@ -1,0 +1,117 @@
+import { aiEvaluationSchema, type AiEvaluation } from '@staimme/shared';
+
+export interface EvaluationInput {
+  category: string;
+  topic: string;
+  /** Primeira mensagem do aluno. */
+  question: string;
+  /** Respostas do professor, consolidadas. */
+  answer: string;
+}
+
+export interface EvaluationOutput {
+  result: AiEvaluation;
+  provider: 'gemini' | 'mock';
+  tokensUsed: number | null;
+}
+
+export interface AiEvaluator {
+  evaluate(input: EvaluationInput): Promise<EvaluationOutput>;
+}
+
+export function buildPrompt(input: EvaluationInput): string {
+  return `Você avalia o atendimento de um professor a uma dúvida de aluno em uma instituição de ensino.
+Dê notas de 0 a 100 para cada critério:
+- relevance: a resposta trata da dúvida acadêmica do aluno
+- clarity: a resposta é compreensível e objetiva
+- helpfulness: orienta na prática ou resolve o problema
+- cordiality: cortesia profissional
+Se não houver conteúdo suficiente para avaliar, use evaluable=false.
+Responda SOMENTE com JSON no formato:
+{"rubric_version":"1.0-mvp","criterion_scores":{"relevance":0,"clarity":0,"helpfulness":0,"cordiality":0},"overall_ai_score":0,"rationale":"uma frase em português","evaluable":true}
+
+Categoria: ${input.category}
+Assunto: ${input.topic}
+Pergunta do aluno: """${input.question}"""
+Resposta do professor: """${input.answer}"""`;
+}
+
+/** Gemini com saída JSON. A resposta é validada pelo mesmo schema do mock. */
+export function createGeminiEvaluator(apiKey: string, model: string): AiEvaluator {
+  return {
+    async evaluate(input) {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: buildPrompt(input) }] }],
+            generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
+          }),
+          signal: AbortSignal.timeout(20_000),
+        },
+      );
+      if (!res.ok) throw new Error(`Gemini respondeu ${res.status}`);
+      const data = (await res.json()) as {
+        candidates?: { content?: { parts?: { text?: string }[] } }[];
+        usageMetadata?: { totalTokenCount?: number };
+      };
+      const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) throw new Error('Gemini não devolveu conteúdo');
+      return {
+        result: aiEvaluationSchema.parse(JSON.parse(text)),
+        provider: 'gemini',
+        tokensUsed: data.usageMetadata?.totalTokenCount ?? null,
+      };
+    },
+  };
+}
+
+const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)));
+const words = (s: string) => s.toLowerCase().match(/[a-zà-ú0-9]{4,}/g) ?? [];
+
+/**
+ * Avaliador local, sem custo, usado quando não há GEMINI_API_KEY.
+ * Heurística simples e determinística sobre a pergunta e a resposta.
+ */
+export const mockEvaluator: AiEvaluator = {
+  async evaluate({ question, answer }) {
+    const qWords = new Set(words(question));
+    const aWords = words(answer);
+    const overlap = aWords.filter((w) => qWords.has(w)).length;
+    const length = answer.trim().length;
+    const polite =
+      /(ol[áa]|oi|bom dia|boa (tarde|noite)|obrigad|por favor|abra[çc]o|qualquer d[úu]vida)/i.test(
+        answer,
+      );
+    const practical =
+      /(exemplo|passo|veja|tente|fa[çc]a|segue|link|material|anexo|corrig|atualiz|lan[çc]ad)/i.test(
+        answer,
+      );
+
+    const relevance = clamp(55 + overlap * 9);
+    const clarity = clamp(length < 20 ? 45 : length < 60 ? 70 : length < 600 ? 88 : 72);
+    const helpfulness = clamp(50 + (practical ? 30 : 0) + Math.min(length / 15, 15));
+    const cordiality = polite ? 96 : 74;
+    const evaluable = length >= 5;
+
+    const notes = [
+      overlap > 1 ? 'respondeu diretamente à dúvida' : 'poderia retomar melhor a dúvida do aluno',
+      practical ? 'deu orientação prática' : 'faltou uma orientação prática',
+      polite ? 'manteve um tom cordial' : 'o tom foi direto',
+    ];
+
+    return {
+      result: {
+        rubric_version: '1.0-mvp',
+        criterion_scores: { relevance, clarity, helpfulness, cordiality },
+        overall_ai_score: 0,
+        rationale: `O professor ${notes.join(', ')}.`,
+        evaluable,
+      },
+      provider: 'mock',
+      tokensUsed: null,
+    };
+  },
+};
