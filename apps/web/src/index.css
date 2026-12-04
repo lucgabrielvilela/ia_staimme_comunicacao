@@ -36,6 +36,10 @@
   --animate-fade-up: fade-up 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) both;
   --animate-pop: pop 0.25s cubic-bezier(0.2, 0.7, 0.3, 1) both;
   --animate-float: float 7s ease-in-out infinite;
+  --animate-twinkle: twinkle 1.8s ease-in-out infinite;
+  --animate-twinkle-once: twinkle 0.9s ease-out 1;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-ring: ring 1.2s cubic-bezier(0.2, 0.7, 0.3, 1) both;
   --animate-grow: grow 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 
   @keyframes fade-up {
@@ -55,6 +59,30 @@
   @keyframes float {
     50% {
       transform: translateY(-6px);
+    }
+  }
+
+  /* Brilho da IA: pulsa e gira de leve. */
+  @keyframes twinkle {
+    50% {
+      transform: scale(1.25) rotate(12deg);
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+
+  /* Anel da nota: preenche a partir do zero. */
+  @keyframes ring {
+    from {
+      stroke-dashoffset: var(--ring-length);
     }
   }
 

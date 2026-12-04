@@ -8,74 +8,7 @@ import { firstName, formatClock, formatDay } from '../../lib/format';
 import { useAuthStore } from '../../stores/auth';
 import { useCloseConversation, useConversation, useSendFeedback, useSendMessage } from './api';
 import { ConversationStatus } from './ConversationStatus';
-
-const CRITERIA = [
-  ['relevance', 'Relevância', '30%'],
-  ['clarity', 'Clareza', '25%'],
-  ['helpfulness', 'Utilidade', '30%'],
-  ['cordiality', 'Cordialidade', '15%'],
-] as const;
-
-const PROVIDERS = {
-  gemini: 'Gemini',
-  mock: 'avaliador local',
-  conduct: 'regra de conduta',
-} as const;
-
-function Evaluation({ conversation }: { conversation: ConversationDetail }) {
-  const e = conversation.evaluation;
-  if (!e) return null;
-  return (
-    <Card className="flex flex-col gap-4">
-      <div className="flex items-baseline justify-between gap-4">
-        <h2 className="font-medium">Avaliação do atendimento</h2>
-        {e.provider && <span className="text-sm text-fg-muted">{PROVIDERS[e.provider]}</span>}
-      </div>
-      {e.status === 'pending' && (
-        <p className="text-sm text-fg-muted">A IA está avaliando o atendimento…</p>
-      )}
-      {e.status === 'failed' && (
-        <p className="text-sm text-fg-muted">A avaliação falhou e será tentada de novo.</p>
-      )}
-      {e.status === 'done' && e.criteria && (
-        <>
-          <div className="flex items-end gap-3">
-            <span
-              className={cn(
-                'font-display text-4xl font-semibold',
-                (e.aiScore ?? 0) < 50 ? 'text-danger' : 'text-leaf',
-              )}
-            >
-              {e.aiScore?.toFixed(1)}
-            </span>
-            <span className="pb-1 text-sm text-fg-muted">nota da IA (0–100)</span>
-          </div>
-          <dl className="grid gap-3 sm:grid-cols-2">
-            {CRITERIA.map(([key, label, weight]) => (
-              <div key={key} className="flex flex-col gap-1.5">
-                <dt className="flex justify-between text-xs text-fg-muted">
-                  <span>
-                    {label} <span className="text-fg-subtle">· peso {weight}</span>
-                  </span>
-                  <span className="text-fg">{e.criteria![key]}</span>
-                </dt>
-                <dd className="h-1.5 overflow-hidden rounded-full bg-ink/[0.06]">
-                  <div
-                    className="h-full origin-left animate-grow rounded-full bg-leaf"
-                    style={{ width: `${e.criteria![key]}%` }}
-                  />
-                </dd>
-              </div>
-            ))}
-          </dl>
-          {e.rationale && (
-            <p className="border-l-2 border-leaf/40 pl-3 text-sm text-fg-muted">{e.rationale}</p>
-          )}
-        </>
-      )}
-    </Card>
-  );
-}
+import { EvaluationCard } from './EvaluationCard';
 
 function Feedback({ conversation }: { conversation: ConversationDetail }) {
   const send = useSendFeedback(conversation.id);
@@ -305,7 +238,7 @@ export function ConversationPage() {
       )}
 
       {c.status === 'closed' &&
-        (isTeacher ? <Evaluation conversation={c} /> : <Feedback conversation={c} />)}
+        (isTeacher ? <EvaluationCard conversation={c} /> : <Feedback conversation={c} />)}
     </div>
   );
 }
