@@ -1,9 +1,12 @@
 import express, { type ErrorRequestHandler } from 'express';
+import type { PrismaClient } from './lib/prisma.js';
 import { requireAuth, requireRole } from './modules/auth/middleware.js';
 import { createAuthRouter } from './modules/auth/routes.js';
 import type { TokenService } from './modules/auth/token.js';
+import { createConversationsRouter } from './modules/conversations/routes.js';
 import type { DisciplineRepository } from './modules/disciplines/repository.js';
 import { createMyDisciplinesRouter } from './modules/disciplines/routes.js';
+import { createBonusRouter, createMyScoreRouter } from './modules/scoring/routes.js';
 import { createSecretaryRouter } from './modules/secretary/routes.js';
 import type { UserRepository } from './modules/users/repository.js';
 
@@ -11,9 +14,12 @@ export interface AppDeps {
   users: UserRepository;
   disciplines: DisciplineRepository;
   tokens: TokenService;
+  prisma: PrismaClient;
+  /** Disparado quando um chamado é encerrado (avaliação de IA). */
+  onConversationClosed?: (conversationId: string) => void;
 }
 
-export function createApp({ users, disciplines, tokens }: AppDeps) {
+export function createApp({ users, disciplines, tokens, prisma, onConversationClosed }: AppDeps) {
   const app = express();
   const authenticated = requireAuth(tokens, users);
 
@@ -25,6 +31,18 @@ export function createApp({ users, disciplines, tokens }: AppDeps) {
   });
   app.use('/api/auth', createAuthRouter(tokens, users));
   app.use('/api/me/disciplines', authenticated, createMyDisciplinesRouter(disciplines));
+  app.use('/api/me/score', authenticated, requireRole('teacher'), createMyScoreRouter(prisma));
+  app.use(
+    '/api/conversations',
+    authenticated,
+    createConversationsRouter(prisma, { onClosed: onConversationClosed ?? (() => {}) }),
+  );
+  app.use(
+    '/api/secretaria/bonus',
+    authenticated,
+    requireRole('secretary'),
+    createBonusRouter(prisma),
+  );
   app.use(
     '/api/secretaria',
     authenticated,

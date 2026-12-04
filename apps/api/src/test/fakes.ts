@@ -1,5 +1,6 @@
 import type { DisciplineWithTeacher, TeacherSummary, User } from '@staimme/shared';
 import { createApp } from '../app.js';
+import type { PrismaClient } from '../lib/prisma.js';
 import { createTokenService } from '../modules/auth/token.js';
 import type { DisciplineRepository } from '../modules/disciplines/repository.js';
 import type { UserCredentials, UserRepository } from '../modules/users/repository.js';
@@ -210,7 +211,9 @@ export function createTestApp(options: { disciplinesWithConversations?: string[]
     store,
     (teacherId) => disciplines.items.filter((d) => d.teacher.id === teacherId).length,
   );
-  return { app: createApp({ users, disciplines, tokens }), tokens, users, disciplines };
+  // Rotas que usam o Prisma direto não são exercitadas nestes testes.
+  const prisma = {} as PrismaClient;
+  return { app: createApp({ users, disciplines, tokens, prisma }), tokens, users, disciplines };
 }
 
 /** Gera o header Authorization para o usuário informado. */
