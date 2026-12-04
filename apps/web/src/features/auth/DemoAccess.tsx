@@ -16,7 +16,7 @@ function describe(user: User): string {
 }
 
 /** Acesso de demonstração: escolhe um perfil do seed e entra sem senha. */
-export function DemoAccess() {
+export function DemoAccess({ className }: { className?: string }) {
   const [users, setUsers] = useState<User[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [role, setRole] = useState<UserRole>('student');
@@ -33,7 +33,7 @@ export function DemoAccess() {
   const message = loadError ?? error;
 
   return (
-    <Card className="flex flex-col gap-4 p-6">
+    <Card className={cn('flex flex-col gap-3 p-5 sm:p-6', className)}>
       <div className="flex flex-col gap-1">
         <h2 className="font-display text-xl font-semibold tracking-tight">
           Explorar como visitante
@@ -73,7 +73,7 @@ export function DemoAccess() {
       )}
 
       <ul
-        className="flex max-h-72 flex-col gap-0.5 overflow-y-auto pr-1 [scrollbar-width:thin]"
+        className="flex max-h-72 min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto pr-1 [scrollbar-width:thin] md:max-h-none"
         aria-label={`Perfis de ${ROLE_INFO[role].label}`}
       >
         {users === null && !loadError

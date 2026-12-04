@@ -19,36 +19,32 @@ export function LoginPage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[calc(100dvh-13rem)] max-w-4xl flex-col justify-center gap-6">
-      <div className="flex flex-col items-center gap-1 text-center">
-        <img
-          src="/logo.png"
-          alt=""
-          width={48}
-          height={48}
-          className="mb-2 size-12 rounded-xl shadow-[0_8px_20px_-8px_var(--color-leaf)]"
-        />
-        <h1 className="font-display text-2xl font-semibold tracking-tight">Acesse o StAimme</h1>
+    <div className="mx-auto -mt-3 flex min-h-[calc(100dvh-12rem)] max-w-4xl flex-col justify-center gap-4">
+      <div className="flex flex-col items-center gap-0.5 text-center">
+        <h1 className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight">
+          <img src="/logo.png" alt="" width={28} height={28} className="size-7 rounded-[7px]" />
+          Acesse o StAimme
+        </h1>
         <p className="text-sm text-fg-muted">
           Dúvidas acadêmicas direto com o professor, organizadas por turma e assunto.
         </p>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         <AuthCard
           title="Entrar"
           description="Use o e-mail e a senha da sua conta."
           error={error}
           footer={
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1">
               <p>
-                É aluno e ainda não tem conta?{' '}
+                Aluno sem conta?{' '}
                 <Link to="/cadastro" className={linkClass}>
                   Criar conta
                 </Link>
               </p>
               <p>
-                Professor recebeu um código da secretaria?{' '}
+                Professor com código da secretaria?{' '}
                 <Link to="/primeiro-acesso" className={linkClass}>
                   Primeiro acesso
                 </Link>
@@ -56,12 +52,13 @@ export function LoginPage() {
             </div>
           }
         >
-          <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
+          <form onSubmit={onSubmit} className="flex flex-col gap-3" noValidate>
             <Input
               label="E-mail"
               name="email"
               type="email"
               autoComplete="email"
+              className="h-10"
               required
               error={fields.email}
             />
@@ -70,16 +67,19 @@ export function LoginPage() {
               name="password"
               type="password"
               autoComplete="current-password"
+              className="h-10"
               required
               error={fields.password}
             />
-            <Button type="submit" loading={pending} className="mt-2">
+            <Button type="submit" loading={pending} className="mt-1">
               Entrar
             </Button>
           </form>
         </AuthCard>
 
-        <DemoAccess />
+        <div className="md:relative">
+          <DemoAccess className="md:absolute md:inset-0" />
+        </div>
       </div>
     </div>
   );
