@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
 import { FluidBackground } from './FluidBackground';
-import { ThemeToggle } from './ThemeToggle';
 
 export interface AppShellProps {
   /** Menu de navegação do perfil logado. */
@@ -32,16 +31,13 @@ export function AppShell({ nav, headerActions, children }: AppShellProps) {
 
       {/* Barra flutuante de vidro, descolada das bordas da tela. */}
       <header className="sticky top-0 z-20 px-3 pt-3 sm:px-6">
-        <div className="mx-auto max-w-6xl rounded-[1.5rem] border border-white/80 bg-pane/55 dark:border-white/[0.08] shadow-[0_8px_30px_-12px_rgb(28_42_32/0.25)] ring-1 ring-ink/[0.04] backdrop-blur-xl backdrop-saturate-150 md:rounded-full">
+        <div className="mx-auto max-w-6xl rounded-[1.5rem] border border-white/80 bg-pane/55 dark:border-white/[0.09] dark:bg-pane/30 dark:shadow-[0_8px_30px_-12px_rgb(0_0_0/0.6),inset_0_1px_0_rgb(255_255_255/0.06)] dark:backdrop-blur-2xl shadow-[0_8px_30px_-12px_rgb(28_42_32/0.25)] ring-1 ring-ink/[0.04] backdrop-blur-xl backdrop-saturate-150 md:rounded-full">
           <div className="flex h-14 items-center justify-between gap-4 pr-2 pl-4 sm:pl-5">
             <div className="flex items-center gap-6">
               <Wordmark />
               {nav && <div className="hidden md:block">{nav}</div>}
             </div>
-            <div className="flex items-center gap-1.5 sm:gap-3">
-              <ThemeToggle />
-              {headerActions}
-            </div>
+            {headerActions && <div className="flex items-center">{headerActions}</div>}
           </div>
           {/* No celular o menu desce para uma segunda linha. */}
           {nav && <div className="overflow-x-auto px-2 pb-2 md:hidden">{nav}</div>}

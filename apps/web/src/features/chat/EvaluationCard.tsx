@@ -137,7 +137,7 @@ export function EvaluationCard({ conversation }: { conversation: ConversationDet
   return (
     <section
       aria-live="polite"
-      className="relative isolate overflow-hidden rounded-[1.75rem] border border-white/70 bg-gradient-to-br from-[#e4efdb]/85 via-[#d3e5c4]/75 to-[#ecf0d6]/85 dark:border-white/[0.08] dark:from-[#1c3321]/80 dark:via-[#142718]/75 dark:to-[#28301a]/75 p-6 shadow-[0_24px_50px_-28px_rgb(38_77_29/0.55)] backdrop-blur-xl sm:p-7"
+      className="relative isolate overflow-hidden rounded-[1.75rem] border border-white/70 bg-gradient-to-br from-[#e4efdb]/85 via-[#d3e5c4]/75 to-[#ecf0d6]/85 dark:border-white/[0.08] dark:from-[#1f2c23]/85 dark:via-[#1a231d]/80 dark:to-[#252a1f]/80 p-6 shadow-[0_24px_50px_-28px_rgb(38_77_29/0.55)] backdrop-blur-xl sm:p-7"
     >
       {/* Luzes suaves que se movem por trás do vidro. */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">

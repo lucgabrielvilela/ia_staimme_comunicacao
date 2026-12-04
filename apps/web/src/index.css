@@ -25,6 +25,9 @@
   /* Verde principal escurecido para texto e botões legíveis no claro. */
   --color-leaf: #4c8a39;
   --color-leaf-strong: #3f772f;
+  /* Verde de fundo de botão, com texto branco por cima. */
+  --color-leaf-solid: #4c8a39;
+  --color-leaf-solid-hover: #3f772f;
   --color-leaf-soft: #7fb069;
   --color-sage: #5f7f31;
   --color-mint: #cbe9be;
@@ -140,34 +143,38 @@
   }
 
   /*
-   * Noite: preto esverdeado profundo, vidro fumê com um fio de luz na borda de
-   * cima e os mesmos verdes, clareados para ter contraste no escuro.
+   * Noite, no estilo Apple / One UI: fundo grafite quase neutro (um toque de
+   * verde), blocos em camadas um pouco mais claras, texto quase branco e o verde
+   * só como destaque. O verde de texto é claro e suave; o de botão é mais
+   * fechado para segurar texto branco com contraste.
    */
   .dark {
     color-scheme: dark;
-    --color-canvas: #070b08;
-    --color-surface: #111813;
-    --color-pane: #131b16;
-    --color-ink: #dfeadb;
-    --color-fg: #eef4eb;
-    --color-fg-muted: #b3c0b4;
-    --color-fg-subtle: #8a978c;
-    --color-leaf: #8cc27a;
-    --color-leaf-strong: #a6d694;
-    --color-leaf-soft: #4f8a3d;
-    --color-sage: #b5cf87;
-    --color-mint: #1b3320;
-    --color-cream: #2c3318;
-    --color-alert: #e8a948;
-    --color-danger: #f0806f;
+    --color-canvas: #0d110f;
+    --color-surface: #161b18;
+    --color-pane: #1b211d;
+    --color-ink: #e6ebe7;
+    --color-fg: #eef1ee;
+    --color-fg-muted: #b3bab5;
+    --color-fg-subtle: #8b938d;
+    --color-leaf: #86c674;
+    --color-leaf-strong: #9dd68b;
+    --color-leaf-solid: #3f8636;
+    --color-leaf-solid-hover: #48953e;
+    --color-leaf-soft: #3d6b30;
+    --color-sage: #a9c48a;
+    --color-mint: #1e2a21;
+    --color-cream: #2a2d20;
+    --color-alert: #e3a64a;
+    --color-danger: #ef8476;
 
-    --glass-from: rgb(28 38 31 / 0.72);
-    --glass-to: rgb(16 23 18 / 0.58);
-    --glass-border: rgb(255 255 255 / 0.07);
-    --glass-shine: rgb(255 255 255 / 0.06);
-    --glass-ring: rgb(0 0 0 / 0.35);
-    --glass-shadow: rgb(0 0 0 / 0.7);
-    --glass-strong: rgb(17 24 19 / 0.85);
+    --glass-from: rgb(36 42 38 / 0.62);
+    --glass-to: rgb(25 30 27 / 0.5);
+    --glass-border: rgb(255 255 255 / 0.08);
+    --glass-shine: rgb(255 255 255 / 0.07);
+    --glass-ring: rgb(0 0 0 / 0.3);
+    --glass-shadow: rgb(0 0 0 / 0.55);
+    --glass-strong: rgb(24 29 26 / 0.8);
   }
 
   html {

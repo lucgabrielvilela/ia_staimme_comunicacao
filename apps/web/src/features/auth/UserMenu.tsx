@@ -4,7 +4,7 @@ import { ROLE_INFO } from '@staimme/shared';
 import { LogOut } from 'lucide-react';
 import { initials } from '../../lib/initials';
 import { useAuthStore } from '../../stores/auth';
-import { Button } from '../../components/ui';
+import { ThemeToggle } from '../../components/layout/ThemeToggle';
 
 export function UserMenu() {
   const user = useAuthStore((s) => s.user);
@@ -12,7 +12,8 @@ export function UserMenu() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
-  if (!user) return null;
+  // Sem login, o cabeçalho mostra só o botão de tema.
+  if (!user) return <ThemeToggle />;
 
   return (
     <div className="flex items-center gap-3">
@@ -26,19 +27,24 @@ export function UserMenu() {
       >
         {initials(user.name)}
       </span>
-      <Button
-        variant="ghost"
-        size="sm"
-        aria-label="Sair"
-        onClick={() => {
-          signOut();
-          // Evita que dados de um perfil apareçam para o próximo.
-          queryClient.clear();
-          navigate('/login', { replace: true });
-        }}
-      >
-        <LogOut className="size-4" aria-hidden="true" />
-      </Button>
+      {/* Ações em ícones do mesmo tamanho, alinhadas ao avatar. */}
+      <div className="flex items-center gap-0.5 border-l border-ink/10 pl-2">
+        <ThemeToggle />
+        <button
+          type="button"
+          aria-label="Sair"
+          title="Sair"
+          className="flex size-9 items-center justify-center rounded-full text-fg-muted transition-colors hover:bg-ink/[0.07] hover:text-danger focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
+          onClick={() => {
+            signOut();
+            // Evita que dados de um perfil apareçam para o próximo.
+            queryClient.clear();
+            navigate('/login', { replace: true });
+          }}
+        >
+          <LogOut className="size-[18px]" aria-hidden="true" />
+        </button>
+      </div>
     </div>
   );
 }
