@@ -82,7 +82,7 @@ export function SiteFooter() {
           <span>
             © {new Date().getFullYear()} {AUTHOR} · Projeto de portfólio com dados fictícios
           </span>
-          <span>Feito com React, TypeScript, Node.js e Gemini</span>
+          <span>Feito com React, TypeScript e Node.js · IA via Gemini API</span>
         </div>
       </div>
     </footer>
