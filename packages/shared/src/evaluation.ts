@@ -9,7 +9,7 @@ export const AI_CRITERIA_WEIGHTS = {
 } as const;
 
 /** Versão da rubrica enviada à IA; muda quando os critérios ou a escala mudam. */
-export const RUBRIC_VERSION = '2.0';
+export const RUBRIC_VERSION = '2.1';
 
 const criterionScore = z.number().min(0).max(100);
 
