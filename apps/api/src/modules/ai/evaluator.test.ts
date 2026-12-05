@@ -35,6 +35,6 @@ describe('buildPrompt', () => {
     const prompt = buildPrompt(input);
     expect(prompt).toContain(input.question);
     expect(prompt).toContain(input.answer);
-    expect(prompt).toContain('"rubric_version":"1.0-mvp"');
+    expect(prompt).toContain('"rubric_version":"2.0"');
   });
 });

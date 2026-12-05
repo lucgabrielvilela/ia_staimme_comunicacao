@@ -1,4 +1,4 @@
-import { aiEvaluationSchema, type AiEvaluation } from '@staimme/shared';
+import { aiEvaluationSchema, RUBRIC_VERSION, type AiEvaluation } from '@staimme/shared';
 
 export interface EvaluationInput {
   category: string;
@@ -20,16 +20,31 @@ export interface AiEvaluator {
 }
 
 export function buildPrompt(input: EvaluationInput): string {
-  return `Você avalia o atendimento de um professor a uma dúvida de aluno em uma instituição de ensino.
-Dê notas de 0 a 100 para cada critério:
-- relevance: a resposta trata da dúvida acadêmica do aluno
-- clarity: a resposta é compreensível e objetiva
-- helpfulness: orienta na prática ou resolve o problema
-- cordiality: cortesia profissional
+  return `Você é um avaliador rigoroso do atendimento de professores a dúvidas de alunos de faculdade.
+Avalie SÓ o que está escrito na resposta do professor, não o que ele promete fazer depois.
+
+Critérios (0 a 100 cada):
+- relevance: responde exatamente à dúvida do aluno? Confundir o assunto (ex.: falar de nota quando a
+  dúvida é sobre falta) ou responder de forma genérica derruba a nota.
+- clarity: é fácil de entender, bem escrita e sem ambiguidade? Erros de digitação, frases soltas ou
+  falta de informações básicas (o que foi feito, quando, como) derrubam a nota.
+- helpfulness: resolve o problema ou deixa claro o próximo passo? Só prometer ("vou verificar", "depois
+  vejo") sem prazo, sem resultado e sem orientação é pouco útil: no máximo 50.
+- cordiality: cumprimenta, trata o aluno com respeito e atenção? Resposta seca e mínima fica no máximo 70.
+
+Escala (use a faixa inteira, sem medo de notas baixas):
+- 90 a 100: exemplar. Resolve ou explica com detalhes, dá prazo ou próximo passo e é cordial. Raro.
+- 70 a 89: boa, mas falta algo (prazo, detalhe, orientação).
+- 40 a 69: mediana. Curta, vaga, só promessa ou com erros.
+- 0 a 39: não ajuda, foge da dúvida ou é ríspida.
+Uma resposta de uma frase quase nunca passa de 60 em clarity e helpfulness.
+
 Xingamento, ironia ofensiva ou desrespeito ao aluno: todas as notas 0, sem exceção.
 Se não houver conteúdo suficiente para avaliar, use evaluable=false.
+
+Na rationale, escreva UMA frase em português com o ponto forte e o principal ponto a melhorar.
 Responda SOMENTE com JSON no formato:
-{"rubric_version":"1.0-mvp","criterion_scores":{"relevance":0,"clarity":0,"helpfulness":0,"cordiality":0},"overall_ai_score":0,"rationale":"uma frase em português","evaluable":true}
+{"rubric_version":"${RUBRIC_VERSION}","criterion_scores":{"relevance":0,"clarity":0,"helpfulness":0,"cordiality":0},"overall_ai_score":0,"rationale":"uma frase em português","evaluable":true}
 
 Categoria: ${input.category}
 Assunto: ${input.topic}
@@ -105,7 +120,7 @@ export const mockEvaluator: AiEvaluator = {
 
     return {
       result: {
-        rubric_version: '1.0-mvp',
+        rubric_version: RUBRIC_VERSION,
         criterion_scores: { relevance, clarity, helpfulness, cordiality },
         overall_ai_score: 0,
         rationale: `O professor ${notes.join(', ')}.`,

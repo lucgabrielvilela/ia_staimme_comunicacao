@@ -1,4 +1,4 @@
-import type { AiEvaluation } from '@staimme/shared';
+import { RUBRIC_VERSION, type AiEvaluation } from '@staimme/shared';
 
 /**
  * Regra de conduta aplicada antes da IA: xingamento ou desrespeito ao aluno
@@ -69,7 +69,7 @@ export function conductEvaluation(answer: string): AiEvaluation | null {
   const terms = findOffensiveTerms(answer);
   if (!terms.length) return null;
   return {
-    rubric_version: '1.0-mvp',
+    rubric_version: RUBRIC_VERSION,
     criterion_scores: { relevance: 0, clarity: 0, helpfulness: 0, cordiality: 0 },
     overall_ai_score: 0,
     rationale: `Atendimento zerado pela regra de conduta: a resposta usa linguagem ofensiva ou desrespeitosa com o aluno (${terms.map((t) => `"${t}"`).join(', ')}).`,

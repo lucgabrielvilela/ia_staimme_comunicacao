@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { aiEvaluationSchema, computeOverallAiScore } from './evaluation.js';
 
 const sample = {
-  rubric_version: '1.0-mvp',
+  rubric_version: '2.0',
   criterion_scores: { relevance: 90, clarity: 85, helpfulness: 95, cordiality: 100 },
   overall_ai_score: 91.5,
   rationale: 'O professor explicou o algoritmo com clareza e forneceu exemplo prático.',

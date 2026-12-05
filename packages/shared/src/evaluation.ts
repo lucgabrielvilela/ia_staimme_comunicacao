@@ -8,11 +8,14 @@ export const AI_CRITERIA_WEIGHTS = {
   cordiality: 0.15,
 } as const;
 
+/** Versão da rubrica enviada à IA; muda quando os critérios ou a escala mudam. */
+export const RUBRIC_VERSION = '2.0';
+
 const criterionScore = z.number().min(0).max(100);
 
 /** Schema da resposta JSON exigida da IA. */
 export const aiEvaluationSchema = z.object({
-  rubric_version: z.literal('1.0-mvp'),
+  rubric_version: z.literal(RUBRIC_VERSION),
   criterion_scores: z.object({
     relevance: criterionScore,
     clarity: criterionScore,
