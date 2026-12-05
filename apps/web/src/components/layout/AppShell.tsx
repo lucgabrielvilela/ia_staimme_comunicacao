@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
 import { FluidBackground } from './FluidBackground';
+import { SiteFooter } from './SiteFooter';
 
 export interface AppShellProps {
   /** Menu de navegação do perfil logado. */
@@ -50,7 +51,7 @@ export function AppShell({ nav, headerActions, children }: AppShellProps) {
         </div>
       </main>
 
-      <footer className="py-8 text-center text-sm text-fg-muted">by Lucas Vilela</footer>
+      <SiteFooter />
     </div>
   );
 }

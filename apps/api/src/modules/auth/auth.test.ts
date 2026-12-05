@@ -10,7 +10,7 @@ const newStudent = {
   name: 'Lucas Vilela',
   email: 'lucas.vilela@x.br',
   password: 'senha-forte',
-  course: 'ADS',
+  course: 'CienciaComputacao',
   period: 6,
 };
 
@@ -46,7 +46,11 @@ describe('cadastro e login do aluno', () => {
     const { app } = createTestApp();
     const res = await request(app).post('/api/auth/register').send(newStudent);
     expect(res.status).toBe(201);
-    expect(res.body.user).toMatchObject({ role: 'student', course: 'ADS', period: 6 });
+    expect(res.body.user).toMatchObject({
+      role: 'student',
+      course: 'CienciaComputacao',
+      period: 6,
+    });
     expect(JSON.stringify(res.body)).not.toContain('senha-forte');
     expect(res.body.user.passwordHash).toBeUndefined();
   });

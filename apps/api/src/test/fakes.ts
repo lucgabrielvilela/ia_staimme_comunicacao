@@ -15,7 +15,7 @@ interface StoredUser extends User {
 }
 
 const base = {
-  institution: 'IFPE_Garanhuns' as const,
+  institution: 'faculdade' as const,
   passwordHash: null,
   inviteCodeHash: null,
   inviteExpiresAt: null,
@@ -29,7 +29,7 @@ export function seedUsers(): StoredUser[] {
       name: 'Lucas Ferreira',
       email: 'lucas@x.br',
       role: 'student',
-      course: 'ADS',
+      course: 'CienciaComputacao',
       period: 3,
       isDemo: true,
     },
@@ -148,17 +148,17 @@ export function createFakeDisciplineRepository(
     {
       id: 'd-bd',
       name: 'Banco de Dados',
-      course: 'ADS',
+      course: 'CienciaComputacao',
       period: 3,
-      classGroup: 'ADS-N3',
+      classGroup: 'CC-3',
       teacher: { id: 'u-prof', name: 'Profa. Ana' },
     },
     {
       id: 'd-redes',
       name: 'Redes de Computadores',
-      course: 'ADS',
+      course: 'CienciaComputacao',
       period: 4,
-      classGroup: 'ADS-N4',
+      classGroup: 'CC-4',
       teacher: { id: 'u-prof', name: 'Profa. Ana' },
     },
   ];

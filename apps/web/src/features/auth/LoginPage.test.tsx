@@ -67,7 +67,7 @@ describe('LoginPage', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json([STUDENT, TEACHER])));
     renderLogin();
     expect(await screen.findByRole('list', { name: 'Perfis de Aluno' })).toHaveTextContent(
-      'ADS · 3º período',
+      'CC · 3º período',
     );
     await userEvent.click(screen.getByRole('tab', { name: /Professor/ }));
     expect(screen.getByRole('list', { name: 'Perfis de Professor' })).toHaveTextContent(

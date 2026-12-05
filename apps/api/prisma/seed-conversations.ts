@@ -29,7 +29,7 @@ const QUESTIONS: Record<IssueCategory, string[]> = {
     'No exemplo da aula, por que o resultado mudou quando alteramos aquele parâmetro?',
   ],
   orientacao: [
-    'Queria orientação sobre o tema do projeto integrador. Pode me ajudar a definir o escopo?',
+    'Queria orientação sobre o tema do meu TCC. Pode me ajudar a definir o escopo?',
     'Estou pensando em participar da monitoria. O que o senhor(a) recomenda estudar antes?',
     'Pode indicar livros ou cursos para me aprofundar no assunto da disciplina?',
   ],

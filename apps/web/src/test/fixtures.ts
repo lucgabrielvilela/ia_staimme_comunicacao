@@ -5,9 +5,9 @@ export const DISCIPLINES = [
   {
     id: 'd1',
     name: 'Banco de Dados',
-    course: 'ADS',
+    course: 'CienciaComputacao',
     period: 3,
-    classGroup: 'ADS-N3',
+    classGroup: 'CC-3',
     teacher: { id: 'u-prof', name: 'Profa. Ana Lima' },
   },
 ];
@@ -17,9 +17,9 @@ const hoursAgo = (h: number) => new Date(Date.now() - h * 3_600_000).toISOString
 export const SUMMARY: ConversationSummary = {
   id: 'c1',
   discipline: { id: 'd1', name: 'Banco de Dados' },
-  course: 'ADS',
+  course: 'CienciaComputacao',
   period: 3,
-  classGroup: 'ADS-N3',
+  classGroup: 'CC-3',
   category: 'nota_prova',
   suggestedTopic: 'Revisão da nota da prova',
   status: 'open',

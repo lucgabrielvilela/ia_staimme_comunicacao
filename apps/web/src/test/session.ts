@@ -6,8 +6,8 @@ export const STUDENT: User = {
   name: 'Lucas Ferreira',
   email: 'lucas@x.br',
   role: 'student',
-  institution: 'IFPE_Garanhuns',
-  course: 'ADS',
+  institution: 'faculdade',
+  course: 'CienciaComputacao',
   period: 3,
 };
 
@@ -16,7 +16,7 @@ export const TEACHER: User = {
   name: 'Profa. Ana Lima',
   email: 'ana@x.br',
   role: 'teacher',
-  institution: 'IFPE_Garanhuns',
+  institution: 'faculdade',
 };
 
 export function signInAs(user: User | null) {

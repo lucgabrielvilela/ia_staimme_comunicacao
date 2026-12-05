@@ -82,9 +82,14 @@ describe('disciplinas', () => {
     const res = await request(app)
       .post('/api/secretaria/disciplines')
       .set('Authorization', auth)
-      .send({ name: 'Inteligência Artificial', course: 'ADS', period: 6, teacherId: 'u-prof' });
+      .send({
+        name: 'Inteligência Artificial',
+        course: 'CienciaComputacao',
+        period: 6,
+        teacherId: 'u-prof',
+      });
     expect(res.status).toBe(201);
-    expect(res.body).toMatchObject({ classGroup: 'ADS-N6', teacher: { id: 'u-prof' } });
+    expect(res.body).toMatchObject({ classGroup: 'CC-6', teacher: { id: 'u-prof' } });
   });
 
   it('rejeita disciplina repetida na mesma turma', async () => {
@@ -92,7 +97,12 @@ describe('disciplinas', () => {
     const res = await request(app)
       .post('/api/secretaria/disciplines')
       .set('Authorization', auth)
-      .send({ name: 'Banco de Dados', course: 'ADS', period: 3, teacherId: 'u-prof' });
+      .send({
+        name: 'Banco de Dados',
+        course: 'CienciaComputacao',
+        period: 3,
+        teacherId: 'u-prof',
+      });
     expect(res.status).toBe(409);
   });
 
@@ -101,7 +111,7 @@ describe('disciplinas', () => {
     const res = await request(app)
       .post('/api/secretaria/disciplines')
       .set('Authorization', auth)
-      .send({ name: 'Ética', course: 'ADS', period: 2, teacherId: 'u-aluno' });
+      .send({ name: 'Ética', course: 'CienciaComputacao', period: 2, teacherId: 'u-aluno' });
     expect(res.status).toBe(400);
   });
 
@@ -140,7 +150,7 @@ describe('minhas disciplinas', () => {
     const res = await request(app)
       .get('/api/me/disciplines')
       .set('Authorization', await authHeader(tokens, 'u-aluno', 'student'));
-    expect(res.body.map((d: { classGroup: string }) => d.classGroup)).toEqual(['ADS-N3']);
+    expect(res.body.map((d: { classGroup: string }) => d.classGroup)).toEqual(['CC-3']);
   });
 
   it('o professor vê as disciplinas que leciona', async () => {

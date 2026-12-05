@@ -3,7 +3,8 @@ import { createPrismaClient } from '../src/lib/prisma.js';
 import { seedConversations } from './seed-conversations.js';
 import { DISCIPLINES, SECRETARY_USERS, STUDENTS, TEACHERS } from './seed-data.js';
 
-const DOMAIN = 'garanhuns.ifpe.edu.br';
+/** Domínio fictício da faculdade de demonstração. */
+const DOMAIN = 'staimme.edu.br';
 
 function emailFrom(name: string): string {
   return (
@@ -23,7 +24,47 @@ const url = process.env.DATABASE_URL;
 if (!url) throw new Error('DATABASE_URL não definida');
 const prisma = createPrismaClient(url);
 
+/** E-mails dos perfis de demonstração atuais. */
+function demoEmails(): string[] {
+  return [
+    ...TEACHERS.map((t) => emailFrom(t.name)),
+    ...STUDENTS.map((s) => studentEmail(s.name)),
+    ...SECRETARY_USERS.map((s) => emailFrom(s.name)),
+  ];
+}
+
+function studentEmail(name: string): string {
+  return emailFrom(name).replace(DOMAIN, `aluno.${DOMAIN}`);
+}
+
+/** Remove perfis de demonstração que saíram do seed, com as disciplinas e chamados deles. */
+async function removeStaleDemoUsers() {
+  const stale = await prisma.user.findMany({
+    where: { isDemo: true, email: { notIn: demoEmails() } },
+    select: { id: true },
+  });
+  const ids = stale.map((u) => u.id);
+  if (!ids.length) return;
+  await prisma.conversation.deleteMany({
+    where: {
+      OR: [
+        { studentId: { in: ids } },
+        { teacherId: { in: ids } },
+        { discipline: { teacherId: { in: ids } } },
+      ],
+    },
+  });
+  await prisma.bonusProposal.deleteMany({
+    where: { OR: [{ teacherId: { in: ids } }, { reviewerId: { in: ids } }] },
+  });
+  await prisma.discipline.deleteMany({ where: { teacherId: { in: ids } } });
+  await prisma.user.deleteMany({ where: { id: { in: ids } } });
+  console.log(`Removidos ${ids.length} perfis de demonstração antigos.`);
+}
+
 async function main() {
+  await removeStaleDemoUsers();
+
   const teacherIds = new Map<string, string>();
   for (const t of TEACHERS) {
     const email = emailFrom(t.name);
@@ -46,7 +87,7 @@ async function main() {
   }
 
   for (const s of STUDENTS) {
-    const email = emailFrom(s.name).replace(DOMAIN, `discente.${DOMAIN}`);
+    const email = studentEmail(s.name);
     await prisma.user.upsert({
       where: { email },
       update: { name: s.name, course: s.course, period: s.period, isDemo: true },

@@ -17,7 +17,7 @@ export function LoginHero() {
       </div>
 
       <div className="flex flex-col gap-3">
-        <p className="text-sm text-white/75">IFPE — Campus Garanhuns · turno da noite</p>
+        <p className="text-sm text-white/75">Para faculdades e universidades</p>
         <h1 className="max-w-md font-display text-3xl leading-tight font-semibold tracking-tight text-balance lg:text-[2.5rem]">
           A voz do aluno, ouvida de verdade.
         </h1>
@@ -30,7 +30,7 @@ export function LoginHero() {
       {/* Conversa de exemplo, que surge aos poucos e flutua. */}
       <div aria-hidden="true" className="hidden animate-float flex-col gap-2.5 md:flex">
         <div className="max-w-[80%] animate-pop self-start rounded-2xl rounded-bl-md border border-white/20 bg-white/15 px-4 py-2.5 text-sm backdrop-blur-md [animation-delay:0.3s]">
-          <span className="block text-xs text-white/70">Aluno · ADS-N3</span>
+          <span className="block text-xs text-white/70">Aluno · CC-3</span>
           Professora, pode revisar a questão 3 da prova?
         </div>
         <div className="max-w-[80%] animate-pop self-end rounded-2xl rounded-br-md bg-white px-4 py-2.5 text-sm text-[#142019] shadow-lg [animation-delay:1s]">

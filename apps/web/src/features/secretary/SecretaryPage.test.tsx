@@ -51,16 +51,16 @@ describe('SecretaryPage', () => {
         {
           id: 'd1',
           name: 'Banco de Dados',
-          course: 'ADS',
+          course: 'CienciaComputacao',
           period: 3,
-          classGroup: 'ADS-N3',
+          classGroup: 'CC-3',
           teacher: { id: 't1', name: 'Profa. Ana Lima' },
         },
       ],
     });
     renderWithProviders(<SecretaryPage />);
     await userEvent.click(screen.getByRole('tab', { name: /Disciplinas/ }));
-    expect(await screen.findByText('ADS-N3')).toBeInTheDocument();
+    expect(await screen.findByText('CC-3')).toBeInTheDocument();
     expect(screen.getByLabelText('Professor de Banco de Dados')).toHaveValue('t1');
   });
 });

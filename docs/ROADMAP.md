@@ -6,7 +6,7 @@ com diferenciais de portfólio incluídos.
 ## Sprint 0 — Fundação ✅
 
 - Monorepo: `apps/web` (React + Vite + TS), `apps/api` (Express + TS), `packages/shared` (tipos + schemas zod)
-- PostgreSQL + Prisma, seed com cursos, turmas, disciplinas e professores do IFPE Garanhuns
+- PostgreSQL + Prisma, seed com cursos, turmas, disciplinas e professores de uma faculdade fictícia
 - ESLint/Prettier, CI no GitHub Actions (lint + typecheck + testes)
 - README inicial
 - **Diferencial:** tipos e schemas compartilhados entre front e back (fonte única)

@@ -1,4 +1,4 @@
-import type { CourseType, TeacherSummary, User } from '@staimme/shared';
+import { INSTITUTION, type CourseType, type TeacherSummary, type User } from '@staimme/shared';
 import type { PrismaClient } from '../../lib/prisma.js';
 
 export interface UserCredentials {
@@ -44,7 +44,7 @@ export function toUser(row: DbUser): User {
     name: row.name,
     email: row.email,
     role: row.role,
-    institution: 'IFPE_Garanhuns',
+    institution: INSTITUTION,
     ...(row.course ? { course: row.course } : {}),
     ...(row.period ? { period: row.period } : {}),
   };

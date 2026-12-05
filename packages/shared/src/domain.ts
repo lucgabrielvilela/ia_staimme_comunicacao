@@ -1,7 +1,10 @@
+/** Instituição de demonstração: uma faculdade genérica, sem vínculo com escola real. */
+export const INSTITUTION = 'faculdade';
+
 export const COURSES = {
-  ADS: { label: 'Análise e Desenvolvimento de Sistemas', code: 'ADS', periods: 7 },
-  Eletroeletronica: { label: 'Eletroeletrônica', code: 'ELE', periods: 4 },
-  MeioAmbiente: { label: 'Meio Ambiente', code: 'MAM', periods: 4 },
+  CienciaComputacao: { label: 'Ciência da Computação', code: 'CC', periods: 8 },
+  Psicologia: { label: 'Psicologia', code: 'PSI', periods: 10 },
+  Direito: { label: 'Direito', code: 'DIR', periods: 10 },
 } as const;
 
 export type CourseType = keyof typeof COURSES;
@@ -30,7 +33,7 @@ export const ISSUE_CATEGORIES = {
   },
   orientacao: {
     label: 'Orientação / Outros',
-    suggestedTopics: ['Projeto integrador', 'Assunto geral'],
+    suggestedTopics: ['Trabalho de conclusão de curso', 'Assunto geral'],
   },
 } as const;
 
@@ -46,9 +49,9 @@ export type UserRole = (typeof USER_ROLES)[number];
 export const CONVERSATION_STATUSES = ['open', 'answered', 'closed'] as const;
 export type ConversationStatus = (typeof CONVERSATION_STATUSES)[number];
 
-/** Turma no formato "ADS-N3": código do curso, turno noturno e período. */
+/** Turma no formato "CC-3": código do curso e período. */
 export function classGroupCode(course: CourseType, period: number): string {
-  return `${COURSES[course].code}-N${period}`;
+  return `${COURSES[course].code}-${period}`;
 }
 
 /** Rótulo e rota inicial de cada perfil. */

@@ -1,11 +1,11 @@
-import type { CourseType, UserRole } from './domain.js';
+import type { CourseType, INSTITUTION, UserRole } from './domain.js';
 
 export interface User {
   id: string;
   name: string;
   email: string;
   role: UserRole;
-  institution: 'IFPE_Garanhuns';
+  institution: typeof INSTITUTION;
   course?: CourseType;
   period?: number;
 }

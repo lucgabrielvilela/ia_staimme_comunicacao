@@ -6,7 +6,7 @@ const student = {
   name: 'Lucas Vilela',
   email: 'Lucas@Exemplo.com ',
   password: 'senha-forte',
-  course: 'ADS',
+  course: 'CienciaComputacao',
   period: 6,
 };
 
@@ -16,7 +16,7 @@ describe('registerStudentSchema', () => {
   });
 
   it('rejeita período acima do limite do curso', () => {
-    const result = registerStudentSchema.safeParse({ ...student, course: 'MeioAmbiente' });
+    const result = registerStudentSchema.safeParse({ ...student, period: 9 });
     expect(result.success).toBe(false);
   });
 
@@ -41,7 +41,7 @@ describe('createDisciplineSchema', () => {
     expect(
       createDisciplineSchema.safeParse({
         name: 'Redes',
-        course: 'ADS',
+        course: 'CienciaComputacao',
         period: '4',
         teacherId: 't1',
       }).success,
@@ -52,8 +52,8 @@ describe('createDisciplineSchema', () => {
     expect(
       createDisciplineSchema.safeParse({
         name: 'Redes',
-        course: 'Eletroeletronica',
-        period: 5,
+        course: 'CienciaComputacao',
+        period: 9,
         teacherId: 't1',
       }).success,
     ).toBe(false);

@@ -1,7 +1,7 @@
 {
   "name": "staimme",
   "private": true,
-  "description": "Plataforma de comunicação acadêmica e bonificação docente — IFPE Campus Garanhuns",
+  "description": "Plataforma de comunicação acadêmica e bonificação docente para faculdades",
   "workspaces": [
     "apps/*",
     "packages/*"

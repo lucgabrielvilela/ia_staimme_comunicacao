@@ -14,9 +14,9 @@ enum Role {
 }
 
 enum Course {
-  ADS
-  Eletroeletronica
-  MeioAmbiente
+  CienciaComputacao
+  Psicologia
+  Direito
 }
 
 enum IssueCategory {
@@ -49,7 +49,7 @@ model User {
   name            String
   email           String    @unique
   role            Role
-  institution     String    @default("IFPE_Garanhuns")
+  institution     String    @default("faculdade")
   course          Course?
   period          Int?
   /// Hash scrypt da senha. Nulo até o primeiro acesso (professor) ou em perfis de demonstração.

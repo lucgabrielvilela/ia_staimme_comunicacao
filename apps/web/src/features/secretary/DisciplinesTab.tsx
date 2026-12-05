@@ -30,7 +30,7 @@ export function DisciplinesTab() {
   const create = useCreateDiscipline();
   const update = useUpdateDiscipline();
   const remove = useDeleteDiscipline();
-  const [course, setCourse] = useState<CourseType>('ADS');
+  const [course, setCourse] = useState<CourseType>('CienciaComputacao');
   const [filter, setFilter] = useState<CourseType | 'all'>('all');
 
   const fields = create.error instanceof ApiError ? create.error.fields : {};
