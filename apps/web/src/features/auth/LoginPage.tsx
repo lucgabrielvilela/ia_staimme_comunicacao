@@ -28,10 +28,11 @@ export function LoginPage() {
   }
 
   return (
-    <div className="mx-auto -mt-3 grid max-w-5xl grid-cols-1 gap-4 md:h-[min(34rem,calc(100dvh-8.5rem))] md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+    <div className="mx-auto -mt-3 grid max-w-5xl grid-cols-1 gap-4 md:min-h-[min(34rem,calc(100dvh-8.5rem))] md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
       <LoginHero />
 
-      <section className="glass flex min-h-0 min-w-0 flex-col gap-5 rounded-[1.75rem] p-6 sm:p-7">
+      {/* No desktop o painel não define a altura da linha: acompanha o destaque ao lado e rola por dentro. */}
+      <section className="glass flex min-h-0 min-w-0 flex-col gap-5 rounded-[1.75rem] p-6 sm:p-7 md:overflow-y-auto md:[contain:size]">
         <div className="flex flex-col gap-1">
           <h2 className="font-display text-2xl font-semibold tracking-tight">Boas-vindas</h2>
           <p className="text-sm text-fg-muted">
